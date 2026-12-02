@@ -1,164 +1,174 @@
-"""Read the real GEE export, check quality, and generate the requested figure."""
-from pathlib import Path
-import sys, json, argparse
+"""绘制苏州水体比例与地表温度的二维密度图、昼夜温度范围图。
 
+依赖：numpy、pandas、Pillow。
+安装：python -m pip install numpy pandas Pillow
+运行：python suzhou_analysis.py Suzhou_2021_grid_zonal_v6.csv --out .
+省略 CSV 参数时读取脚本旁的同名数据；省略 --out 时输出到脚本目录。
+密度图使用共享的对数样本数色阶；范围图使用组内均值。
+"""
+
+import argparse
+from pathlib import Path
 import numpy as np
 import pandas as pd
-from reportlab.graphics.charts.lineplots import ScatterPlot
-from reportlab.graphics.widgets.markers import makeMarker
-from reportlab.graphics.shapes import Drawing, String, Rect, PolyLine, Polygon
-from reportlab.graphics import renderSVG
-from reportlab.lib import colors
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
+from PIL import Image, ImageDraw, ImageFont
 
-parser = argparse.ArgumentParser()
-parser.add_argument('csv')
-parser.add_argument('--out', default=str(Path(__file__).parent))
-args = parser.parse_args()
-out = Path(args.out)
+parser=argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+parser.add_argument('csv', nargs='?', type=Path,
+                    default=Path(__file__).resolve().with_name('Suzhou_2021_grid_zonal_v6.csv'))
+parser.add_argument('--out', type=Path, default=Path(__file__).resolve().parent,
+                    help='输出目录，默认脚本所在目录')
+args=parser.parse_args()
+out=args.out.resolve()
 out.mkdir(parents=True, exist_ok=True)
-raw = pd.read_csv(args.csv)
-required = ['water_fraction', 'lst_day_c', 'lst_night_c', 'delta_lst_c',
-            'grid_col', 'grid_row', 'eligible', 'n_pair_days', 'n_cover_days']
-missing = set(required) - set(raw.columns)
-if missing:
-    raise ValueError(f'Missing columns: {sorted(missing)}')
-for col in required:
-    raw[col] = pd.to_numeric(raw[col], errors='coerce')
-if raw['grid_id'].duplicated().any():
-    raise ValueError('Duplicate MODIS grid IDs')
-d = raw.loc[raw.eligible.eq(1)].dropna(subset=required).copy()
-if len(d) < 30 or d.water_fraction.nunique() < 3:
-    raise ValueError(f'Insufficient usable observations: {len(d)}')
-if not d.water_fraction.between(0, 1).all():
-    raise ValueError('Water fraction outside [0,1]')
-identity_error = float((d.lst_day_c - d.lst_night_c - d.delta_lst_c).abs().max())
-if identity_error > 1e-4:
-    raise ValueError(f'Day/night pairing identity failed: {identity_error}')
-
-def spatial_bootstrap(frame, y_col, block_side=5, draws=2000):
-    """Resample equal grid blocks; no independent-pixel p values."""
-    work = frame[['grid_col', 'grid_row', 'water_fraction', y_col]].copy()
-    work['bx'] = np.floor(work.grid_col / block_side).astype(int)
-    work['by'] = np.floor(work.grid_row / block_side).astype(int)
-    x, y = work.water_fraction.to_numpy(), work[y_col].to_numpy()
-    work['n'] = 1
-    work['x'], work['y'] = x, y
-    work['xx'], work['yy'], work['xy'] = x*x, y*y, x*y
-    a = work.groupby(['bx', 'by'])[['n', 'x', 'y', 'xx', 'yy', 'xy']].sum().to_numpy()
-    def stats(s):
-        n, sx, sy, sxx, syy, sxy = np.moveaxis(s, -1, 0)
-        vx, vy, cov = sxx-sx*sx/n, syy-sy*sy/n, sxy-sx*sy/n
-        with np.errstate(divide='ignore', invalid='ignore'):
-            slope = cov / vx
-            return np.stack([cov/np.sqrt(vx*vy), slope, sy/n-slope*sx/n], axis=-1)
-    point = stats(a.sum(axis=0))
-    result = {'n': len(work), 'blocks': len(a), 'block_side_pixels': block_side,
-              'pearson_r': float(point[0]), 'slope_c_per_unit_fraction': float(point[1]),
-              'intercept_c': float(point[2])}
-    if len(a) < 20:
-        return result, None
-    rng = np.random.default_rng(20251126 + block_side)
-    samples = np.array([stats(a[rng.integers(len(a), size=len(a))].sum(axis=0))
-                        for _ in range(draws)])
-    samples = samples[np.isfinite(samples).all(axis=1)]
-    result['valid_bootstrap_draws'] = len(samples)
-    result['requested_bootstrap_draws'] = draws
-    result['r_ci95'] = np.quantile(samples[:, 0], [.025, .975]).tolist()
-    result['slope_ci95'] = np.quantile(samples[:, 1], [.025, .975]).tolist()
-    return result, samples
-
-font='Helvetica'
-for f in ['C:/Windows/Fonts/msyh.ttc','C:/Windows/Fonts/simsun.ttc']:
-    if Path(f).exists():
-        try:
-            pdfmetrics.registerFont(TTFont('CJK',f))
-            font='CJK'
-            break
-        except Exception:
-            continue
+df=pd.read_csv(args.csv)
 cols=['lst_day_c','lst_night_c','delta_lst_c']
-titles=['A  白天地表温度','B  夜间地表温度','C  卫星过境时刻昼夜地表温差']
-hexes=['#bd5c39','#3a68a0','#227a71']
-results={}
-drawing=Drawing(1500,550)
-drawing.add(Rect(0,0,1500,550,fillColor=colors.white,strokeColor=None))
-def text(x,y,value,size=11,color='#222222',anchor='start'):
-    drawing.add(String(x,y,value,fontName=font,fontSize=size,fillColor=colors.HexColor(color),textAnchor=anchor))
-text(60,510,'苏州夏季水体比例与地表昼夜温度的关系',25)
-text(60,478,f'2021年6—8月   MODIS Aqua原生网格约927 m   每网格至少{int(d.n_pair_days.min())}个有效昼夜配对日 · 探索性分析',12,'#555555')
-for i,(col,title,hx) in enumerate(zip(cols,titles,hexes)):
-    result,boot=spatial_bootstrap(d,col)
-    results[col]=result
-    color=colors.HexColor(hx)
-    left=60+i*485
-    chart=ScatterPlot();chart.x=left+30;chart.y=145;chart.width=395;chart.height=240
-    chart.xLabel='';chart.yLabel='';chart.lineLabelFormat=None
-    chart.outerBorderOn=False
-    chart.leftPadding=chart.rightPadding=chart.topPadding=chart.bottomPadding=0
-    chart.data=[list(zip((d.water_fraction*100).tolist(),d[col].tolist()))]
-    chart.joinedLines=False
-    chart.lines[0].symbol=makeMarker('FilledCircle')
-    chart.lines[0].symbol.size=2.3
-    chart.lines[0].symbol.fillColor=colors.Color(color.red,color.green,color.blue,alpha=.25)
-    chart.lines[0].symbol.strokeColor=None
-    chart.lines[0].strokeColor=colors.Color(color.red,color.green,color.blue,alpha=.25)
-    lo=float(d[col].min());hi=float(d[col].max());pad=max((hi-lo)*.1,1)
-    ymin=np.floor((lo-pad)/2)*2;ymax=np.ceil((hi+pad)/2)*2
-    if col=='delta_lst_c' and lo>=0:
-        ymin=0
-    chart.xValueAxis.valueMin=0;chart.xValueAxis.valueMax=100
-    chart.xValueAxis.valueSteps=[0,20,40,60,80,100]
-    chart.yValueAxis.valueMin=float(ymin);chart.yValueAxis.valueMax=float(ymax)
-    step=2 if ymax-ymin<=12 else (4 if col=='delta_lst_c' else 5)
-    chart.yValueAxis.valueSteps=np.arange(np.ceil(ymin/step)*step,ymax+.001,step).tolist()
-    for axis in [chart.xValueAxis,chart.yValueAxis]:
-        axis.labels.fontName=font;axis.labels.fontSize=10
-        axis.strokeColor=colors.HexColor('#999999')
-        axis.strokeWidth=.6
-    chart.yValueAxis.visibleGrid=True
-    chart.yValueAxis.gridStrokeColor=colors.HexColor('#e8e8e8')
-    chart.yValueAxis.gridStrokeWidth=.4
-    chart.yValueAxis.labelTextFormat='%0.1f'
-    xx=np.linspace(d.water_fraction.min(),d.water_fraction.max(),120)
-    def mapxy(x,y):
-        return (chart.x+x*chart.width,chart.y+(y-ymin)/(ymax-ymin)*chart.height)
-    if boot is not None:
-        pred=boot[:,2,None]+boot[:,1,None]*xx[None,:]
-        lower,upper=np.quantile(pred,[.025,.975],axis=0)
-        coords=[]
-        for x,y in zip(xx,lower):coords.extend(mapxy(x,y))
-        for x,y in zip(xx[::-1],upper[::-1]):coords.extend(mapxy(x,y))
-        drawing.add(Polygon(coords,fillColor=colors.Color(color.red,color.green,color.blue,alpha=.15),strokeColor=None))
-    drawing.add(chart)
-    fit=[]
-    for x in xx:fit.extend(mapxy(x,result['intercept_c']+result['slope_c_per_unit_fraction']*x))
-    drawing.add(PolyLine(fit,strokeColor=color,strokeWidth=2))
-    text(left+30,440,title,15)
-    text(left+30,425,'温差（°C）' if col=='delta_lst_c' else '地表温度（°C）',10,'#555555')
-    text(left+30,410,f"Pearson r = {result['pearson_r']:.2f}    n = {len(d):,}",11)
-    if 'r_ci95' in result:
-        l,h=result['r_ci95']
-        text(left+30,394,f'空间分块95%区间 [{l:.2f}, {h:.2f}]',10)
-    text(left+230,105,'永久水体面积比例（%）',12,anchor='middle')
-text(60,55,'水体比例：ESA WorldCover 2021。实线为描述性线性拟合，阴影为5×5网格空间分块自助法95%区间。',11,'#555555')
-text(60,30,'有效样本为全市的部分网格，观测日期因网格而异。关联不等于周边陆地冷却效应；温差为两次过境观测之差。',11,'#555555')
-renderSVG.drawToFile(drawing,str(out/'suzhou_water_temperature.svg'))
-svgpath=out/'suzhou_water_temperature.svg'
-svgpath.write_text(svgpath.read_text(encoding='utf-8').replace('font-family: CJK;', "font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;"), encoding='utf-8')
+required=['water_fraction','eligible']+cols
+missing=set(required)-set(df.columns)
+if missing:
+    raise ValueError(f'CSV缺少必要字段：{sorted(missing)}')
+for c in required:
+    df[c]=pd.to_numeric(df[c], errors='coerce')
+if 'grid_id' in df and df.grid_id.duplicated().any():
+    raise ValueError('CSV存在重复的MODIS网格ID')
+df=df.loc[df.eligible.eq(1)].dropna(subset=required).copy()
+if df.empty or not np.isfinite(df[['water_fraction']+cols].to_numpy()).all():
+    raise ValueError('有效样本为空，或含非有限数值')
+if not df.water_fraction.between(0,1).all():
+    raise ValueError('水体比例必须在0到1之间')
+if not np.allclose(df.lst_day_c-df.lst_night_c,df.delta_lst_c,atol=1e-4,rtol=0):
+    raise ValueError('昼温减夜温与温差字段不一致')
+df['pct']=df.water_fraction*100
+S=2
+def select_font(candidates):
+    for candidate in candidates:
+        if Path(candidate).is_file():
+            return candidate
+    raise FileNotFoundError('未找到中文字体；请修改脚本的字体候选路径')
+FONT=select_font(['C:/Windows/Fonts/msyh.ttc','C:/Windows/Fonts/simhei.ttf',
+                 '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
+                 '/System/Library/Fonts/PingFang.ttc'])
+FONT_BOLD=next((f for f in ['C:/Windows/Fonts/msyhbd.ttc',
+                 '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'] if Path(f).is_file()),FONT)
+INK,MUTED,GRID='#25343D','#6A7982','#E8EDF0'
+ORANGE,BLUE,TEAL='#BF6C4B','#497CA8','#258B80'
+def canvas(title,subtitle):
+    global im,draw
+    im=Image.new('RGB',(1600*S,760*S),'white')
+    draw=ImageDraw.Draw(im,'RGBA')
+    text(65,33,title,29,INK,bold=True)
+    text(65,86,subtitle,14)
+def text(x,y,t,size=14,color=MUTED,anchor='la',bold=False):
+    f=FONT_BOLD if bold else FONT
+    draw.text((round(x*S),round(y*S)),t,font=ImageFont.truetype(f,round(size*S)),fill=color,anchor=anchor)
+def line(points,color,width=1):
+    draw.line([(round(x*S),round(y*S)) for x,y in points],fill=color,width=round(width*S))
+def rect(box,color):
+    draw.rectangle(tuple(round(v*S) for v in box),fill=color)
+def dot(x,y,color,r=6):
+    draw.ellipse(((x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S),fill=color,outline='white',width=round(1.5*S))
+def finish(name,foot1,foot2):
+    line([(65,677),(1535,677)],GRID)
+    text(65,694,foot1,12)
+    text(65,721,foot2,12)
+    im.save(out/name,dpi=(240,240))
 
-summary = {'raw_rows': len(raw), 'eligible_complete_rows': len(d),
-           'day_night_identity_max_error_c': identity_error,
-           'water_fraction_quantiles': d.water_fraction.quantile([0,.1,.25,.5,.75,.9,1]).to_dict(),
-           'valid_pair_days_quantiles': d.n_pair_days.quantile([0,.25,.5,.75,1]).to_dict(),
-           'valid_cover_days_quantiles': d.n_cover_days.quantile([0,.25,.5,.75,1]).to_dict(),
-           'correlations': results,
-           'sensitivity': {}}
-for block in [3, 10]:
-    summary['sensitivity'][str(block)] = {c: spatial_bootstrap(d,c,block,1000)[0] for c in cols}
-summary['mixed_water_land'] = {c: spatial_bootstrap(d.loc[d.water_fraction.between(.05,.95)],c,5,1000)[0]
-                               for c in cols} if len(d.loc[d.water_fraction.between(.05,.95)]) >= 30 else None
-(out/'suzhou_analysis_statistics.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2),encoding='utf-8')
-print(json.dumps(summary, ensure_ascii=False, indent=2))
+# One shared frequency scale for cells of equal size: 2.5 percentage points by 0.5 C.
+specs=[('白天地表温度',cols[0],(24,44),[25,30,35,40],ORANGE),
+       ('夜间地表温度',cols[1],(19,28),[20,22,24,26,28],BLUE),
+       ('昼夜地表温差',cols[2],(-1,21),[0,5,10,15,20],TEAL)]
+histograms=[]
+for title,c,ylim,ticks,color in specs:
+    xedges=np.linspace(0,100,41)
+    yedges=np.arange(ylim[0],ylim[1]+.001,.5)
+    h,_,_=np.histogram2d(df.pct,df[c],bins=[xedges,yedges])
+    if int(h.sum())!=len(df):
+        raise ValueError(f'{c}存在超出图示温度范围的样本，请先调整specs中的范围')
+    histograms.append((h,xedges,yedges))
+vmax=max(h.max() for h,_,_ in histograms)
+stops=[(0,(228,241,246)),(.35,(152,198,215)),(.7,(64,132,169)),(1,(23,63,96))]
+def freq_color(n):
+    t=np.log(n)/np.log(max(vmax,2)) if n>=1 else 0
+    for (a,ca),(b,cb) in zip(stops[:-1],stops[1:]):
+        if a<=t<=b:
+            w=(t-a)/(b-a)
+            return tuple(round(ca[j]*(1-w)+cb[j]*w) for j in range(3))
+    return stops[-1][1]
 
+canvas('用颜色看清水体比例与温度的分布',
+       f'苏州 · 2021年6—8月 · {len(df):,}个网格  |  颜色越深，落在该区间内的网格越多')
+for i,((title,c,ylim,ticks,color),(h,xe,ye)) in enumerate(zip(specs,histograms)):
+    left,width,top,bottom=85+i*500,440,210,546
+    text(left,145,title,19,INK,bold=True)
+    text(left,182,'温差（°C）' if i==2 else '温度（°C）',12)
+    def mx(x):return left+x/100*width
+    def my(y):return bottom-(y-ylim[0])/(ylim[1]-ylim[0])*(bottom-top)
+    for ix,iy in zip(*np.nonzero(h)):
+        rect((mx(xe[ix]),my(ye[iy+1]),mx(xe[ix+1]),my(ye[iy])),freq_color(h[ix,iy]))
+    for y in ticks:
+        text(left-12,my(y),str(y),12,anchor='rm')
+        line([(left-4,my(y)),(left,my(y))],'#B7C2CA')
+    line([(left,top),(left,bottom),(left+width,bottom)],'#B7C2CA')
+    for x in [0,20,40,60,80,100]:
+        line([(mx(x),bottom),(mx(x),bottom+4)],'#B7C2CA')
+        text(mx(x),bottom+14,str(x),12,anchor='mt')
+    text(left+width/2,591,'永久水体面积比例（%）',14,anchor='mt')
+text(600,638,'每格样本数',12,anchor='ra')
+cbx,cbw=620,330
+for j in range(330):
+    n=np.exp(j/329*np.log(max(vmax,2)))
+    rect((cbx+j,632,cbx+j+1,644),freq_color(n))
+for n in sorted(set([1,3,10,30,100,int(vmax)])):
+    if n<=vmax:
+        x=cbx+np.log(n)/np.log(max(vmax,2))*cbw
+        text(x,651,str(n),10,anchor='mt')
+text(980,636,'对数色阶',11)
+finish('suzhou_density_heatmap.png',
+       '每个色块对应水体比例2.5个百分点 × 温度0.5°C；三个面板使用相同的样本数色阶。空白处无样本。',
+       '数据：MODIS Aqua、ESA WorldCover 2021。温差为昼夜两次过境观测之差。')
+
+# Means preserve the exact day - night = difference identity within each group.
+groups=np.minimum((df.pct/20).astype(int),4)
+summary=[]
+for j in range(5):
+    part=df.loc[groups.eq(j)]
+    if part.empty:
+        raise ValueError(f'水体比例{j*20}—{(j+1)*20}%分组无有效样本')
+    means=part[cols].mean()
+    assert abs(means[cols[0]]-means[cols[1]]-means[cols[2]])<1e-9
+    summary.append((len(part),*means.to_list()))
+assert sum(s[0] for s in summary)==len(df)
+canvas('从少水到多水，昼夜温度差距逐渐收窄',
+       f'苏州 · 2021年6—8月 · {len(df):,}个网格  |  每20个百分点分组，比较昼夜温度均值')
+text(67,151,'永久水体比例',15,INK,bold=True)
+dot(1224,160,BLUE,5)
+text(1239,151,'夜间',14,BLUE)
+dot(1351,160,ORANGE,5)
+text(1366,151,'白天',14,ORANGE)
+left,right,top,bottom=280,1490,207,560
+def tx(t):return left+(t-20)/18*(right-left)
+for t in [20,22,24,26,28,30,32,34,36,38]:
+    x=tx(t)
+    line([(x,top),(x,bottom)],GRID)
+    text(x,bottom+16,str(t),12,anchor='mt')
+for j,(n,day,night,delta) in enumerate(summary):
+    y=242+j*65
+    text(67,y-10,f'{20*j}–{20*(j+1)}%',19,INK,bold=True)
+    text(67,y+19,f'n = {n:,}',11)
+    line([(tx(night),y),(tx(day),y)],'#B5C9D2',4)
+    dot(tx(night),y,BLUE,7)
+    dot(tx(day),y,ORANGE,7)
+    text(tx(night)-16,y,f'{night:.1f}°',15,BLUE,anchor='rm')
+    text(tx(day)+16,y,f'{day:.1f}°',15,ORANGE,anchor='lm')
+    mid=(tx(night)+tx(day))/2
+    # Label is placed above the connector, without obscuring short ranges.
+    text(mid,y-18,f'温差 {delta:.1f}°C',13,TEAL,anchor='mb',bold=True)
+line([(left,bottom),(right,bottom)],'#B7C2CA')
+text((left+right)/2,613,'地表温度（°C）',15,anchor='mt')
+finish('suzhou_day_night_ranges.png',
+       '圆点为组内昼、夜地表温度均值；连接线长度即组内平均昼夜温差。分组左闭右开，最后一组含100%。',
+       '数据：MODIS Aqua、ESA WorldCover 2021。温差为两次过境观测之差；分组结果表示关联。')
+print(f'有效样本：{len(df):,}；密度图单格样本数最大值：{int(vmax)}')
+print('分组统计（样本量、白天均温、夜间均温、平均温差）：',summary)
+print('已保存：',out/'suzhou_density_heatmap.png')
+print('已保存：',out/'suzhou_day_night_ranges.png')
