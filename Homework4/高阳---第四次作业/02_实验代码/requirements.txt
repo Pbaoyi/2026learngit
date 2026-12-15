@@ -1,0 +1,5 @@
+# 复算指标、空间检验及中文图。重新训练时另装对应 CUDA 版本的 PyTorch。
+numpy>=1.26,<3
+-r plots.txt
+# 仅在从原始 LamaH-CE 重新构建河网数据时使用。
+pyproj>=3.6,<4

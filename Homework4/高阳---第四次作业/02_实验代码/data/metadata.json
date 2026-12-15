@@ -1,0 +1,27 @@
+{
+  "outlet": 613,
+  "name": "Ingolstadt Luitpoldstrasse",
+  "river": "Donau",
+  "stations": 74,
+  "edges": 73,
+  "crs": "ETRS89 / LAEA Europe (EPSG:3035)",
+  "k": 3,
+  "train_end": 20051231,
+  "validation_end": 20101231,
+  "start": 19810101,
+  "end": 20171231,
+  "variables": [
+    "prec",
+    "2m_temp_mean",
+    "total_et",
+    "qobs"
+  ],
+  "source": "https://doi.org/10.5281/zenodo.5153305",
+  "upstream_total": 96,
+  "met_missing": 0,
+  "coverage_min": [
+    0.8466761581425911,
+    0.9485213581599123,
+    0.9468126710989441
+  ]
+}
