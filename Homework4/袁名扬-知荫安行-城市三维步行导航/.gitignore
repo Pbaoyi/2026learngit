@@ -1,0 +1,17 @@
+# Local Environment & Private API Credentials (NEVER commit)
+.env
+
+# Python Virtual Environment & Bytecode Cache
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw Tile Cache (regenerable via scripts/01e_fetch_amap_clean_mosaic.py)
+data/raw/amap_clean_tiles/
+
+# OS / IDE Metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
