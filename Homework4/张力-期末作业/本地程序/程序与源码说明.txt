@@ -1,0 +1,24 @@
+﻿本地复核版　｜　程序与源码说明
+
+日常打开请用上级文件夹的 03 启动器。已包含运行文件，无需安装开发依赖。直接双击 dist/index.html 可能受浏览器本地读取限制。
+
+代码位置
+dist/index.html、app.js、app.css、research-ui.js 为网页入口与界面代码。
+dist/visual-mask.js、visual-mask.css 负责两期影像、交互圈选和排除区管理。
+dist/review-lab.js 负责植被阈值、固定样本逐日剔除与复核结果导出。
+src/analysis.js、research.js、imagery.js 提供分析、分带和影像处理。
+src/worker.js、paired.js 是计算线程与影像核查模块入口。
+dist/data 保留金鸡湖计算所需的裁剪观测、预览、模板和案例结果。
+scripts 提供本地服务器、Windows 启动器和两个计算模块的构建脚本。
+tests 提供基础计算、观测质量、几何和数据读取测试，fixtures 为参考结果。依赖授权信息见 dist/licenses.txt、dist/vendor 及各模块的 LEGAL 文本。
+
+开发复核（可选）
+在本目录打开终端，用 Node.js 和 pnpm 执行以下命令。安装依赖可能需要联网，建议在副本中进行。提交包已含构建成果。
+
+pnpm install --frozen-lockfile
+pnpm test
+pnpm build
+pnpm dev
+
+构建仅更新 dist 下的 analysis-worker.js、evidence-bundle.js 及相应授权文本。其余网页脚本和配套数据直接使用 dist 中的文件。逐项复算表的两个 Node.js 脚本位于上一级的 06_复算数据，无需第三方依赖。
+
