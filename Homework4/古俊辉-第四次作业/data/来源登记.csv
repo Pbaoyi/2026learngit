@@ -1,0 +1,8 @@
+﻿来源编号,数据名称,数据来源,官方网址,数据年份,空间分辨率,坐标系,数据许可
+B01,杭州国土空间总体规划批复,国务院,https://app.www.gov.cn/govdata/gov/202410/24/520987/article.html,批复2024-10-20,文本,不适用,政府公开文件，引用注明来源
+B02,杭州总规公开稿及附图10中心城区范围,杭州市人民政府编制，市规划和自然资源局、市规划设计研究院制图,https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web149/site/attach/0/a57ace3f408f42dba035f14778d10044.pdf,图件2024-10，公开稿2025-02,整页栅格3178×2245像素，见图上比例尺,无可用的页内地理配准参数,政府公开查阅，未见矢量开放许可
+T01,CPTOND-2025杭州公交与地铁,Wang等 / Figshare v2,https://api.figshare.com/v2/articles/29377427,采集2025-06；v2更新2025-09-23,站点、线路、站间线段,原始EPSG:4326；整理EPSG:32651,CC BY 4.0
+R01,OSM原始道路及节点网络,OpenStreetMap贡献者 / Geofabrik,https://download.geofabrik.de/asia/china/zhejiang/index.html,固定归档2026-01-01；PBF头2026-01-01T21:21:30Z,道路、步道与连接节点,原始EPSG:4326；整理EPSG:32651,ODbL 1.0；© OpenStreetMap contributors
+P01,中国2024约束型人口计数 R2025A v1 (Alpha),WorldPop / University of Southampton,https://hub.worldpop.org/geodata/summary?id=72926,2024估计，R2025A v1,3角秒，赤道约100m,EPSG:4326；保留原生仿射,CC BY 4.0；DOI 10.5258/SOTON/WP00839
+L01,VIIRS年夜光V2.2,Earth Observation Group / Earth Engine,https://developers.google.com/earth-engine/datasets/catalog/NOAA_VIIRS_DNB_ANNUAL_V22,2024；影像20240101,15角秒；目录463.83m,EPSG:4326；原生仿射,目录标示公共领域
+C01,OSM零售、餐饮、住宿及其他商业POI,OpenStreetMap贡献者 / Geofabrik,https://download.geofabrik.de/asia/china/zhejiang/index.html,固定归档2026-01-01；PBF头2026-01-01T21:21:30Z,节点、设施面及关系,原始EPSG:4326；整理EPSG:32651,ODbL 1.0；© OpenStreetMap contributors
