@@ -1,0 +1,690 @@
+{
+  "type": "FeatureCollection",
+  "name": "南京玄武湖绿地跨城验证",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "G001",
+        "name": "网格 001",
+        "category": "稳定接近零",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-18",
+        "orig_date_after": "2025-08-18",
+        "eligible_pairs": 9,
+        "changed_pairs": 6,
+        "flip_pairs": 0,
+        "single_50m": 0.013540584852799409,
+        "median_50m": -0.024029346333967694,
+        "common_50m": 74,
+        "total_50m": 74,
+        "cov_50m": 100,
+        "usable_50m": true,
+        "single_100m": -0.006831426212145275,
+        "median_100m": -0.027182892381146018,
+        "common_100m": 179,
+        "total_100m": 179,
+        "cov_100m": 100,
+        "usable_100m": true,
+        "single_150m": -0.012234339572962383,
+        "median_150m": -0.023546654947342427,
+        "common_150m": 310,
+        "total_150m": 315,
+        "cov_150m": 98.41,
+        "usable_150m": true,
+        "band_0_50_single": 0.013540584852799421,
+        "band_0_50_median": -0.024029346333967673,
+        "band_0_50_common": 74,
+        "band_0_50_usable": true,
+        "band_50_100_single": -0.0211888435341063,
+        "band_50_100_median": -0.029405391500109717,
+        "band_50_100_common": 105,
+        "band_50_100_usable": true,
+        "band_100_150_single": -0.019616946378964505,
+        "band_100_150_median": -0.01857805570573297,
+        "band_100_150_common": 131,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "日期敏感"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.79449999964461,
+              32.072134351136434
+            ],
+            [
+              118.79556483896593,
+              32.07211926299451
+            ],
+            [
+              118.7955527331745,
+              32.07150000809387
+            ],
+            [
+              118.7945000000029,
+              32.07150000000182
+            ],
+            [
+              118.79449999964461,
+              32.072134351136434
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "G002",
+        "name": "网格 002",
+        "category": "设置敏感",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-18",
+        "orig_date_after": "2025-08-18",
+        "eligible_pairs": 11,
+        "changed_pairs": 7,
+        "flip_pairs": 0,
+        "single_50m": -0.03447412916376613,
+        "median_50m": -0.05212026155447658,
+        "common_50m": 79,
+        "total_50m": 79,
+        "cov_50m": 100,
+        "usable_50m": true,
+        "single_100m": -0.011545466577233432,
+        "median_100m": -0.026033637421422173,
+        "common_100m": 215,
+        "total_100m": 227,
+        "cov_100m": 94.71,
+        "usable_100m": true,
+        "single_150m": -0.003996869983686535,
+        "median_150m": -0.012996712398915644,
+        "common_150m": 316,
+        "total_150m": 332,
+        "cov_150m": 95.18,
+        "usable_150m": true,
+        "band_0_50_single": -0.03447412916376621,
+        "band_0_50_median": -0.052120261554476584,
+        "band_0_50_common": 79,
+        "band_0_50_usable": true,
+        "band_50_100_single": 0.0017733888958258938,
+        "band_50_100_median": -0.010880377814721535,
+        "band_50_100_common": 136,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.012071924745151312,
+        "band_100_150_median": 0.014755157698499093,
+        "band_100_150_common": 101,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "日期敏感"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.79449999953871,
+              32.07321672307515
+            ],
+            [
+              118.79558599324444,
+              32.073201334817455
+            ],
+            [
+              118.79556483896593,
+              32.07211926299451
+            ],
+            [
+              118.79449999964461,
+              32.072134351136434
+            ],
+            [
+              118.79449999953871,
+              32.07321672307515
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "G003",
+        "name": "网格 003",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-18",
+        "orig_date_after": "2025-08-18",
+        "eligible_pairs": 10,
+        "changed_pairs": 8,
+        "flip_pairs": 0,
+        "single_50m": 0.08985493012836998,
+        "median_50m": 0.18124955466815407,
+        "common_50m": 7,
+        "total_50m": 17,
+        "cov_50m": 41.18,
+        "usable_50m": false,
+        "single_100m": -0.021780082041567006,
+        "median_100m": 0.008008479360829712,
+        "common_100m": 55,
+        "total_100m": 67,
+        "cov_100m": 82.09,
+        "usable_100m": true,
+        "single_150m": -0.013917990439520134,
+        "median_150m": -0.00892725664623606,
+        "common_150m": 127,
+        "total_150m": 139,
+        "cov_150m": 91.37,
+        "usable_150m": true,
+        "band_0_50_single": 0.08985493012837001,
+        "band_0_50_median": 0.18124955466815404,
+        "band_0_50_common": 7,
+        "band_0_50_usable": false,
+        "band_50_100_single": -0.03806018798301617,
+        "band_50_100_median": -0.017255844121488433,
+        "band_50_100_common": 48,
+        "band_50_100_usable": true,
+        "band_100_150_single": -0.007912226021289825,
+        "band_100_150_median": -0.021864277207189135,
+        "band_100_150_common": 72,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.79560551811355,
+              32.0742000082715
+            ],
+            [
+              118.79558599324444,
+              32.073201334817455
+            ],
+            [
+              118.79449999953871,
+              32.07321672307515
+            ],
+            [
+              118.79449999999504,
+              32.07420000000316
+            ],
+            [
+              118.79560551811355,
+              32.0742000082715
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "G004",
+        "name": "网格 004",
+        "category": "稳定接近零",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-18",
+        "orig_date_after": "2025-08-18",
+        "eligible_pairs": 9,
+        "changed_pairs": 5,
+        "flip_pairs": 0,
+        "single_50m": -0.007423578569340283,
+        "median_50m": -0.0007557894975420698,
+        "common_50m": 63,
+        "total_50m": 67,
+        "cov_50m": 94.03,
+        "usable_50m": true,
+        "single_100m": -0.009844547911704304,
+        "median_100m": -0.011594274940041838,
+        "common_100m": 154,
+        "total_100m": 162,
+        "cov_100m": 95.06,
+        "usable_100m": true,
+        "single_150m": -0.0021907834124872405,
+        "median_150m": -0.014755925060961128,
+        "common_150m": 254,
+        "total_150m": 262,
+        "cov_150m": 96.95,
+        "usable_150m": true,
+        "band_0_50_single": -0.007423578569340328,
+        "band_0_50_median": -0.0007557894975420028,
+        "band_0_50_common": 63,
+        "band_0_50_usable": true,
+        "band_50_100_single": -0.011520603610264076,
+        "band_50_100_median": -0.019097841784849273,
+        "band_50_100_common": 91,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.00959601391630713,
+        "band_100_150_median": -0.019624866247177124,
+        "band_100_150_common": 100,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "日期敏感"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.7955527331745,
+              32.07150000809387
+            ],
+            [
+              118.79556483896593,
+              32.07211926299451
+            ],
+            [
+              118.79683564976213,
+              32.072101244641274
+            ],
+            [
+              118.7968238878527,
+              32.07150000620149
+            ],
+            [
+              118.7955527331745,
+              32.07150000809387
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "G005",
+        "name": "网格 005",
+        "category": "设置敏感",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-18",
+        "orig_date_after": "2025-08-18",
+        "eligible_pairs": 11,
+        "changed_pairs": 8,
+        "flip_pairs": 1,
+        "single_50m": 0.051322711072862126,
+        "median_50m": 0.04714634399861095,
+        "common_50m": 40,
+        "total_50m": 44,
+        "cov_50m": 90.91,
+        "usable_50m": true,
+        "single_100m": 0.0033082468562746215,
+        "median_100m": -0.000639211041980392,
+        "common_100m": 146,
+        "total_100m": 150,
+        "cov_100m": 97.33,
+        "usable_100m": true,
+        "single_150m": -0.005425245192869799,
+        "median_150m": -0.01225710488537668,
+        "common_150m": 281,
+        "total_150m": 297,
+        "cov_150m": 94.61,
+        "usable_150m": true,
+        "band_0_50_single": 0.05132271107286215,
+        "band_0_50_median": 0.04714634399861097,
+        "band_0_50_common": 40,
+        "band_0_50_usable": true,
+        "band_50_100_single": -0.014810418885833811,
+        "band_50_100_median": -0.01867149596295829,
+        "band_50_100_common": 106,
+        "band_50_100_usable": true,
+        "band_100_150_single": -0.014870355112685097,
+        "band_100_150_median": -0.02482164193082739,
+        "band_100_150_common": 135,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "换日期翻转"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.79556483896593,
+              32.07211926299451
+            ],
+            [
+              118.79558599324444,
+              32.073201334817455
+            ],
+            [
+              118.79685681899296,
+              32.073183315712036
+            ],
+            [
+              118.79683564976213,
+              32.072101244641274
+            ],
+            [
+              118.79556483896593,
+              32.07211926299451
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "G006",
+        "name": "网格 006",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50,100",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-18",
+        "orig_date_after": "2025-08-18",
+        "eligible_pairs": 10,
+        "changed_pairs": 6,
+        "flip_pairs": 0,
+        "single_50m": null,
+        "median_50m": null,
+        "common_50m": 0,
+        "total_50m": 0,
+        "cov_50m": 0,
+        "usable_50m": false,
+        "single_100m": 0.19724209606647491,
+        "median_100m": 0.260376737639308,
+        "common_100m": 5,
+        "total_100m": 7,
+        "cov_100m": 71.43,
+        "usable_100m": false,
+        "single_150m": 0.0053866142200099665,
+        "median_150m": 0.019321559348868034,
+        "common_150m": 90,
+        "total_150m": 104,
+        "cov_150m": 86.54,
+        "usable_150m": true,
+        "band_0_50_single": null,
+        "band_0_50_median": null,
+        "band_0_50_common": 0,
+        "band_0_50_usable": false,
+        "band_50_100_single": 0.19724209606647491,
+        "band_50_100_median": 0.26037673763930796,
+        "band_50_100_common": 5,
+        "band_50_100_usable": false,
+        "band_100_150_single": -0.005899002359193914,
+        "band_100_150_median": 0.005141842978842118,
+        "band_100_150_common": 85,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.79687671017504,
+              32.07420000584949
+            ],
+            [
+              118.79685681899296,
+              32.073183315712036
+            ],
+            [
+              118.79558599324444,
+              32.073201334817455
+            ],
+            [
+              118.79560551811355,
+              32.0742000082715
+            ],
+            [
+              118.79687671017504,
+              32.07420000584949
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "G007",
+        "name": "网格 007",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-18",
+        "orig_date_after": "2025-08-18",
+        "eligible_pairs": 9,
+        "changed_pairs": 4,
+        "flip_pairs": 0,
+        "single_50m": null,
+        "median_50m": null,
+        "common_50m": 0,
+        "total_50m": 0,
+        "cov_50m": 0,
+        "usable_50m": false,
+        "single_100m": -0.010436798652840973,
+        "median_100m": -0.013972418175803303,
+        "common_100m": 36,
+        "total_100m": 44,
+        "cov_100m": 81.82,
+        "usable_100m": true,
+        "single_150m": 0.006555725162455839,
+        "median_150m": 0.010253575211818022,
+        "common_150m": 109,
+        "total_150m": 117,
+        "cov_150m": 93.16,
+        "usable_150m": true,
+        "band_0_50_single": null,
+        "band_0_50_median": null,
+        "band_0_50_common": 0,
+        "band_0_50_usable": false,
+        "band_50_100_single": -0.010436798652840985,
+        "band_50_100_median": -0.01397241817580329,
+        "band_50_100_common": 36,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.014935599920684344,
+        "band_100_150_median": 0.02220064044406969,
+        "band_100_150_common": 73,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.7968238878527,
+              32.07150000620149
+            ],
+            [
+              118.79683564976213,
+              32.072101244641274
+            ],
+            [
+              118.79749999965884,
+              32.07209181999604
+            ],
+            [
+              118.79749999999942,
+              32.071499999996696
+            ],
+            [
+              118.7968238878527,
+              32.07150000620149
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "G008",
+        "name": "网格 008",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50,100",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-18",
+        "orig_date_after": "2025-08-18",
+        "eligible_pairs": 11,
+        "changed_pairs": 5,
+        "flip_pairs": 0,
+        "single_50m": null,
+        "median_50m": null,
+        "common_50m": 0,
+        "total_50m": 0,
+        "cov_50m": 0,
+        "usable_50m": false,
+        "single_100m": 0.07693345636129378,
+        "median_100m": 0.06878054112195964,
+        "common_100m": 25,
+        "total_100m": 29,
+        "cov_100m": 86.21,
+        "usable_100m": false,
+        "single_150m": 0.00956958073001457,
+        "median_150m": 0.00905259264614977,
+        "common_150m": 103,
+        "total_150m": 111,
+        "cov_150m": 92.79,
+        "usable_150m": true,
+        "band_0_50_single": null,
+        "band_0_50_median": null,
+        "band_0_50_common": 0,
+        "band_0_50_usable": false,
+        "band_50_100_single": 0.0769334563612938,
+        "band_50_100_median": 0.06878054112195969,
+        "band_50_100_common": 25,
+        "band_50_100_usable": false,
+        "band_100_150_single": -0.012021405049241506,
+        "band_100_150_median": -0.010090980583276505,
+        "band_100_150_common": 78,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.79749999965884,
+              32.07209181999604
+            ],
+            [
+              118.79683564976213,
+              32.072101244641274
+            ],
+            [
+              118.79685681899296,
+              32.073183315712036
+            ],
+            [
+              118.79749999952972,
+              32.073174191161236
+            ],
+            [
+              118.79749999965884,
+              32.07209181999604
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "G009",
+        "name": "网格 009",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50,100,150",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-18",
+        "orig_date_after": "2025-08-18",
+        "eligible_pairs": 0,
+        "changed_pairs": 0,
+        "flip_pairs": 0,
+        "single_50m": null,
+        "median_50m": null,
+        "common_50m": 0,
+        "total_50m": 0,
+        "cov_50m": 0,
+        "usable_50m": false,
+        "single_100m": null,
+        "median_100m": null,
+        "common_100m": 0,
+        "total_100m": 0,
+        "cov_100m": 0,
+        "usable_100m": false,
+        "single_150m": 0.4017711564898491,
+        "median_150m": 0.3544210359454155,
+        "common_150m": 5,
+        "total_150m": 5,
+        "cov_150m": 100,
+        "usable_150m": false,
+        "band_0_50_single": null,
+        "band_0_50_median": null,
+        "band_0_50_common": 0,
+        "band_0_50_usable": false,
+        "band_50_100_single": null,
+        "band_50_100_median": null,
+        "band_50_100_common": 0,
+        "band_50_100_usable": false,
+        "band_100_150_single": 0.40177115648984907,
+        "band_100_150_median": 0.3544210359454155,
+        "band_100_150_common": 5,
+        "band_100_150_usable": false,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.79749999952972,
+              32.073174191161236
+            ],
+            [
+              118.79685681899296,
+              32.073183315712036
+            ],
+            [
+              118.79687671017504,
+              32.07420000584949
+            ],
+            [
+              118.79749999999656,
+              32.0741999999995
+            ],
+            [
+              118.79749999952972,
+              32.073174191161236
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

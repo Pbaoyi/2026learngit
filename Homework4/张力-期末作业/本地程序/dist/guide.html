@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>使用说明 — 绿地变化分析</title>
+  <link rel="stylesheet" href="app.css">
+  <style>body{overflow:auto}article{max-width:860px;margin:44px auto 64px;padding:0 24px;line-height:1.9}h1{font-size:30px;margin:14px 0}h2{margin-top:32px;font-size:21px}li{margin:10px 0}a{color:#195c49}</style>
+</head>
+<body>
+<article>
+  <a href="index.html">← 返回分析工作台</a>
+  <h1>用自己的边界检查绿地变化与尺度/日期敏感性</h1>
+  <p>默认案例为苏州金鸡湖西岸（18 个岸段）。无需安装 QGIS 或启动本地后端，打开网页即可查看<strong>六组对照</strong>、<strong>稳定性分类</strong>、<strong>日期敏感性</strong>，以及<strong>空间分带</strong>、<strong>观测质量</strong>、<strong>真实影像证据探针</strong>与<strong>核查记录</strong>。</p>
+
+  <h2>开始一次新分析</h2>
+  <ol>
+    <li>点击右上角“新建分析”，在地图上圈选区域、绘制线路，或上传 WGS84 经纬度的 GeoJSON / KML（也可一键载入城市广场周边样例，或直接导入此前保存的结果 JSON）。</li>
+    <li>选择前后两个年份，以及两年相同的连续 1–3 个月；线路模式可指定沿绘制方向的左侧、右侧或两侧。</li>
+    <li>点击“开始分析”。计算在浏览器 Web Worker 后台并行拉取 Sentinel-2 影像并完成统计，期间请保持页面打开；可随时点击“取消分析”终止。</li>
+    <li>利用结果面板顶部的分类概览芯片快速筛选或定位“原六组一致”“原六组分歧”“六组有下降”“换日变类”“翻转线索”“覆盖不足”单元，切换 50 / 100 / 150 m 与单景/中位数，或在“日期敏感性”视图逐组检验替换日期对。首选当前单元的可用替换组合，原选组合标注为基准。原六组一致只描述固定日期下的分类。六组有下降指任一合格组合下降，换日变类指同宽度分类发生变化，翻转线索指同一方法跨宽度越过正负阈值。各项可能重叠。</li>
+    <li>点击“导出结果”，支持下载<strong>完整 JSON</strong>（可在任意浏览器重新导入复核）、<strong>六组对照 CSV</strong>、<strong>空间分带与观测质量 CSV</strong>，以及可直接拖入 QGIS / ArcGIS 制图的<strong>分析单元 GeoJSON</strong>。</li>
+  </ol>
+
+  <h2>四项深度核查功能</h2>
+  <ul>
+    <li><strong>空间分带（0–50 / 50–100 / 100–150 m）</strong>：将重叠的累计范围拆分为互不重叠的三层距离带，地图同步叠加三环边界；各带按共同像元数加权可精确还原累计均值，用于定位跨宽度翻转究竟来自近岸混合带还是内陆绿地。每带独立检查 ≥30 像元与 ≥60% 覆盖率门槛。</li>
+    <li><strong>影像证据与双期同步像元探针</strong>：在同一 10 m 网格与统一反射率拉伸（0–0.3，gamma 2.2）下并排查看双期<strong>真彩色（B4/B3/B2）</strong>、<strong>单期 NDVI</strong>、<strong>共同像元 ΔNDVI 差值</strong>、<strong>SCL 云与云影分类</strong>、<strong>共同像元位置</strong>及<strong>所选月份有效观测次数</strong>，支持叠加三层分带轮廓，鼠标悬停任意像元即可同步读取双期数值。若证据共同像元数与统计表不一致，系统会拒绝显示以防误导。</li>
+    <li><strong>观测质量与季内 IQR</strong>：汇总各年有效观测次数的最小值、中位数、最大值、满足 ≥3 次观测的像元比例及逐日有效像元分布，并给出原六组共同像元的平均季内四分位距（IQR）。IQR 仅描述季内观测波动，不是统计置信区间。</li>
+    <li><strong>桌面复核与外部独立核查</strong>：严格区分“同一批 Sentinel-2 影像的桌面复核”与“外部独立证据（同期高分影像、现场照片、精确施工养护记录）”。默认案例的核查编辑独立保存在本地浏览器，不会覆盖“上次自选区域分析”；导出 JSON 可跨设备流转保存。</li>
+  </ul>
+
+  <h2>结果阅读与适用边界</h2>
+  <p>变化量定义为“后期 NDVI − 前期 NDVI”。同一宽度内固定共同有效像元；替换日期对时重新取原选、替换与两年中位数的共同交集复算。每年每像元至少 3 次有效观测（SCL 4 植被 / 5 非植被，剔除参考水体）才参与中位数；判读要求共同像元 ≥30 且覆盖率 ≥60%。±0.03 为默认描述性阈值，可在参数中调整；“接近零”不代表地面绝无变化，“覆盖不足”代表有效样本受云影或水陆边界限制而暂不作方向判读。</p>
+  <p>支持分析面积 0.003–10 km²（外包矩形 ≤20 km²），线路长度 80 m–10 km，最多 5000 个边界节点、180 个分析单元。金鸡湖 2024/2025 年 7–8 月范围内自动复用已核验数据包极速重算；其他城市或年份由浏览器从公开目录按需分块读取，遇到分块残缺会报错停止，绝不静默生成残缺统计。两期 NDVI 差异不等同于长期趋势、绿地面积分类或工程因果效应。</p>
+
+  <h2>数据隐私与组件来源</h2>
+  <p>边界文件与核查记录均在本地浏览器内解析存储，不上传至本站数据库。远程检索影像时仅向 <a href="https://element84.com/earth-search/" target="_blank" rel="noopener">Earth Search（Sentinel-2 L2A Collection 1）</a> 发送外包矩形与时间范围；街道底图瓦片由 OpenStreetMap 提供。地图联动交互参考 <a href="https://github.com/bilawalsidhu/gods-eye-view" target="_blank" rel="noopener">God’s Eye View</a>，空间计算采用 Leaflet、GeoTIFF.js、Proj4js 与 JSTS（<a href="licenses.txt">查看开源许可汇总</a>）。</p>
+</article>
+</body>
+</html>

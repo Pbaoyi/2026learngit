@@ -1,0 +1,1274 @@
+{
+  "type": "FeatureCollection",
+  "name": "金鸡湖西岸",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S01",
+        "name": "S01",
+        "category": "稳定接近零",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 4,
+        "changed_pairs": 2,
+        "flip_pairs": 0,
+        "single_50m": -0.013945510184566957,
+        "median_50m": -0.010121956520015374,
+        "common_50m": 40,
+        "total_50m": 46,
+        "cov_50m": 86.96,
+        "usable_50m": true,
+        "single_100m": 0.006786225241310685,
+        "median_100m": 0.01897404968393234,
+        "common_100m": 89,
+        "total_100m": 95,
+        "cov_100m": 93.68,
+        "usable_100m": true,
+        "single_150m": 0.007942723327477533,
+        "median_150m": 0.02652000084053725,
+        "common_150m": 130,
+        "total_150m": 136,
+        "cov_150m": 95.59,
+        "usable_150m": true,
+        "band_0_50_single": -0.013945510184566957,
+        "band_0_50_median": -0.010121956520015374,
+        "band_0_50_common": 40,
+        "band_0_50_usable": true,
+        "band_50_100_single": 0.02371009089508835,
+        "band_50_100_median": 0.04272589148307333,
+        "band_50_100_common": 49,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.010453170392571426,
+        "band_100_150_median": 0.04290023627804547,
+        "band_100_150_common": 41,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "稳定接近零代表岸段（原选六组均在 ±0.03 内）"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.67915388159273,
+            31.322861757126738
+          ],
+          [
+            120.67926775031829,
+            31.322503042728517
+          ],
+          [
+            120.67912736289387,
+            31.32222992318644
+          ],
+          [
+            120.6790288659264,
+            31.321849436328783
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S02",
+        "name": "S02",
+        "category": "设置敏感",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 4,
+        "changed_pairs": 2,
+        "flip_pairs": 1,
+        "single_50m": 0.03682180506087119,
+        "median_50m": 0.009770372461888098,
+        "common_50m": 31,
+        "total_50m": 33,
+        "cov_50m": 93.94,
+        "usable_50m": true,
+        "single_100m": 0.04534553211521019,
+        "median_100m": 0.01927693583297007,
+        "common_100m": 66,
+        "total_100m": 68,
+        "cov_100m": 97.06,
+        "usable_100m": true,
+        "single_150m": 0.045205750324307604,
+        "median_150m": 0.024683436101421395,
+        "common_150m": 94,
+        "total_150m": 96,
+        "cov_150m": 97.92,
+        "usable_150m": true,
+        "band_0_50_single": 0.03682180506087119,
+        "band_0_50_median": 0.009770372461888098,
+        "band_0_50_common": 31,
+        "band_0_50_usable": true,
+        "band_50_100_single": 0.05289511893476759,
+        "band_50_100_median": 0.02769703481878553,
+        "band_50_100_common": 35,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.044876264674322944,
+        "band_100_150_median": 0.03742732959134238,
+        "band_100_150_common": 28,
+        "band_100_150_usable": false,
+        "review_status": "待独立核查",
+        "review_reason": "换日期跨宽度翻转案例（替换日期 50→150 m 由 -0.060 翻转为 +0.048）"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.6790288659264,
+            31.321849436328783
+          ],
+          [
+            120.67902180055884,
+            31.321822143205214
+          ],
+          [
+            120.6791251665655,
+            31.32146323889268
+          ],
+          [
+            120.67912971020826,
+            31.32085000536138
+          ],
+          [
+            120.67907506940854,
+            31.320835245012166
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S03",
+        "name": "S03",
+        "category": "设置敏感",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 5,
+        "changed_pairs": 4,
+        "flip_pairs": 1,
+        "single_50m": 0.013595384014163004,
+        "median_50m": -0.0024813821756928837,
+        "common_50m": 46,
+        "total_50m": 46,
+        "cov_50m": 100,
+        "usable_50m": true,
+        "single_100m": 0.05085410601168405,
+        "median_100m": 0.013268722018567911,
+        "common_100m": 112,
+        "total_100m": 112,
+        "cov_100m": 100,
+        "usable_100m": true,
+        "single_150m": 0.056206402134704875,
+        "median_150m": 0.016641656039518126,
+        "common_150m": 178,
+        "total_150m": 178,
+        "cov_150m": 100,
+        "usable_150m": true,
+        "band_0_50_single": 0.013595384014163004,
+        "band_0_50_median": -0.0024813821756928837,
+        "band_0_50_common": 46,
+        "band_0_50_usable": true,
+        "band_50_100_single": 0.07682230619177448,
+        "band_50_100_median": 0.02424606736608301,
+        "band_50_100_common": 66,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.0652890864646796,
+        "band_100_150_median": 0.02236542286294879,
+        "band_100_150_common": 66,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "换日期跨宽度翻转案例（替换日期 50→150 m 由 -0.066 翻转为 +0.063）"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.67907506940854,
+            31.320835245012166
+          ],
+          [
+            120.67837824092608,
+            31.320647005392726
+          ],
+          [
+            120.67821973273762,
+            31.320256305596846
+          ],
+          [
+            120.6782114002165,
+            31.320238437493245
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S04",
+        "name": "S04 城市广场",
+        "category": "稳定接近零",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 5,
+        "changed_pairs": 4,
+        "flip_pairs": 0,
+        "single_50m": -0.006658996712455216,
+        "median_50m": -0.004151665230026646,
+        "common_50m": 42,
+        "total_50m": 63,
+        "cov_50m": 66.67,
+        "usable_50m": true,
+        "single_100m": -0.0007695123176431637,
+        "median_100m": -0.007144308255600004,
+        "common_100m": 116,
+        "total_100m": 137,
+        "cov_100m": 84.67,
+        "usable_100m": true,
+        "single_150m": 0.014180744862435202,
+        "median_150m": 0.0024496149754389142,
+        "common_150m": 202,
+        "total_150m": 223,
+        "cov_150m": 90.58,
+        "usable_150m": true,
+        "band_0_50_single": -0.006658996712455216,
+        "band_0_50_median": -0.004151665230026646,
+        "band_0_50_common": 42,
+        "band_0_50_usable": true,
+        "band_50_100_single": 0.0025731680145474603,
+        "band_50_100_median": -0.00884283537822272,
+        "band_50_100_common": 74,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.03434620803556416,
+        "band_100_150_median": 0.0153902556126542,
+        "band_100_150_common": 86,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "日期敏感重点公共空间（替换日期 100/150 m 转为下降，无跨宽度翻转）"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.6782114002165,
+            31.320238437493245
+          ],
+          [
+            120.67805006021516,
+            31.31989246165227
+          ],
+          [
+            120.67788889816667,
+            31.319609945632223
+          ],
+          [
+            120.67791821482226,
+            31.319237950738163
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S05",
+        "name": "S05",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 5,
+        "changed_pairs": 2,
+        "flip_pairs": 0,
+        "single_50m": -0.04307589240372181,
+        "median_50m": -0.03815741313621402,
+        "common_50m": 25,
+        "total_50m": 70,
+        "cov_50m": 35.71,
+        "usable_50m": false,
+        "single_100m": -0.02134919994568918,
+        "median_100m": -0.017409898716626532,
+        "common_100m": 120,
+        "total_100m": 165,
+        "cov_100m": 72.73,
+        "usable_100m": true,
+        "single_150m": -0.007847024084742558,
+        "median_150m": -0.007991127620025122,
+        "common_150m": 235,
+        "total_150m": 280,
+        "cov_150m": 83.93,
+        "usable_150m": true,
+        "band_0_50_single": -0.04307589240372181,
+        "band_0_50_median": -0.03815741313621402,
+        "band_0_50_common": 25,
+        "band_0_50_usable": false,
+        "band_50_100_single": -0.015631649298838486,
+        "band_50_100_median": -0.011950026500945617,
+        "band_50_100_common": 95,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.006242202900593048,
+        "band_100_150_median": 0.001837155263385047,
+        "band_100_150_common": 115,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足代表岸段（50 m 覆盖率仅 35.7%，由单日局部云影导致）"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.67791821482226,
+            31.319237950738163
+          ],
+          [
+            120.67791941939406,
+            31.319222666007107
+          ],
+          [
+            120.67825005444863,
+            31.319021203557988
+          ],
+          [
+            120.67847943615004,
+            31.3186645795331
+          ],
+          [
+            120.6787626729138,
+            31.318507802449957
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S06",
+        "name": "S06",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50,100",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 3,
+        "changed_pairs": 2,
+        "flip_pairs": 0,
+        "single_50m": -0.027411744619409244,
+        "median_50m": -0.014790780919914445,
+        "common_50m": 12,
+        "total_50m": 61,
+        "cov_50m": 19.67,
+        "usable_50m": false,
+        "single_100m": -0.02728644530457371,
+        "median_100m": -0.012781508161998844,
+        "common_100m": 76,
+        "total_100m": 129,
+        "cov_100m": 58.91,
+        "usable_100m": false,
+        "single_150m": -0.02020313158291467,
+        "median_150m": -0.004027804250419591,
+        "common_150m": 124,
+        "total_150m": 177,
+        "cov_150m": 70.06,
+        "usable_150m": true,
+        "band_0_50_single": -0.027411744619409244,
+        "band_0_50_median": -0.014790780919914445,
+        "band_0_50_common": 12,
+        "band_0_50_usable": false,
+        "band_50_100_single": -0.027262951683042047,
+        "band_50_100_median": -0.012404769519889669,
+        "band_50_100_common": 64,
+        "band_50_100_usable": true,
+        "band_100_150_single": -0.008987884856954528,
+        "band_100_150_median": 0.009832226942914227,
+        "band_100_150_common": 48,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.6787626729138,
+            31.318507802449957
+          ],
+          [
+            120.67890546534659,
+            31.3184287636002
+          ],
+          [
+            120.67980272570304,
+            31.318255583230506
+          ],
+          [
+            120.67994147717526,
+            31.318218645316218
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S07",
+        "name": "S07",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50,100,150",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 0,
+        "changed_pairs": 0,
+        "flip_pairs": 0,
+        "single_50m": -0.04713715126980906,
+        "median_50m": -0.004598544394273473,
+        "common_50m": 23,
+        "total_50m": 52,
+        "cov_50m": 44.23,
+        "usable_50m": false,
+        "single_100m": -0.0375223313147823,
+        "median_100m": -0.0007434418192133307,
+        "common_100m": 30,
+        "total_100m": 63,
+        "cov_100m": 47.62,
+        "usable_100m": false,
+        "single_150m": -0.0375223313147823,
+        "median_150m": -0.0007434418192133307,
+        "common_150m": 30,
+        "total_150m": 63,
+        "cov_150m": 47.62,
+        "usable_150m": false,
+        "band_0_50_single": -0.04713715126980906,
+        "band_0_50_median": -0.004598544394273473,
+        "band_0_50_common": 23,
+        "band_0_50_usable": false,
+        "band_50_100_single": -0.0059307800339800975,
+        "band_50_100_median": 0.011923323784555708,
+        "band_50_100_common": 7,
+        "band_50_100_usable": false,
+        "band_100_150_single": null,
+        "band_100_150_median": null,
+        "band_100_150_common": 0,
+        "band_100_150_usable": false,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.67994147717526,
+            31.318218645316218
+          ],
+          [
+            120.68075447949124,
+            31.318002207125232
+          ],
+          [
+            120.68106218686702,
+            31.317805525422166
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S08",
+        "name": "S08",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50,100,150",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 0,
+        "changed_pairs": 0,
+        "flip_pairs": 0,
+        "single_50m": -0.001952933322172612,
+        "median_50m": 0.004162638397247065,
+        "common_50m": 8,
+        "total_50m": 29,
+        "cov_50m": 27.59,
+        "usable_50m": false,
+        "single_100m": -0.001952933322172612,
+        "median_100m": 0.004162638397247065,
+        "common_100m": 8,
+        "total_100m": 29,
+        "cov_100m": 27.59,
+        "usable_100m": false,
+        "single_150m": -0.001952933322172612,
+        "median_150m": 0.004162638397247065,
+        "common_150m": 8,
+        "total_150m": 29,
+        "cov_150m": 27.59,
+        "usable_150m": false,
+        "band_0_50_single": -0.001952933322172612,
+        "band_0_50_median": 0.004162638397247065,
+        "band_0_50_common": 8,
+        "band_0_50_usable": false,
+        "band_50_100_single": null,
+        "band_50_100_median": null,
+        "band_50_100_common": 0,
+        "band_50_100_usable": false,
+        "band_100_150_single": null,
+        "band_100_150_median": null,
+        "band_100_150_common": 0,
+        "band_100_150_usable": false,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.68106218686702,
+            31.317805525422166
+          ],
+          [
+            120.68113871624307,
+            31.31775660880144
+          ],
+          [
+            120.68129413313173,
+            31.317416681417157
+          ],
+          [
+            120.68102684733728,
+            31.317177348344398
+          ],
+          [
+            120.68070227959147,
+            31.317137752880456
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S09",
+        "name": "S09",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 3,
+        "changed_pairs": 2,
+        "flip_pairs": 0,
+        "single_50m": 0.046923060715198514,
+        "median_50m": 0.024775198847055434,
+        "common_50m": 40,
+        "total_50m": 69,
+        "cov_50m": 57.97,
+        "usable_50m": false,
+        "single_100m": 0.008788635399430356,
+        "median_100m": 0.022687350261084576,
+        "common_100m": 94,
+        "total_100m": 123,
+        "cov_100m": 76.42,
+        "usable_100m": true,
+        "single_150m": 0.014021640851699966,
+        "median_150m": 0.022137160359965106,
+        "common_150m": 123,
+        "total_150m": 152,
+        "cov_150m": 80.92,
+        "usable_150m": true,
+        "band_0_50_single": 0.046923060715198514,
+        "band_0_50_median": 0.024775198847055434,
+        "band_0_50_common": 40,
+        "band_0_50_usable": false,
+        "band_50_100_single": -0.01945908705669421,
+        "band_50_100_median": 0.021140795752958016,
+        "band_50_100_common": 54,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.03098379645560836,
+        "band_100_150_median": 0.020353786197715794,
+        "band_100_150_common": 29,
+        "band_100_150_usable": false,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.68070227959147,
+            31.317137752880456
+          ],
+          [
+            120.68041932349853,
+            31.31710323311535
+          ],
+          [
+            120.6801942667687,
+            31.316855642325663
+          ],
+          [
+            120.68025340601102,
+            31.316586130651924
+          ],
+          [
+            120.68013814220019,
+            31.316382476514367
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S10",
+        "name": "S10",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 4,
+        "changed_pairs": 3,
+        "flip_pairs": 0,
+        "single_50m": 0.00781797245144844,
+        "median_50m": 0.02088320627808571,
+        "common_50m": 40,
+        "total_50m": 67,
+        "cov_50m": 59.7,
+        "usable_50m": false,
+        "single_100m": 0.012369232340937569,
+        "median_100m": 0.025182081475144343,
+        "common_100m": 126,
+        "total_100m": 153,
+        "cov_100m": 82.35,
+        "usable_100m": true,
+        "single_150m": 0.014434230458838019,
+        "median_150m": 0.025542152135378936,
+        "common_150m": 220,
+        "total_150m": 247,
+        "cov_150m": 89.07,
+        "usable_150m": true,
+        "band_0_50_single": 0.00781797245144844,
+        "band_0_50_median": 0.02088320627808571,
+        "band_0_50_common": 40,
+        "band_0_50_usable": false,
+        "band_50_100_single": 0.014486097405816233,
+        "band_50_100_median": 0.027181558310985565,
+        "band_50_100_common": 86,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.017202206659427982,
+        "band_100_150_median": 0.02602480004165084,
+        "band_100_150_common": 94,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.68013814220019,
+            31.316382476514367
+          ],
+          [
+            120.68004194776378,
+            31.316212514439364
+          ],
+          [
+            120.68014574462303,
+            31.31583557780429
+          ],
+          [
+            120.68027856169164,
+            31.31536540488188
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S11",
+        "name": "S11",
+        "category": "设置敏感",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 6,
+        "changed_pairs": 4,
+        "flip_pairs": 0,
+        "single_50m": -0.026980711192619508,
+        "median_50m": 0.000009485134264317954,
+        "common_50m": 41,
+        "total_50m": 59,
+        "cov_50m": 69.49,
+        "usable_50m": true,
+        "single_100m": 0.021572061764296664,
+        "median_100m": 0.03425959105132728,
+        "common_100m": 93,
+        "total_100m": 114,
+        "cov_100m": 81.58,
+        "usable_100m": true,
+        "single_150m": 0.02896219388478332,
+        "median_150m": 0.036823453588618174,
+        "common_150m": 144,
+        "total_150m": 169,
+        "cov_150m": 85.21,
+        "usable_150m": true,
+        "band_0_50_single": -0.026980711192619508,
+        "band_0_50_median": 0.000009485134264317954,
+        "band_0_50_common": 41,
+        "band_0_50_usable": true,
+        "band_50_100_single": 0.059854055826480575,
+        "band_50_100_median": 0.06126448225516539,
+        "band_50_100_common": 52,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.042438317163317814,
+        "band_100_150_median": 0.04149873233308979,
+        "band_100_150_common": 51,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "日期敏感"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.68027856169164,
+            31.31536540488188
+          ],
+          [
+            120.6802953033044,
+            31.31530613912442
+          ],
+          [
+            120.68044839728995,
+            31.314632454317007
+          ],
+          [
+            120.6805135035062,
+            31.314324767556133
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S12",
+        "name": "S12",
+        "category": "设置敏感",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 6,
+        "changed_pairs": 5,
+        "flip_pairs": 0,
+        "single_50m": 0.005336928096684543,
+        "median_50m": 0.03244042057882656,
+        "common_50m": 44,
+        "total_50m": 58,
+        "cov_50m": 75.86,
+        "usable_50m": true,
+        "single_100m": 0.026585314042714178,
+        "median_100m": 0.04271914977200177,
+        "common_100m": 98,
+        "total_100m": 117,
+        "cov_100m": 83.76,
+        "usable_100m": true,
+        "single_150m": 0.017175411083260362,
+        "median_150m": 0.029250517386157495,
+        "common_150m": 147,
+        "total_150m": 174,
+        "cov_150m": 84.48,
+        "usable_150m": true,
+        "band_0_50_single": 0.005336928096684543,
+        "band_0_50_median": 0.03244042057882656,
+        "band_0_50_common": 44,
+        "band_0_50_usable": true,
+        "band_50_100_single": 0.04389881370244203,
+        "band_50_100_median": 0.051094410596070464,
+        "band_50_100_common": 54,
+        "band_50_100_usable": true,
+        "band_100_150_single": -0.0016443948356472716,
+        "band_100_150_median": 0.0023132526144689445,
+        "band_100_150_common": 49,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "日期敏感"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.6805135035062,
+            31.314324767556133
+          ],
+          [
+            120.68063851759742,
+            31.313733954321325
+          ],
+          [
+            120.68072330631564,
+            31.313280145423647
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S13",
+        "name": "S13",
+        "category": "稳定接近零",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 5,
+        "changed_pairs": 4,
+        "flip_pairs": 0,
+        "single_50m": -0.004728832665611716,
+        "median_50m": 0.00847970212207121,
+        "common_50m": 34,
+        "total_50m": 48,
+        "cov_50m": 70.83,
+        "usable_50m": true,
+        "single_100m": 0.02637597183128456,
+        "median_100m": 0.014827617770665652,
+        "common_100m": 77,
+        "total_100m": 101,
+        "cov_100m": 76.24,
+        "usable_100m": true,
+        "single_150m": 0.024885995743366387,
+        "median_150m": 0.011538195638702465,
+        "common_150m": 104,
+        "total_150m": 150,
+        "cov_150m": 69.33,
+        "usable_150m": true,
+        "band_0_50_single": -0.004728832665611716,
+        "band_0_50_median": 0.00847970212207121,
+        "band_0_50_common": 34,
+        "band_0_50_usable": true,
+        "band_50_100_single": 0.0509704684102258,
+        "band_50_100_median": 0.019846899911414747,
+        "band_50_100_common": 43,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.02063680467782197,
+        "band_100_150_median": 0.0021572510401407876,
+        "band_100_150_common": 27,
+        "band_100_150_usable": false,
+        "review_status": "待独立核查",
+        "review_reason": "日期敏感"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.68072330631564,
+            31.313280145423647
+          ],
+          [
+            120.68075944045535,
+            31.31308674553025
+          ],
+          [
+            120.68092479528828,
+            31.31234112639693
+          ],
+          [
+            120.68092614860798,
+            31.31223592536596
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S14",
+        "name": "S14",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 4,
+        "changed_pairs": 2,
+        "flip_pairs": 0,
+        "single_50m": -0.00003154488170848173,
+        "median_50m": 0.02107020336038926,
+        "common_50m": 17,
+        "total_50m": 59,
+        "cov_50m": 28.81,
+        "usable_50m": false,
+        "single_100m": 0.035489635128113955,
+        "median_100m": 0.024791057118111186,
+        "common_100m": 72,
+        "total_100m": 114,
+        "cov_100m": 63.16,
+        "usable_100m": true,
+        "single_150m": 0.027057143212374995,
+        "median_150m": 0.010969025224952375,
+        "common_150m": 118,
+        "total_150m": 168,
+        "cov_150m": 70.24,
+        "usable_150m": true,
+        "band_0_50_single": -0.00003154488170848173,
+        "band_0_50_median": 0.02107020336038926,
+        "band_0_50_common": 17,
+        "band_0_50_usable": false,
+        "band_50_100_single": 0.046468908949331804,
+        "band_50_100_median": 0.025941139188679782,
+        "band_50_100_common": 55,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.013858460213827051,
+        "band_100_150_median": -0.010665459477383158,
+        "band_100_150_common": 46,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.68092614860798,
+            31.31223592536596
+          ],
+          [
+            120.68093639486911,
+            31.311439399506384
+          ],
+          [
+            120.68091228704574,
+            31.311176694421793
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S15",
+        "name": "S15",
+        "category": "设置敏感",
+        "width_flip": false,
+        "low_widths": "",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 5,
+        "changed_pairs": 2,
+        "flip_pairs": 0,
+        "single_50m": 0.04060655048019007,
+        "median_50m": 0.030555524324115953,
+        "common_50m": 38,
+        "total_50m": 43,
+        "cov_50m": 88.37,
+        "usable_50m": true,
+        "single_100m": 0.034497277469051124,
+        "median_100m": 0.020060329412927434,
+        "common_100m": 98,
+        "total_100m": 103,
+        "cov_100m": 95.15,
+        "usable_100m": true,
+        "single_150m": 0.03003265977733665,
+        "median_150m": 0.01061661086148686,
+        "common_150m": 144,
+        "total_150m": 165,
+        "cov_150m": 87.27,
+        "usable_150m": true,
+        "band_0_50_single": 0.04060655048019007,
+        "band_0_50_median": 0.030555524324115953,
+        "band_0_50_common": 38,
+        "band_0_50_usable": true,
+        "band_50_100_single": 0.030628071228663126,
+        "band_50_100_median": 0.013413372635841369,
+        "band_50_100_common": 60,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.020521082955857983,
+        "band_100_150_median": -0.009502615617669147,
+        "band_100_150_common": 46,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "日期敏感"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.68091228704574,
+            31.311176694421793
+          ],
+          [
+            120.68086177969728,
+            31.310626308320185
+          ],
+          [
+            120.68083441181793,
+            31.31011884999618
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S16",
+        "name": "S16",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 3,
+        "changed_pairs": 2,
+        "flip_pairs": 0,
+        "single_50m": 0.046631354838609695,
+        "median_50m": 0.012966133654117584,
+        "common_50m": 8,
+        "total_50m": 17,
+        "cov_50m": 47.06,
+        "usable_50m": false,
+        "single_100m": 0.03056196914985776,
+        "median_100m": 0.01558329164981842,
+        "common_100m": 32,
+        "total_100m": 46,
+        "cov_100m": 69.57,
+        "usable_100m": true,
+        "single_150m": 0.0239941010872523,
+        "median_150m": 0.014343406756718953,
+        "common_150m": 45,
+        "total_150m": 67,
+        "cov_150m": 67.16,
+        "usable_150m": true,
+        "band_0_50_single": 0.046631354838609695,
+        "band_0_50_median": 0.012966133654117584,
+        "band_0_50_common": 8,
+        "band_0_50_usable": false,
+        "band_50_100_single": 0.025205507253607113,
+        "band_50_100_median": 0.016455677648385365,
+        "band_50_100_common": 24,
+        "band_50_100_usable": false,
+        "band_100_150_single": 0.007827041240838857,
+        "band_100_150_median": 0.011291382404474111,
+        "band_100_150_common": 13,
+        "band_100_150_usable": false,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.68083441181793,
+            31.31011884999618
+          ],
+          [
+            120.68081844560362,
+            31.309822801657173
+          ],
+          [
+            120.68099241870888,
+            31.309582422269614
+          ],
+          [
+            120.68090432370983,
+            31.309319268844753
+          ],
+          [
+            120.68070566685424,
+            31.30920212973039
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S17",
+        "name": "S17",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50,100,150",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 0,
+        "changed_pairs": 0,
+        "flip_pairs": 0,
+        "single_50m": -0.03677617612993345,
+        "median_50m": -0.02628537197597325,
+        "common_50m": 16,
+        "total_50m": 65,
+        "cov_50m": 24.62,
+        "usable_50m": false,
+        "single_100m": 0.038151092842102996,
+        "median_100m": 0.01824476575804135,
+        "common_100m": 63,
+        "total_100m": 134,
+        "cov_100m": 47.01,
+        "usable_100m": false,
+        "single_150m": 0.05859096666356012,
+        "median_150m": 0.04471642246185723,
+        "common_150m": 118,
+        "total_150m": 201,
+        "cov_150m": 58.71,
+        "usable_150m": false,
+        "band_0_50_single": -0.03677617612993345,
+        "band_0_50_median": -0.02628537197597325,
+        "band_0_50_common": 16,
+        "band_0_50_usable": false,
+        "band_50_100_single": 0.06365824823683881,
+        "band_50_100_median": 0.033403961582386746,
+        "band_50_100_common": 47,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.08200391304086554,
+        "band_100_150_median": 0.07503850195895542,
+        "band_100_150_common": 55,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.68070566685424,
+            31.30920212973039
+          ],
+          [
+            120.68057295342084,
+            31.309123874195503
+          ],
+          [
+            120.6804599896227,
+            31.30858969006549
+          ],
+          [
+            120.68032413055971,
+            31.308229142905784
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "S18",
+        "name": "S18",
+        "category": "覆盖不足",
+        "width_flip": false,
+        "low_widths": "50",
+        "year_before": 2024,
+        "year_after": 2025,
+        "orig_date_before": "2024-08-10",
+        "orig_date_after": "2025-08-15",
+        "eligible_pairs": 1,
+        "changed_pairs": 0,
+        "flip_pairs": 0,
+        "single_50m": 0.03637453212457545,
+        "median_50m": 0.030212520676500657,
+        "common_50m": 34,
+        "total_50m": 64,
+        "cov_50m": 53.13,
+        "usable_50m": false,
+        "single_100m": 0.03101603314056634,
+        "median_100m": 0.023557070727782466,
+        "common_100m": 104,
+        "total_100m": 136,
+        "cov_100m": 76.47,
+        "usable_100m": true,
+        "single_150m": 0.03815443970398196,
+        "median_150m": 0.026466631245428838,
+        "common_150m": 186,
+        "total_150m": 218,
+        "cov_150m": 85.32,
+        "usable_150m": true,
+        "band_0_50_single": 0.03637453212457545,
+        "band_0_50_median": 0.030212520676500657,
+        "band_0_50_common": 34,
+        "band_0_50_usable": false,
+        "band_50_100_single": 0.028413333634047636,
+        "band_50_100_median": 0.020324423609833633,
+        "band_50_100_common": 70,
+        "band_50_100_usable": true,
+        "band_100_150_single": 0.04720802851611885,
+        "band_100_150_median": 0.030156805560492526,
+        "band_100_150_common": 82,
+        "band_100_150_usable": true,
+        "review_status": "待独立核查",
+        "review_reason": "覆盖不足"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.68032413055971,
+            31.308229142905784
+          ],
+          [
+            120.68029231551314,
+            31.308144710727774
+          ],
+          [
+            120.68009900054157,
+            31.30788867445761
+          ],
+          [
+            120.67986744404026,
+            31.307478617415885
+          ],
+          [
+            120.6799145290291,
+            31.30727202309054
+          ]
+        ]
+      }
+    }
+  ]
+}

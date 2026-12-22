@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-motion="ready">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="page-type" content="software"><meta name="site-kind" content="software">
+  <meta name="description" content="选择区域与年份，比较绿地变化，检查结果对统计范围和影像日期的敏感程度。">
+  <meta name="theme-color" content="#173c36"><title>绿地变化分析 — 在线区域与日期对照</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173c36'/%3E%3Cpath d='M8 22V10h16M8 16h10v6' fill='none' stroke='%23ccedd7' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="app.css">
+  <script src="vendor/leaflet.js" defer></script><script src="app.js" defer></script><script src="research-ui.js" defer></script><script src="evidence-bundle.js" defer></script>
+  <link rel="stylesheet" href="visual-mask.css">
+  <script src="review-lab.js" defer></script><script src="visual-mask.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到分析工作台</a>
+  <header class="topbar">
+    <a class="brand" href="#" id="home"><span class="brand-symbol" aria-hidden="true">▧</span>绿地变化分析<span class="brand-tag">本地复核版</span></a>
+    <nav aria-label="分析视图" class="tabs" id="views">
+      <button data-view="comparison" aria-pressed="true">六组对照</button>
+      <button data-view="stability" aria-pressed="false">稳定性</button>
+      <button data-view="dates" aria-pressed="false">日期敏感性</button>
+    </nav>
+    <div class="header-actions"><button id="demo" class="quiet">金鸡湖案例</button><button id="fullscreen" class="quiet">全屏</button></div>
+  </header>
+  <main id="main" tabindex="-1" data-enter>
+    <div class="study-head">
+      <div><p class="eyebrow" id="report-type">默认演示案例 · 已核验数据</p><h1 id="report-title">金鸡湖西岸</h1><p class="subtitle" id="report-subtitle">正在读取分析结果</p></div>
+      <div class="study-actions"><button id="history" class="secondary" hidden>上次分析</button><button id="export" class="secondary">导出结果</button><button id="new-analysis" class="primary">新建分析</button><input id="report-file" type="file" accept=".json,application/json" hidden></div>
+    </div>
+    <div class="workbench" id="workbench">
+      <aside id="builder" class="builder" aria-label="新建区域分析" hidden>
+        <div class="panel-heading"><h2>设置分析范围</h2><button id="close-builder" class="quiet">收起</button></div>
+        <form id="analysis-form">
+          <label for="task-name">区域名称</label><input id="task-name" maxlength="60" value="自选区域" required>
+          <fieldset><legend>绘制或上传边界</legend><div class="drawing-buttons"><button id="draw-polygon" type="button" class="secondary">圈选区域</button><button id="draw-line" type="button" class="secondary">绘制线路</button></div>
+          <div id="drawing-actions" hidden><p id="drawing-hint" class="hint">在地图上逐点点击。</p><div class="drawing-buttons"><button type="button" id="finish-draw" class="primary">完成绘制</button><button type="button" id="undo-draw" class="quiet">撤销一点</button><button type="button" id="cancel-draw" class="quiet">取消</button></div></div>
+          <label class="upload" for="boundary-file">上传 GeoJSON / KML<input id="boundary-file" type="file" accept=".geojson,.json,.kml"></label>
+          <p class="hint">WGS84 经纬度，最大 2 MB。支持多边形或一条连续线路。</p>
+          <p id="boundary-status" class="boundary-status">尚未选择边界</p>
+          <div class="builder-links"><button type="button" id="sample" class="text-button">载入城市广场周边边界</button><button type="button" id="import-builder" class="text-button">导入已有结果 JSON</button></div></fieldset>
+          <div id="line-options" hidden><label for="line-side">沿绘制方向的统计侧</label><select id="line-side"><option value="both">两侧</option><option value="left">左侧</option><option value="right">右侧</option></select></div>
+          <div class="field-pair"><div><label for="year-before">前期年份</label><select id="year-before"></select></div><div><label for="year-after">后期年份</label><select id="year-after"></select></div></div>
+          <div class="field-pair"><div><label for="month-start">起始月份</label><select id="month-start"></select></div><div><label for="month-end">结束月份</label><select id="month-end"></select></div></div>
+          <details class="advanced"><summary>分析参数</summary><label for="threshold">变化判别阈值 ±</label><input id="threshold" type="number" min="0.005" max="0.2" step="0.005" value="0.03"><label for="date-gap">最大日历日期间隔 / 天</label><input id="date-gap" type="number" min="0" max="15" value="7"><p class="hint">两年同月份，连续1–3个月。每年每像元至少3次有效观测；共同像元不少于30个且覆盖率不低于60%。</p></details>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <div class="builder-submit">
+            <button id="run" type="submit" class="primary run">开始分析</button>
+          </div>
+          <p class="hint">支持 0.003–10 km²；边界最多 5000 个节点。建议用电脑浏览器，从小区域开始。新区域需联网读取影像，计算期间请保持页面打开。</p>
+        </form><button id="cancel-analysis" class="secondary run" type="button" hidden>取消分析</button>
+      </aside>
+      <section class="map-panel" aria-label="研究范围地图">
+        <div class="map-toolbar"><span id="map-label">研究范围</span><div><button id="visual-mask" class="primary">目视筛选</button><button id="fit-map" class="quiet">定位范围</button><button id="toggle-basemap" class="quiet" aria-pressed="false">街道底图</button></div></div>
+        <div id="map" role="region" aria-label="研究区域地图，支持缩放、圈选和线路绘制"></div>
+        <form id="locate-form" class="locate"><label class="sr-only" for="coordinates">定位经纬度</label><input id="coordinates" placeholder="经度, 纬度" aria-label="定位经纬度，例如120.69,31.32"><button class="secondary">定位</button></form>
+        <div id="map-notice" class="map-notice" role="status" hidden></div>
+        <div class="map-legend" id="legend"></div>
+      </section>
+      <aside class="results-panel" aria-label="统计结果">
+        <div id="result-controls">
+          <div id="unit-overview" class="unit-overview" aria-label="分析单元分类概览"></div>
+          <div class="field-pair results-select"><div><label for="unit">分析单元</label><select id="unit"></select></div><div><label for="width">统计宽度</label><select id="width"><option value="50">50 m</option><option value="100" selected>100 m</option><option value="150">150 m</option></select></div></div>
+          <div class="mode-switch" id="mode-switch" role="group" aria-label="影像处理方法"><button data-mode="single" aria-pressed="true">原选单景</button><button data-mode="median" aria-pressed="false">多景中位数</button></div>
+          <div id="date-controls" hidden><label for="date-pair">替换日期对</label><select id="date-pair"></select><div class="case-shortcuts" id="case-shortcuts" hidden><button data-case="S02">S02</button><button data-case="S03">S03</button><button data-case="S04">城市广场</button></div></div>
+        </div>
+        <div id="results" aria-live="polite"><p class="empty">正在读取金鸡湖案例…</p></div>
+      </aside>
+    </div>
+    <footer class="footer"><span id="source-label">Sentinel-2 L2A · 10 m</span><div><button id="methods" class="text-button">分析口径与来源</button><a href="guide.html" target="_blank" rel="noopener">使用说明</a></div><output id="status" role="status"></output></footer>
+  </main>
+  <dialog id="info-dialog"><div class="dialog-head"><h2 id="dialog-title">分析口径</h2><button id="close-dialog" class="secondary">关闭</button></div><div id="dialog-body"></div></dialog>
+  <noscript>请在启用 JavaScript 的浏览器中打开本工具。</noscript>
+</body>
+</html>
