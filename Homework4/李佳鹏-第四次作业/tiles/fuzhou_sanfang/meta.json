@@ -1,0 +1,143 @@
+{
+  "id": "fuzhou_sanfang",
+  "group": "山海/河谷/自由曲街系",
+  "city": "福州",
+  "district": "三坊七巷",
+  "name": "福州 · 三坊七巷",
+  "lon": 119.2916,
+  "lat": 26.08559,
+  "epsg": 32650,
+  "aliases": [
+    "三坊七巷",
+    "福州三坊七巷",
+    "榕城",
+    "南后街",
+    "福州",
+    "福州市"
+  ],
+  "poi": "三坊七巷",
+  "fact": "南后街串联坊巷，窄巷常被两侧屋顶和树冠遮挡，可以用路网辅助判读。",
+  "anchor": "三坊七巷",
+  "source": "https://mapcarta.com/36863584",
+  "date_window": "2025-04-01/2025-10-31",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    727409.282778,
+    2885378.6810635943,
+    731009.282778,
+    2888978.6810635943
+  ],
+  "s2": {
+    "id": "S2B_MSIL2A_20250402T023529_R089_T50RQP_20250402T043615",
+    "date": "2025-04-02",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.137893,
+    "epsg": 32650,
+    "target_epsg": 32650,
+    "width_m": 3600,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 100.0
+  },
+  "s2_date": "2025-04-02",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N26_00_E119_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32650,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "overpass",
+    "host": "overpass.openstreetmap.fr",
+    "cache_key": "064776fdcc70dda7",
+    "timestamp": "2026-12-19T10:24:09Z",
+    "epsg": 32650,
+    "width_m": 3600,
+    "nodes": 644,
+    "dead_ends": 60,
+    "clipped_segments": 1020,
+    "length_m": 143776.65341578005,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 100.0,
+    "water_area_m2": 522200,
+    "water_perimeter_m": 78260
+  },
+  "reused_png": [],
+  "gcj": [
+    119.29639326319862,
+    26.08247337815346
+  ],
+  "raw_dna": {
+    "ndvi": 0.32393699884414673,
+    "water_pct": 4.029320987654321,
+    "water_lsi": 30.55037023887181,
+    "built_pct": 44.31635802469136,
+    "slope_deg": 4.879792213439941,
+    "grid_order": 0.2622870515966028,
+    "road_density": 11.09387757837809,
+    "dead_end_pct": 9.316770186335404,
+    "entropy": 3.007215382371001,
+    "elev_std": 7.6203742027282715
+  },
+  "rose": [
+    3.0007334878967393,
+    0.7786255049416334,
+    1.122362275917013,
+    0.4384367552819469,
+    0.4248999588115402,
+    0.5748448962072296,
+    2.4919962924922654,
+    5.238825793758477,
+    8.931139067961045,
+    3.945071531726705,
+    0.5377446104805146,
+    0.28634707940152165,
+    0.28789834314763874,
+    0.628241817631541,
+    0.5056572572290238,
+    2.404725845968261,
+    7.016243176340299,
+    11.386206304806613,
+    3.0007334878967393,
+    0.7786255049416334,
+    1.122362275917013,
+    0.4384367552819469,
+    0.4248999588115402,
+    0.5748448962072296,
+    2.4919962924922654,
+    5.238825793758477,
+    8.931139067961045,
+    3.945071531726705,
+    0.5377446104805146,
+    0.28634707940152165,
+    0.28789834314763874,
+    0.628241817631541,
+    0.5056572572290238,
+    2.404725845968261,
+    7.016243176340299,
+    11.386206304806613
+  ],
+  "tiles": {
+    "water": "tiles/fuzhou_sanfang/water.png",
+    "veg": "tiles/fuzhou_sanfang/veg.png",
+    "dem": "tiles/fuzhou_sanfang/dem.png",
+    "streets": "tiles/fuzhou_sanfang/streets.png",
+    "truecolor": "tiles/fuzhou_sanfang/truecolor.png"
+  },
+  "hashes": {
+    "water": "2aef3c1db3fb6f3369c19571c6943b7692df10b89e83558f01df58d5fda9b8f7",
+    "veg": "fff4427bec156b0b8e2c98e0ba136a72257c95dd5124ed47f9927a3b96f07e37",
+    "dem": "d1fb0a046320a8fda3f278015339fe553efe5fe6225498216bb4b9a7a496e54a",
+    "streets": "d0e0275487f4a778cff579a2b4ca550092ccf157552bca534ef99cd7dd03a915",
+    "truecolor": "53e51e57ce312e97cde9e28d3da10294473dc70a88f79bb001a42d954ffb677a"
+  }
+}

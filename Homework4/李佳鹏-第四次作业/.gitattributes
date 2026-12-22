@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+assets/** -text linguist-vendored
+data/citydna_bundle.json linguist-generated
+data/stats_report.json linguist-generated
+tiles/**/meta.json linguist-generated

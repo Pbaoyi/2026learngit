@@ -1,0 +1,143 @@
+{
+  "id": "suzhou_sip",
+  "group": "同城古今双面",
+  "city": "苏州",
+  "district": "工业园区",
+  "name": "苏州 · 工业园区",
+  "lon": 120.678,
+  "lat": 31.318,
+  "epsg": 32651,
+  "aliases": [
+    "工业园区",
+    "苏州工业园区",
+    "苏州园区",
+    "园区",
+    "金鸡湖",
+    "东方之门",
+    "SIP"
+  ],
+  "poi": "东方之门",
+  "fact": "金鸡湖西岸是观察现代宽街区与滨水空间如何衔接的好位置。",
+  "anchor": "原型固定窗口中心",
+  "source": "citydna_demo/build_citydna_demo.py#SAMPLES/suzhou_sip",
+  "date_window": "2025-04-01/2025-09-30",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    277238.81264726346,
+    3465373.277985813,
+    280838.81264726346,
+    3468973.277985813
+  ],
+  "s2": {
+    "id": "S2B_MSIL2A_20250502T023529_R089_T51RTQ_20250502T043815",
+    "date": "2025-05-02",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.031493,
+    "epsg": 32651,
+    "target_epsg": 32651,
+    "width_m": 3600,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 99.97222222222221
+  },
+  "s2_date": "2025-05-02",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N31_00_E120_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32651,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "local_gpkg",
+    "file": "suzhou_roads.gpkg",
+    "crs": "EPSG:32651",
+    "epsg": 32651,
+    "width_m": 3600,
+    "nodes": 328,
+    "dead_ends": 17,
+    "clipped_segments": 593,
+    "length_m": 105121.31641438375,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 99.97222222222221,
+    "water_area_m2": 4203900,
+    "water_perimeter_m": 50150
+  },
+  "reused_png": [],
+  "gcj": [
+    120.68227659717766,
+    31.3159229222212
+  ],
+  "raw_dna": {
+    "ndvi": 0.20280182361602783,
+    "water_pct": 32.44651292025563,
+    "water_lsi": 6.899852661657299,
+    "built_pct": 53.134358309406934,
+    "slope_deg": 2.14213228225708,
+    "grid_order": 0.3831722481186294,
+    "road_density": 8.111212686295042,
+    "dead_end_pct": 5.182926829268292,
+    "entropy": 2.7416034575366854,
+    "elev_std": 3.9356911182403564
+  },
+  "rose": [
+    3.9586013130111044,
+    2.32689714057983,
+    1.0650295017794358,
+    0.5248700008197622,
+    0.07242518980168017,
+    0.6058510425161171,
+    0.35256663844403197,
+    0.9278809161081654,
+    16.061831725972603,
+    8.482718677891636,
+    1.1095412986380635,
+    1.1655893164925106,
+    0.46843542899550217,
+    0.15796574518250306,
+    0.10838413687989262,
+    0.48942532757029666,
+    1.7837769412870998,
+    10.338209658029758,
+    3.9586013130111044,
+    2.32689714057983,
+    1.0650295017794358,
+    0.5248700008197622,
+    0.07242518980168017,
+    0.6058510425161171,
+    0.35256663844403197,
+    0.9278809161081654,
+    16.061831725972603,
+    8.482718677891636,
+    1.1095412986380635,
+    1.1655893164925106,
+    0.46843542899550217,
+    0.15796574518250306,
+    0.10838413687989262,
+    0.48942532757029666,
+    1.7837769412870998,
+    10.338209658029758
+  ],
+  "tiles": {
+    "water": "tiles/suzhou_sip/water.png",
+    "veg": "tiles/suzhou_sip/veg.png",
+    "dem": "tiles/suzhou_sip/dem.png",
+    "streets": "tiles/suzhou_sip/streets.png",
+    "truecolor": "tiles/suzhou_sip/truecolor.png"
+  },
+  "hashes": {
+    "water": "cf78089a81c9ce5688615dc37473b5efccf0579a41877c69bf134505f3314aa5",
+    "veg": "e5ac844fc7a96d1d32427568516a19ba95d6f9f76ee137b3e1f5e6d2ff63c65e",
+    "dem": "d655e47b120118d39042062ef52d548ee8c652e4cb460eecbe320ed804a30695",
+    "streets": "4253dbb57508d20595bf430d4123deca060a4668e17ec46387440a3e75c2ecdd",
+    "truecolor": "05cc202654f9e4346ed6f771b8f7284428cb8303fa47a82ad9eb9bd34c1533a3"
+  }
+}

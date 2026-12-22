@@ -1,0 +1,222 @@
+.tw-view {
+  --tw-surface: #0b1927;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.tw-view h1, .tw-view h2, .tw-view dl, .tw-view dd, .tw-view p {margin: 0}
+.tw-view h1 {font-size: clamp(22px, 2.2vw, 30px); letter-spacing: .025em}
+.tw-view h2 {font-size: 18px}
+.tw-view button, .tw-view select {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--tw-surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .18s, border-color .18s, color .18s;
+}
+.tw-view button:hover, .tw-view select:hover {border-color: var(--mint)}
+.tw-view :is(button, select, summary):focus-visible {outline: 2px solid var(--mint); outline-offset: 3px}
+.tw-view p {font-size: 13px; line-height: 1.8; color: var(--muted)}
+.tw-view .tw-A {--tw-tone: var(--mint); color: var(--tw-tone)}
+.tw-view .tw-B {--tw-tone: var(--gold); color: var(--tw-tone)}
+.tw-head, .tw-label, .tw-foot, .tw-score dl>div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.tw-head {margin: 0 0 18px; flex-wrap: wrap; row-gap: 14px}
+.tw-layers {
+  display: flex;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--tw-surface);
+}
+.tw-layers button {
+  font-size: 14px;
+  padding: 9px clamp(10px,1.3vw,20px);
+  color: var(--muted);
+  border-color: transparent;
+  white-space: nowrap;
+}
+.tw-layers button[aria-pressed=true] {color: var(--mint); background: #153b3c}
+.tw-card {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: clamp(15px, 1.8vw, 26px);
+  min-width: 0;
+}
+.tw-main {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 18% 32%,#10333377,transparent 42%),
+              radial-gradient(ellipse at 82% 32%,#543b1926,transparent 42%),
+              var(--panel);
+}
+.tw-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .18;
+  background-size: 30px 30px;
+  background-image: linear-gradient(#3a526566 1px, transparent 1px),linear-gradient(90deg,#3a526566 1px, transparent 1px);
+  mask-image: linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
+}
+.tw-comparison {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  grid-template-columns: 1fr minmax(218px, 25%) 1fr;
+  gap: clamp(14px,2vw,30px);
+}
+.tw-side {width: min(100%, 345px); min-width: 0}
+.tw-side label {display: flex; align-items: center; gap: 10px; width: 100%}
+.tw-side label b {
+  display: grid;
+  width: 38px;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  place-items: center;
+  font: 600 16px ui-monospace, Consolas, monospace;
+  flex-shrink: 0;
+}
+.tw-side select {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  color-scheme: dark;
+}
+.tw-orbit {
+  position: relative;
+  margin: 22px auto 16px;
+  width: min(90%, clamp(190px,22vw,300px));
+  padding: 9px;
+  border: 1px solid color-mix(in srgb,var(--tw-tone),transparent 58%);
+  border-radius: 50%;
+  background-color: #081421;
+  box-shadow: 0 0 36px #040d1755;
+}
+.tw-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(currentColor 0deg .65deg,transparent .65deg 5deg);
+  opacity: .54;
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+}
+.tw-orbit img {display: block; border-radius: 50%; width: 100%; height:auto; aspect-ratio: 1}
+.tw-orbit span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: bold 11px ui-monospace, Consolas, monospace;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--tw-surface);
+}
+.tw-foot {justify-content: center; gap: 12px; font-size: 12px; color: var(--muted); flex-wrap: wrap}
+.tw-foot .tw-map {background: transparent; color: var(--tw-tone); padding: 4px 8px}
+.tw-score {text-align: center; width: 100%; max-width: 312px; padding: 10px 0}
+.tw-marker {font-size: 14px; color: var(--mint); letter-spacing: .08em}
+.tw-score strong {display: block; font: 600 clamp(36px,4.5vw,66px)/1.25 system-ui, sans-serif; letter-spacing: -.04em}
+.tw-score .tw-explain {font-size: 12px}
+.tw-score dl {
+  margin: 18px 0;
+  padding: 10px 3%;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.tw-score dl>div {padding: 6px 0}
+.tw-score dt {font-size: 13px; color: var(--muted)}
+.tw-score dd {font: 500 16px ui-monospace, Consolas, monospace}
+.tw-score .tw-swap {font-size: 13px; padding: 8px 18px; border-radius: 24px}
+.tw-best {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 18px;
+  display: grid;
+  grid-template-columns: 124px repeat(3,minmax(0,1fr));
+  gap: 12px;
+  align-items: center;
+}
+.tw-best>span {font-size: 14px}
+.tw-best>span small {display: block; color: var(--muted); line-height: 1.7; font-size: 12px}
+.tw-best button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 12px;
+  font-size: 14px;
+  text-align: left;
+}
+.tw-best button b {color: var(--muted); font: 13px ui-monospace, Consolas, monospace}
+.tw-best button small {margin-left: auto; font-size: 13px; color: var(--gold)}
+.tw-best button[aria-pressed=true] {border-color: #b08e5b; background: #382e2488}
+.tw-charts {display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px; margin: 16px 0}
+.tw-charts .tw-card {display: flex; flex-direction: column}
+.tw-label span, .tw-roses small {color: var(--muted); font-size: 12px}
+.tw-radar {height: 274px; width: 100%}
+.tw-legend {display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; font-size: 13px}
+.tw-legend span::before {display: inline-block; content:""; width: 18px; border-top: 2px solid; vertical-align: middle; margin-right: 6px}
+.tw-legend span.tw-B::before {border-top-style: dashed}
+.tw-roses {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: auto 0 12px; text-align: center}
+.tw-rose {height: 247px}
+.tw-roses span {font-size: 14px}
+.tw-roses small {display: block; margin-top: 6px}
+.tw-charts p {border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto}
+.tw-values summary {cursor: pointer; font-size: 15px}
+.tw-scroll {overflow: auto; padding: 14px 0}
+.tw-values table {width: 100%; font-size: 14px; text-align: right; white-space: nowrap; border-collapse: collapse}
+.tw-values :is(td,th) {padding: 10px; border-bottom: 1px solid var(--line)}
+.tw-values tr>:first-child {text-align: left}
+.tw-values thead {color: var(--muted)}
+@media (max-width: 1020px) {
+  .tw-best {grid-template-columns: repeat(3,minmax(0,1fr))}
+  .tw-best>span {grid-column: 1/-1}
+  .tw-best>span small {display:inline; margin-left: 10px}
+  .tw-side select {font-size: 14px}
+  .tw-rose {height: 200px}
+  .tw-roses {margin-top: auto; margin-bottom: auto; padding-bottom: 18px}
+  .tw-roses small {font-size: 11px}
+  .tw-charts {grid-template-columns: 1fr 1fr}
+}
+@media (max-width: 800px) {
+  .tw-comparison {grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start}
+  .tw-score {grid-area: 2 / 1 / 3 / -1; max-width: none; padding: 12px 0 0; border-top: 1px solid var(--line)}
+  .tw-score strong {font-size: 32px}
+  .tw-score dl {display: grid; grid-template-columns: 1.3fr 1fr 1fr; margin: 8px 0; padding: 4px 0}
+  .tw-score dl>div {flex-direction: column; gap: 4px}
+  .tw-score dd {font-size: 14px}
+  .tw-best {grid-template-columns: 1fr; gap: 8px; margin-top: 12px; padding-top: 12px}
+  .tw-best button {padding: 10px}
+  .tw-charts {grid-template-columns: 1fr}
+  .tw-rose {height: min(42vw, 245px)}
+  .tw-layers {width: 100%; overflow-x: auto}
+  .tw-layers button {flex: 1; padding-inline: 5px; font-size: clamp(11px, 2.9vw, 14px)}
+  .tw-foot {gap: 6px}
+}
+@media (max-width: 540px) {
+  .tw-side label {flex-direction: column; gap: 6px}
+  .tw-side label b {border: 0; width: auto; font-size: 13px}
+  .tw-side select {font-size: 12px; width: 100%; padding: 8px 1px; flex: auto}
+  .tw-orbit {width: 100%; margin: 18px auto 10px; padding: 7px}
+  .tw-foot {font-size: 11px; flex-direction: column}
+  .tw-label h2 {font-size: 16px}
+  .tw-label span {font-size: 11px}
+  .tw-legend {gap: 6px; flex-direction: column}
+  .tw-radar {height: min(64vw,255px)}
+  .tw-roses {gap: 6px}
+  .tw-view .tw-card {padding: 13px}
+  .tw-comparison {gap: 10px}
+}

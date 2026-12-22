@@ -1,0 +1,149 @@
+{
+  "id": "qingdao_old",
+  "group": "山海/河谷/自由曲街系",
+  "city": "青岛",
+  "district": "栈桥老城",
+  "name": "青岛 · 栈桥老城",
+  "lon": 120.324,
+  "lat": 36.066,
+  "epsg": 32651,
+  "aliases": [
+    "栈桥老城",
+    "青岛栈桥老城",
+    "青岛栈桥",
+    "栈桥",
+    "青岛老城",
+    "岛城",
+    "青岛",
+    "青岛市"
+  ],
+  "poi": "青岛栈桥",
+  "fact": "从栈桥附近的曲折海岸向内陆观察，滨海街道和山坡道路受不同地形约束。",
+  "anchor": "原型固定窗口中心",
+  "source": "citydna_demo/build_citydna_demo.py#SAMPLES/qingdao_old",
+  "date_window": "2025-04-01/2025-10-31",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    257192.48986854448,
+    3992783.6347733117,
+    260792.48986854448,
+    3996383.6347733117
+  ],
+  "s2": {
+    "id": "S2C_MSIL2A_20251027T024831_R132_T51STV_20251027T060911",
+    "date": "2025-10-27",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.009626,
+    "epsg": 32651,
+    "target_epsg": 32651,
+    "width_m": 5000,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 99.984
+  },
+  "s2_date": "2025-10-27",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N36_00_E120_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32651,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "demo_osmnx_cache",
+    "host": "overpass.openstreetmap.fr",
+    "cache_key": "91d83025ecdadacc",
+    "timestamp": "2026-12-19T07:56:48Z",
+    "epsg": 32651,
+    "width_m": 3600,
+    "nodes": 755,
+    "dead_ends": 83,
+    "clipped_segments": 1192,
+    "length_m": 142826.56046836553,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 100.0,
+    "water_area_m2": 3263400,
+    "water_perimeter_m": 72580
+  },
+  "reused_png": [
+    "water",
+    "veg",
+    "truecolor"
+  ],
+  "gcj": [
+    120.32905898152903,
+    36.06618418416248
+  ],
+  "raw_dna": {
+    "ndvi": 0.16354545950889587,
+    "water_pct": 25.180555555555557,
+    "water_lsi": 11.333834776594038,
+    "built_pct": 46.85185185185185,
+    "slope_deg": 4.337427616119385,
+    "grid_order": 0.030009629891568745,
+    "road_density": 11.020567937373883,
+    "dead_end_pct": 10.993377483443709,
+    "entropy": 3.517581042101591,
+    "elev_std": 20.28134536743164
+  },
+  "rose": [
+    3.6261425593036365,
+    3.509962799059934,
+    4.3351998464026,
+    3.3472789283967006,
+    3.4898958427785454,
+    1.9288765828838852,
+    2.240201072059679,
+    3.6987970738449554,
+    4.799734396544619,
+    2.705473574461764,
+    3.191726044404271,
+    1.7553087882743914,
+    1.7639299079822484,
+    1.7158989338938706,
+    1.0825549576158005,
+    1.7971663719609403,
+    2.1890861214279362,
+    2.8227661987042287,
+    3.6261425593036365,
+    3.509962799059934,
+    4.3351998464026,
+    3.3472789283967006,
+    3.4898958427785454,
+    1.9288765828838852,
+    2.240201072059679,
+    3.6987970738449554,
+    4.799734396544619,
+    2.705473574461764,
+    3.191726044404271,
+    1.7553087882743914,
+    1.7639299079822484,
+    1.7158989338938706,
+    1.0825549576158005,
+    1.7971663719609403,
+    2.1890861214279362,
+    2.8227661987042287
+  ],
+  "tiles": {
+    "water": "tiles/qingdao_old/water.png",
+    "veg": "tiles/qingdao_old/veg.png",
+    "dem": "tiles/qingdao_old/dem.png",
+    "streets": "tiles/qingdao_old/streets.png",
+    "truecolor": "tiles/qingdao_old/truecolor.png"
+  },
+  "hashes": {
+    "water": "dba0e105fa666f7c31859494edddb086ea1422cc23c25b64efd35340ad5a428f",
+    "veg": "c7a7e8ef70e125bf849799cfc50adf9ff49948c385f939b89ad3a6fe3aefac19",
+    "dem": "c692e58d5fb59f1239f43952ca927f990325fcdeb3cd0335c5fe7c02626844d1",
+    "streets": "fc8becf8f3dfc848c39d30351f5f53ce72aa6b813cde0aa850da6f5a5b37974e",
+    "truecolor": "199cc4a6aa6ac7c6b94f1609740c60294125012bb85dfb38acb0a8ef62a6957f"
+  }
+}

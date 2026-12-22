@@ -1,0 +1,6 @@
+# Python 3.11, local game and dashboard
+fastapi>=0.115,<1
+pydantic>=2.7,<3
+uvicorn>=0.30,<1
+pyproj>=3.6,<4
+requests>=2.32,<3

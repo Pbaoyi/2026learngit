@@ -1,0 +1,149 @@
+{
+  "id": "beijing_hutong",
+  "group": "同城古今双面",
+  "city": "北京",
+  "district": "故宫中轴线",
+  "name": "北京 · 故宫中轴线",
+  "lon": 116.3972,
+  "lat": 39.9182,
+  "epsg": 32650,
+  "aliases": [
+    "故宫中轴线",
+    "北京故宫中轴线",
+    "故宫",
+    "紫禁城",
+    "北京故宫",
+    "中轴线",
+    "北京中轴线",
+    "北京老城"
+  ],
+  "poi": "故宫博物院",
+  "fact": "筒子河环绕紫禁城，在水系图中寻找转角接近直角的封闭轮廓。",
+  "anchor": "原型固定窗口中心",
+  "source": "citydna_demo/build_citydna_demo.py#SAMPLES/beijing_hutong",
+  "date_window": "2025-04-01/2025-10-31",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    446683.6577068295,
+    4417052.184038633,
+    450283.6577068295,
+    4420652.184038633
+  ],
+  "s2": {
+    "id": "S2B_MSIL2A_20250908T030519_R075_T50TMK_20250908T053520",
+    "date": "2025-09-08",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.001583,
+    "epsg": 32650,
+    "target_epsg": 32650,
+    "width_m": 3600,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 100.0
+  },
+  "s2_date": "2025-09-08",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N39_00_E116_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32650,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "demo_osmnx_cache",
+    "host": "overpass.openstreetmap.fr",
+    "cache_key": "5abfba3a02f96ff0",
+    "timestamp": "2026-12-19T08:03:02Z",
+    "epsg": 32650,
+    "width_m": 3600,
+    "nodes": 423,
+    "dead_ends": 75,
+    "clipped_segments": 642,
+    "length_m": 93548.09743797957,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 100.0,
+    "water_area_m2": 1172900,
+    "water_perimeter_m": 75440
+  },
+  "reused_png": [
+    "water",
+    "veg",
+    "truecolor"
+  ],
+  "gcj": [
+    116.4034447228474,
+    39.91960383641651
+  ],
+  "raw_dna": {
+    "ndvi": 0.2894051671028137,
+    "water_pct": 9.050154320987653,
+    "water_lsi": 19.650167404027165,
+    "built_pct": 41.53163580246913,
+    "slope_deg": 2.459904432296753,
+    "grid_order": 0.6495262749594496,
+    "road_density": 7.218217394905831,
+    "dead_end_pct": 17.73049645390071,
+    "entropy": 2.1563638434895642,
+    "elev_std": 3.404529094696045
+  },
+  "rose": [
+    16.979359705424052,
+    1.548243150622576,
+    0.6902439965924277,
+    0.41688986469756856,
+    0.32405245352228107,
+    0.8986581587448975,
+    0.1733861705555581,
+    0.11557824925146712,
+    0.6527388599779719,
+    24.419128019980143,
+    0.3286848298608683,
+    0.2155696998835564,
+    0.2887449893321924,
+    0.3492782511034553,
+    0.3542909287878723,
+    0.7069605472522049,
+    0.7241604378000055,
+    0.8140316866108936,
+    16.979359705424052,
+    1.548243150622576,
+    0.6902439965924277,
+    0.41688986469756856,
+    0.32405245352228107,
+    0.8986581587448975,
+    0.1733861705555581,
+    0.11557824925146712,
+    0.6527388599779719,
+    24.419128019980143,
+    0.3286848298608683,
+    0.2155696998835564,
+    0.2887449893321924,
+    0.3492782511034553,
+    0.3542909287878723,
+    0.7069605472522049,
+    0.7241604378000055,
+    0.8140316866108936
+  ],
+  "tiles": {
+    "water": "tiles/beijing_hutong/water.png",
+    "veg": "tiles/beijing_hutong/veg.png",
+    "dem": "tiles/beijing_hutong/dem.png",
+    "streets": "tiles/beijing_hutong/streets.png",
+    "truecolor": "tiles/beijing_hutong/truecolor.png"
+  },
+  "hashes": {
+    "water": "dafd6e754d8697e99e0503ba2c9110a962af7dc69d5e146949fa0befb6ce2c97",
+    "veg": "43088268d79bd59e8b1d3bef02fe94f6a466c0db886ed35934b66c26e1aabee3",
+    "dem": "130bd97e49ad1ed053b028416a7a8491aee86099901cb95375608ac0338a717e",
+    "streets": "d88eb1cab6df50e4e8d0cd2019e2301078fdcda59507244beef5e30afb5dec48",
+    "truecolor": "b8e5c3fbb44db6cc9fac0ea0a6509efc4a3b7e9602824fd2a46e26bb22494efe"
+  }
+}

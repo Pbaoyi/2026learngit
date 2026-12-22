@@ -1,0 +1,147 @@
+{
+  "id": "suzhou_gusu",
+  "group": "同城古今双面",
+  "city": "苏州",
+  "district": "姑苏古城",
+  "name": "苏州 · 姑苏古城",
+  "lon": 120.6265,
+  "lat": 31.3095,
+  "epsg": 32651,
+  "aliases": [
+    "姑苏古城",
+    "苏州姑苏古城",
+    "姑苏",
+    "姑苏区",
+    "苏州古城",
+    "苏州老城",
+    "平江路"
+  ],
+  "poi": "平江路历史街区",
+  "fact": "沿平江路观察河道和街巷，能看到水陆两套通道相伴延伸。",
+  "anchor": "原型固定窗口中心",
+  "source": "citydna_demo/build_citydna_demo.py#SAMPLES/suzhou_gusu",
+  "date_window": "2025-04-01/2025-09-30",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    272316.49394758395,
+    3464535.3102660044,
+    275916.49394758395,
+    3468135.3102660044
+  ],
+  "s2": {
+    "id": "S2B_MSIL2A_20250502T023529_R089_T51RTQ_20250502T043815",
+    "date": "2025-05-02",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.031493,
+    "epsg": 32651,
+    "target_epsg": 32651,
+    "width_m": 5000,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 100.0
+  },
+  "s2_date": "2025-05-02",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N31_00_E120_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32651,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "local_gpkg",
+    "file": "suzhou_roads.gpkg",
+    "crs": "EPSG:32651",
+    "epsg": 32651,
+    "width_m": 3600,
+    "nodes": 591,
+    "dead_ends": 72,
+    "clipped_segments": 930,
+    "length_m": 132050.23312198982,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 100.0,
+    "water_area_m2": 303500,
+    "water_perimeter_m": 28140
+  },
+  "reused_png": [
+    "water",
+    "veg",
+    "truecolor"
+  ],
+  "gcj": [
+    120.6306842025138,
+    31.307333183477432
+  ],
+  "raw_dna": {
+    "ndvi": 0.24654747545719147,
+    "water_pct": 2.341820987654321,
+    "water_lsi": 14.409198140848286,
+    "built_pct": 60.98996913580247,
+    "slope_deg": 2.2860405445098877,
+    "grid_order": 0.464237821623272,
+    "road_density": 10.1890611976844,
+    "dead_end_pct": 12.182741116751268,
+    "entropy": 2.563484187056429,
+    "elev_std": 2.6671457290649414
+  },
+  "rose": [
+    4.303526847336888,
+    0.6879191593407542,
+    0.7738822388146377,
+    0.9207282023720635,
+    0.8035698733127353,
+    0.2151350106627407,
+    0.08555703659915012,
+    1.0824635882370184,
+    16.772859487631997,
+    5.274948647045933,
+    0.44654618156393866,
+    0.2964030975673944,
+    0.548377063447942,
+    0.268218281438968,
+    0.04380487024533345,
+    0.3474358722281326,
+    1.8446648458914516,
+    15.283959696262922,
+    4.303526847336888,
+    0.6879191593407542,
+    0.7738822388146377,
+    0.9207282023720635,
+    0.8035698733127353,
+    0.2151350106627407,
+    0.08555703659915012,
+    1.0824635882370184,
+    16.772859487631997,
+    5.274948647045933,
+    0.44654618156393866,
+    0.2964030975673944,
+    0.548377063447942,
+    0.268218281438968,
+    0.04380487024533345,
+    0.3474358722281326,
+    1.8446648458914516,
+    15.283959696262922
+  ],
+  "tiles": {
+    "water": "tiles/suzhou_gusu/water.png",
+    "veg": "tiles/suzhou_gusu/veg.png",
+    "dem": "tiles/suzhou_gusu/dem.png",
+    "streets": "tiles/suzhou_gusu/streets.png",
+    "truecolor": "tiles/suzhou_gusu/truecolor.png"
+  },
+  "hashes": {
+    "water": "da9c9a9410272fa51d10aca7e3bd248253db1b6a5c8b524b6327102829e3d012",
+    "veg": "d54e4859826fe66eca79ad6c2ab85bfd93822406dbacd5690342d10f5b5430a0",
+    "dem": "49a86210b1b001e59e38e8dd6f5363fe762715cff74db13e9f6622afc175ee97",
+    "streets": "06e066811f68ec630906551849ffdee7ac06ac7e7103ce7db8fb66866e8d5568",
+    "truecolor": "3d1a41304e3204fbb632e9e77af3387bc878517eb5b1cbfa3434faa82117ade7"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "guiyang_jiaxiu",
+  "group": "山海/河谷/自由曲街系",
+  "city": "贵阳",
+  "district": "甲秀楼",
+  "name": "贵阳 · 甲秀楼",
+  "lon": 106.71593,
+  "lat": 26.57494,
+  "epsg": 32648,
+  "aliases": [
+    "甲秀楼",
+    "贵阳甲秀楼",
+    "林城",
+    "南明河",
+    "贵阳",
+    "贵阳市"
+  ],
+  "poi": "甲秀楼",
+  "fact": "甲秀楼位于南明河上，沿河湾观察道路如何在水道和坡地之间穿行。",
+  "anchor": "甲秀楼",
+  "source": "https://mapcarta.com/W1058249912",
+  "date_window": "2025-04-01/2025-10-31",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    669097.1720375197,
+    2938702.423061911,
+    672697.1720375197,
+    2942302.423061911
+  ],
+  "s2": {
+    "id": "S2C_MSIL2A_20250512T032531_R018_T48RXQ_20250512T075838",
+    "date": "2025-05-12",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.001317,
+    "epsg": 32648,
+    "target_epsg": 32648,
+    "width_m": 3600,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 99.98148148148148
+  },
+  "s2_date": "2025-05-12",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N26_00_E106_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32648,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "overpass",
+    "host": "overpass.openstreetmap.fr",
+    "cache_key": "b20b3ee47e1c08f3",
+    "timestamp": "2026-12-19T10:28:21Z",
+    "epsg": 32648,
+    "width_m": 3600,
+    "nodes": 503,
+    "dead_ends": 63,
+    "clipped_segments": 799,
+    "length_m": 133678.29281637105,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 99.98148148148148,
+    "water_area_m2": 44200,
+    "water_perimeter_m": 11500
+  },
+  "reused_png": [],
+  "gcj": [
+    106.71970681157538,
+    26.57142132208942
+  ],
+  "raw_dna": {
+    "ndvi": 0.3200882375240326,
+    "water_pct": 0.34111255170710625,
+    "water_lsi": 15.430563058051291,
+    "built_pct": 66.49688213866766,
+    "slope_deg": 7.700223922729492,
+    "grid_order": 0.04773742918519408,
+    "road_density": 10.314683087682951,
+    "dead_end_pct": 12.524850894632207,
+    "entropy": 3.478629085791554,
+    "elev_std": 30.082914352416992
+  },
+  "rose": [
+    3.507225603254307,
+    2.3187481516299275,
+    1.8893029055696917,
+    4.202775525894225,
+    1.5579576602346321,
+    1.049865052839396,
+    2.05485634203776,
+    2.0195015890860546,
+    5.261710163289172,
+    6.207415964778909,
+    2.0288982651753265,
+    2.8875245255736073,
+    2.9417104975130948,
+    1.529651109795226,
+    1.6862951535318689,
+    2.1982521629579113,
+    2.7940267515054305,
+    3.8642825753334615,
+    3.507225603254307,
+    2.3187481516299275,
+    1.8893029055696917,
+    4.202775525894225,
+    1.5579576602346321,
+    1.049865052839396,
+    2.05485634203776,
+    2.0195015890860546,
+    5.261710163289172,
+    6.207415964778909,
+    2.0288982651753265,
+    2.8875245255736073,
+    2.9417104975130948,
+    1.529651109795226,
+    1.6862951535318689,
+    2.1982521629579113,
+    2.7940267515054305,
+    3.8642825753334615
+  ],
+  "tiles": {
+    "water": "tiles/guiyang_jiaxiu/water.png",
+    "veg": "tiles/guiyang_jiaxiu/veg.png",
+    "dem": "tiles/guiyang_jiaxiu/dem.png",
+    "streets": "tiles/guiyang_jiaxiu/streets.png",
+    "truecolor": "tiles/guiyang_jiaxiu/truecolor.png"
+  },
+  "hashes": {
+    "water": "24b3499eccfa51f0347a9e6d7e8409556be63a4287c751303ff1afdc91d6afc2",
+    "veg": "52fe4f17cf2e2303fd0c94eb68e5610520e2661f95b5eb296ec124c84cfac6de",
+    "dem": "150dcf5a9f397c28c90b80aa344a032bf9425cd32dcc56be9f27b7894f664fe1",
+    "streets": "7e450c278ef6a0529ea99c28b3eabaa19962ce7f63f5f033bab211ddc1f2461e",
+    "truecolor": "22704760b97b143eba5d9f29a048f0a432d38c2500aed078a752b39e8eb61edf"
+  }
+}

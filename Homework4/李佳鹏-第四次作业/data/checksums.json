@@ -1,0 +1,7 @@
+{
+  "data/citydna_bundle.json": "94ebb2aaac91abadb972042987d7a1f85f67e57dd161088cf7ed35413e3bac7a",
+  "data/stats_report.json": "2511050349ef16a0bf4162df063e5f6aa5f5a226c6f77f65a490aab0d8241083",
+  "data/features.csv": "925623a573ff5bf5aa0f399d5c1fcaeb889d16f538904b9b78bf61904e049d5c",
+  "data/sensitivity.csv": "4d2cfe2c27071b21d92e4d65801bdf7197ac1322454d1e67bd84476fc3b30404",
+  "figures/mantel_distance.png": "c598313f325803d636039e2f469efae1d83fa9ad1c65bf5e34a7dd648bb2f964"
+}
