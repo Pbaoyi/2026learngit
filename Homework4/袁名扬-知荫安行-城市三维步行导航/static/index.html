@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知荫·安行 | 高德原生3D白模 + 规划走廊精细3D人本步行导航系统</title>
+  <style>
+    :root {
+      --bg-panel: rgba(13, 20, 35, 0.96);
+      --bg-card: rgba(26, 36, 54, 0.94);
+      --border: rgba(148, 163, 184, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --blue: #3b82f6;
+      --rose: #f43f5e;
+      --violet: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b1120;
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 56px;
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 30;
+      contain: layout style paint;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; }
+    .brand-badge {
+      background: linear-gradient(135deg, #10b981, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 14px; font-weight: 700; color: #f1f5f9; white-space: nowrap; }
+    .brand-sub { display: none; }
+    @media (min-width: 1560px) {
+      .brand-sub { display: inline; font-size: 11px; color: var(--text-muted); margin-left: 6px; white-space: nowrap; }
+    }
+    .mode-group, .view-group {
+      display: flex;
+      gap: 4px;
+      background: rgba(30, 41, 59, 0.78);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .pill-btn.active-day { background: #059669; color: #fff; box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4); }
+    .pill-btn.active-night { background: #2563eb; color: #fff; box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45); }
+    .pill-btn.active-diag { background: #7c3aed; color: #fff; box-shadow: 0 2px 10px rgba(124, 58, 237, 0.45); }
+    .pill-btn.active-view { background: #334155; color: #fff; }
+
+    .workspace {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #090d16;
+      overflow: hidden;
+    }
+    #app-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body.mobile-mode #app-shell {
+      width: 412px;
+      height: calc(100vh - 78px);
+      max-height: 860px;
+      border-radius: 38px;
+      border: 10px solid #1e293b;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(148, 163, 184, 0.25);
+    }
+    .miniapp-statusbar {
+      display: none;
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 44px;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 25;
+      padding: 0 16px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    body.mobile-mode .miniapp-statusbar { display: flex; }
+    .wx-capsule {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(0,0,0,0.35);
+      border-radius: 14px;
+      padding: 2px 10px;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    #map { width: 100%; height: 100%; }
+
+    #loading-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.94);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #e2e8f0;
+      transition: opacity 0.22s;
+    }
+    .spinner {
+      width: 34px; height: 34px;
+      border: 3.5px solid rgba(56, 189, 248, 0.25);
+      border-top-color: #10b981;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .panel-left {
+      position: absolute;
+      top: 12px; left: 12px;
+      width: 356px;
+      max-height: calc(100% - 24px);
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      z-index: 20;
+      contain: layout style;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .panel-left.collapsed { transform: translateX(-380px); }
+    .panel-right {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 382px;
+      max-height: calc(100% - 24px);
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      z-index: 20;
+      contain: layout style;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .panel-right.collapsed { transform: translateX(406px); }
+
+    .drawer-tab {
+      position: absolute;
+      top: 18px;
+      z-index: 24;
+      background: rgba(13, 20, 35, 0.94);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      padding: 7px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: left 0.22s cubic-bezier(0.16, 1, 0.3, 1), right 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.15s;
+    }
+    .drawer-tab:hover { background: #1e293b; color: #fff; }
+    .drawer-left { left: 369px; border-radius: 0 8px 8px 0; border-left: none; }
+    .drawer-left.collapsed { left: 0px; padding: 7px 9px; color: #38bdf8; }
+    .drawer-right { right: 395px; border-radius: 8px 0 0 8px; border-right: none; }
+    .drawer-right.collapsed { right: 0px; padding: 7px 9px; color: #34d399; }
+    body.mobile-mode .drawer-tab { display: none; }
+
+    details.acc-box summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #93c5fd;
+      user-select: none;
+    }
+    details.acc-box summary::-webkit-details-marker { display: none; }
+    details.acc-box summary .acc-arrow { font-size: 10px; color: #94a3b8; transition: transform 0.18s; }
+    details.acc-box[open] summary .acc-arrow { transform: rotate(180deg); }
+    details.acc-box[open] summary { margin-bottom: 7px; }
+
+    .route-callout-pill {
+      background: rgba(13, 20, 35, 0.92);
+      color: #f8fafc;
+      border: 1.5px solid #10b981;
+      border-radius: 99px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
+
+    body.mobile-mode .panel-left {
+      top: 50px; left: 8px; right: 8px;
+      width: auto; max-height: 185px;
+      padding: 10px; border-radius: 12px;
+    }
+    body.mobile-mode .hide-on-mobile { display: none !important; }
+    body.mobile-mode .panel-right {
+      top: auto; bottom: 8px; left: 8px; right: 8px;
+      width: auto; max-height: 44%;
+      padding: 10px; border-radius: 16px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #93c5fd;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+    }
+
+    .time-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .clock-big { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: #fbbf24; }
+    .play-btn {
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .play-btn:hover { background: rgba(251, 191, 36, 0.28); }
+    input[type="range"] { width: 100%; accent-color: #10b981; cursor: pointer; }
+    #slider-hour {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 7px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 22%, #fb923c 27%, #38bdf8 52%, #f59e0b 77%, #312e81 88%, #0f172a 100%);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      outline: none;
+      margin: 4px 0;
+    }
+    #slider-hour::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: #fbbf24;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      cursor: grab;
+    }
+    .time-anchors {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .anchor-chip {
+      flex: 1;
+      min-width: 56px;
+      text-align: center;
+      font-size: 10.2px;
+      font-weight: 600;
+      padding: 3px 4px;
+      border-radius: 5px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .anchor-chip:hover { border-color: #fbbf24; color: #fef08a; background: rgba(251, 191, 36, 0.15); }
+
+    .cruise-btn {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cruise-btn:hover { background: rgba(56, 189, 248, 0.28); color: #fff; }
+    .cruise-btn.active { background: #dc2626; border-color: #f87171; color: #fff; }
+
+    .probe-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.95), 0 2px 6px rgba(0,0,0,0.6);
+      pointer-events: none;
+    }
+    .walker-badge {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 2.5px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.95);
+      pointer-events: none;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .kpi-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 14px; font-weight: 800; color: #f8fafc; }
+    .kpi-lbl { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .scenario-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .scen-btn {
+      text-align: left;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .scen-btn:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+    .scen-btn small { display: block; color: var(--text-muted); font-size: 10.5px; margin-top: 2px; }
+
+    .od-row { display: flex; gap: 6px; margin-bottom: 6px; }
+    .od-btn {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .od-btn.picking { border-color: #f59e0b; background: rgba(245, 158, 11, 0.22); color: #fef08a; }
+    select.input-sel {
+      width: 100%;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .layer-toggles { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
+    .chk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .route-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .route-card:hover { border-color: rgba(255,255,255,0.45); }
+    .route-card.selected {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: #10b981;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+    }
+    .route-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .route-tag { font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .gain-badge {
+      font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 99px;
+      background: rgba(16, 185, 129, 0.2); color: #6ee7b7;
+    }
+    .route-metrics { display: flex; gap: 10px; font-size: 11.5px; color: #cbd5e1; flex-wrap: wrap; }
+    .route-streets {
+      font-size: 10.8px; color: var(--text-muted);
+      margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    #profile-canvas {
+      width: 100%; height: 118px;
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .diag-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 6px; }
+    .diag-table th { text-align: left; color: var(--text-muted); padding: 5px 4px; border-bottom: 1px solid var(--border); }
+    .diag-table td { padding: 6px 4px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); }
+    .diag-table tr:hover { background: rgba(56, 189, 248, 0.12); cursor: pointer; }
+    .diag-table tr.row-active { background: rgba(250, 204, 21, 0.14); }
+    .sim-btn {
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sim-btn:hover { background: rgba(16, 185, 129, 0.32); color: #fff; }
+    .sim-btn.done {
+      background: #059669;
+      border-color: #34d399;
+      color: #fff;
+    }
+    .renewal-banner {
+      display: none;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 11.2px;
+      color: #d1fae5;
+      line-height: 1.45;
+    }
+    .renewal-banner.open { display: block; }
+
+    .map-legend {
+      position: absolute;
+      bottom: 14px; left: 386px;
+      background: rgba(13, 20, 35, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      z-index: 15;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      contain: layout style paint;
+    }
+    body.mobile-mode .map-legend { display: none; }
+    .grad-bar { width: 110px; height: 9px; border-radius: 4px; }
+
+    .od-marker {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: #fff;
+      border: 2.5px solid #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.55);
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.12s;
+    }
+    .od-marker:hover { transform: scale(1.12); }
+    .od-marker:active { cursor: grabbing; transform: scale(1.05); }
+    .od-orig { background: #10b981; }
+    .od-dest { background: #ef4444; }
+
+    /* Local Place Search Autocomplete */
+    .search-wrap { position: relative; margin-bottom: 7px; }
+    .search-input {
+      width: 100%;
+      background: #0b1324;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 7px;
+      padding: 6px 28px 6px 9px;
+      font-size: 12px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18); }
+    .search-clear {
+      position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+      color: #94a3b8; cursor: pointer; font-size: 13px; display: none;
+    }
+    .search-dropdown {
+      display: none;
+      position: absolute;
+      left: 0; right: 0; top: calc(100% + 4px);
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      max-height: 230px;
+      overflow-y: auto;
+      z-index: 65;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+    .search-dropdown.open { display: block; }
+    .search-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      gap: 6px;
+      cursor: pointer;
+    }
+    .search-item:hover { background: rgba(56, 189, 248, 0.12); }
+    .search-item-info { min-width: 0; flex: 1; }
+    .search-item-name { font-size: 12px; font-weight: 700; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .search-item-sub { font-size: 10.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .search-act-group { display: flex; gap: 4px; flex-shrink: 0; }
+    .mini-set-btn {
+      border: none; border-radius: 5px; padding: 3px 7px;
+      font-size: 10.5px; font-weight: 700; color: #fff; cursor: pointer;
+    }
+    .mini-set-orig { background: #059669; }
+    .mini-set-orig:hover { background: #10b981; }
+    .mini-set-dest { background: #dc2626; }
+    .mini-set-dest:hover { background: #ef4444; }
+
+    /* Right-click Map Context Menu */
+    .map-ctx-menu {
+      display: none;
+      position: absolute;
+      z-index: 75;
+      background: rgba(13, 20, 35, 0.97);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 9px;
+      padding: 4px;
+      min-width: 162px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+    .map-ctx-menu.open { display: block; }
+    .ctx-item {
+      display: flex; align-items: center; gap: 7px;
+      padding: 7px 10px;
+      font-size: 12px; font-weight: 600; color: #f1f5f9;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .ctx-item:hover { background: rgba(56, 189, 248, 0.18); }
+
+    .fps-badge {
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #34d399;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      user-select: none;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+    .pill-btn.active-perf { background: #d97706; color: #fff; }
+    .lm-pin {
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      border: 1px solid rgba(251, 191, 36, 0.72);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    }
+
+    .amap-info-content {
+      background: rgba(255, 255, 255, 0.97) !important;
+      border-radius: 10px !important;
+      padding: 10px 12px !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28) !important;
+      border: 1px solid rgba(148, 163, 184, 0.35) !important;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 1180px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+    .fig-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .fig-img { width: 100%; border-radius: 8px; background: #fff; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">知荫·安行</span>
+      <div>
+        <span class="brand-title">高德原生3D白模 + 规划走廊60m精细三维空间分析导航系统</span>
+        <span id="lbl-brand-sub" class="brand-sub">高德20级矢量3D底座 · 外围原生白模 + 规划走廊精细7类/Overture建筑 · 纯高德同源路网</span>
+      </div>
+    </div>
+
+    <div class="mode-group">
+      <button id="btn-mode-day" class="pill-btn active-day" onclick="switchMode('day_cool')">☀️ 日间清凉导航</button>
+      <button id="btn-mode-night" class="pill-btn" onclick="switchMode('night_safe')">🌙 夜间安全守望</button>
+      <button id="btn-mode-diag" class="pill-btn" onclick="switchMode('diagnostics')">🔬 空间盲区体检 (Gi*)</button>
+    </div>
+
+    <div class="view-group">
+      <span id="lbl-fps" class="fps-badge" title="当前WebGL实时渲染帧率">⚡ 60 FPS</span>
+      <button id="btn-perf-mode" class="pill-btn" title="切换【极速帧率模式】(隐藏外围上万栋原生底模，仅渲染走廊精细3D，低功耗核显满帧交互)" onclick="toggleFastPerfMode()">🚀 极速帧率</button>
+      <button id="btn-immerse" class="pill-btn" title="一键收起/展开左右面板进入全屏沉浸视野 (快捷键 H)" onclick="toggleImmersionMode()">👁️ 沉浸视野</button>
+      <button id="btn-cam-pitch" class="pill-btn" title="一键切换2D正射俯视与3D立体视角" onclick="toggleCameraPitch()">📐 2D正射俯视</button>
+      <button id="btn-view-desk" class="pill-btn active-view" onclick="setMobileMode(false)">🖥️ 桌面大屏</button>
+      <button id="btn-view-mob" class="pill-btn" onclick="setMobileMode(true)">📱 小程序</button>
+      <button class="pill-btn" onclick="openFigModal()">📊 专题图集</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div id="app-shell">
+      <div id="loading-mask">
+        <div class="spinner"></div>
+        <div id="loading-text">正在加载高德 3D 矢量引擎...</div>
+      </div>
+
+      <div class="miniapp-statusbar">
+        <span>9:41</span>
+        <span>知荫·安行 步行助手</span>
+        <span class="wx-capsule">••• | ⊙</span>
+      </div>
+
+      <div id="map"></div>
+
+      <!-- Right-Click Map Context Menu -->
+      <div id="map-ctx-menu" class="map-ctx-menu">
+        <div class="ctx-item" onclick="applyContextMenuAction('orig')">🟢 设此处为步行起点</div>
+        <div class="ctx-item" onclick="applyContextMenuAction('dest')">🔴 设此处为步行终点</div>
+        <div class="ctx-item" style="border-top:1px solid rgba(148,163,184,0.16);" onclick="applyContextMenuAction('zoom')">🔍 放大居中查看此街区</div>
+      </div>
+
+      <!-- Collapsible Drawer Handles -->
+      <button id="btn-drawer-left" class="drawer-tab drawer-left" title="收起/展开左侧控制面板 (快捷键 H)" onclick="toggleDrawer('left')">◀</button>
+      <button id="btn-drawer-right" class="drawer-tab drawer-right" title="收起/展开右侧分析面板 (快捷键 H)" onclick="toggleDrawer('right')">▶</button>
+
+      <!-- Left Panel -->
+      <aside id="panel-left" class="panel-left">
+        <div class="card">
+          <div class="section-title">
+            <span>⏱️ 时空太阳轨迹与营业活力滑块</span>
+            <select id="sel-date" class="input-sel" style="width:auto;margin:0;padding:2px 6px;font-size:11px;" onchange="onTimeChange(true)">
+              <option value="2026-07-15" selected>7月15日 (盛夏暴晒)</option>
+              <option value="2026-06-21">6月21日 (夏至)</option>
+              <option value="2026-09-23">9月23日 (秋分)</option>
+              <option value="2026-12-22">12月22日 (冬至长影)</option>
+            </select>
+          </div>
+          <div class="time-row">
+            <span id="lbl-clock" class="clock-big">14:30</span>
+            <button id="btn-play" class="play-btn" onclick="togglePlay()">▶ 24h闭环推演</button>
+          </div>
+          <input id="slider-hour" type="range" min="0.0" max="23.75" step="0.25" value="14.5" oninput="onSliderDrag()" onchange="onTimeChange(true)" />
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;margin-top:1px;">
+            <span>00:00 子夜</span><span>06:00 破晓</span><span>12:00 正午</span><span>18:00 日暮</span><span>23:45 深夜</span>
+          </div>
+          <div class="time-anchors hide-on-mobile">
+            <span class="anchor-chip" title="早通勤东晒斜影" onclick="jumpToHour(8.5)">08:30 通勤</span>
+            <span class="anchor-chip" title="正午80°顶光检验林荫道" onclick="jumpToHour(12.5)">12:30 顶光</span>
+            <span class="anchor-chip" title="午后西晒摩天楼长影" onclick="jumpToHour(15.0)">15:00 西晒</span>
+            <span class="anchor-chip" title="晚间商圈全亮峰值" onclick="jumpToHour(20.5)">20:30 商圈亮</span>
+            <span class="anchor-chip" title="22:00大型商场熄灯退潮后" onclick="jumpToHour(22.5)">22:30 熄灯后</span>
+          </div>
+
+          <div class="kpi-grid hide-on-mobile">
+            <div class="kpi-box">
+              <div id="kpi-sun" class="kpi-val">55.3°</div>
+              <div id="kpi-sun-lbl" class="kpi-lbl">太阳高度角</div>
+            </div>
+            <div class="kpi-box">
+              <div id="kpi-shade" class="kpi-val" style="color:#34d399;">59.2%</div>
+              <div id="kpi-shade-lbl" class="kpi-lbl">全区平均遮阴</div>
+            </div>
+            <div class="kpi-box">
+              <div id="kpi-pois" class="kpi-val" style="color:#60a5fa;">4,557</div>
+              <div class="kpi-lbl">全区营业POI</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hide-on-mobile">
+          <details class="acc-box">
+            <summary>
+              <span>🎯 经典实证场景一键演示 (4组)</span>
+              <span class="acc-arrow">▼</span>
+            </summary>
+            <div class="scenario-grid">
+              <button class="scen-btn" onclick="loadScenario('jingan_iapm_day')">
+                ☀️ 盛夏午后暴晒突围：静安寺 → 环贸 iAPM
+                <small>14:30 西晒 · 摩天楼峡谷阴影 + 巨富长梧桐林荫道耦合</small>
+              </button>
+              <button class="scen-btn" onclick="loadScenario('plaza_anfu_noon')">
+                🌳 正午80°顶光测试：恒隆广场 → 安福路街口
+                <small>12:30 建筑影最短 · 验证上海市命名林荫道关键遮阴作用</small>
+              </button>
+              <button class="scen-btn" onclick="loadScenario('julu_anfu_night')">
+                🌙 深夜夜宵安全归途：JULU758 → 安福路/常熟路
+                <small>23:45 地铁停运后 · 规避漆黑石库门支弄，串联24h便利店灯塔</small>
+              </button>
+              <button class="scen-btn" onclick="loadScenario('kerry_iapm_late')">
+                🏪 22:00 商场熄灯前后动态变道：张园·太古汇 → 环贸 iAPM
+                <small>拖动滑块对比 20:30 商圈全亮 vs 00:30 打烊退潮后的路线重组</small>
+              </button>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>📍 起终点直觉选点</span>
+            <span style="font-size:10.5px;color:#fbbf24;cursor:pointer;" onclick="swapOD()">⇅ 互换起终</span>
+          </div>
+          <div class="search-wrap">
+            <input id="inp-place-search" class="search-input" type="text" autocomplete="off" placeholder="🔍 搜索8200+建筑/商户/地标 (如: 音乐学院/百盛/全家)" oninput="onSearchInput()" onfocus="onSearchInput()" />
+            <span id="btn-search-clear" class="search-clear" onclick="clearPlaceSearch()">✕</span>
+            <div id="search-dropdown" class="search-dropdown"></div>
+          </div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-bottom:6px;line-height:1.4;">
+            💡 支持<b>直接拖拽地图「起/终」图标</b>、<b>右键地图任意处</b>或搜索选点
+          </div>
+          <div class="od-row">
+            <button id="btn-pick-orig" class="od-btn" onclick="startPick('orig')">🟢 图上点选起点</button>
+            <button id="btn-pick-dest" class="od-btn" onclick="startPick('dest')">🔴 图上点选终点</button>
+          </div>
+          <div class="hide-on-mobile">
+            <select id="sel-orig" class="input-sel" onchange="onPresetSelect()"></select>
+            <select id="sel-dest" class="input-sel" onchange="onPresetSelect()"></select>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#cbd5e1;margin-top:4px;">
+              <span>偏好避晒/避暗强度系数</span>
+              <span id="lbl-intensity">1.0x 标准</span>
+            </div>
+            <input id="slider-intensity" type="range" min="0.4" max="2.4" step="0.2" value="1.0" onchange="onIntensityChange()" />
+          </div>
+        </div>
+
+        <div class="card hide-on-mobile" style="margin-bottom:0;">
+          <div class="section-title">
+            <span>🗺️ 60m走廊精细3D + 外围原生白模</span>
+            <span id="lbl-corridor-stat" style="font-size:10.5px;color:#34d399;text-transform:none;">走廊 0 栋</span>
+          </div>
+          <div class="layer-toggles" style="margin-bottom:8px;">
+            <label class="chk-pill"><input type="checkbox" id="chk-3d" checked onchange="toggleLayers()" /> 走廊精细3D建筑</label>
+            <label class="chk-pill" title="高亮走廊内由Overture Maps补齐的高德缺漏院落建筑"><input type="checkbox" id="chk-ov-gap" onchange="refreshCorridorBuildingColors()" /> ✨高亮Overture补缺</label>
+            <label class="chk-pill"><input type="checkbox" id="chk-shadow" checked onchange="toggleLayers()" /> 走廊阴影</label>
+            <label class="chk-pill"><input type="checkbox" id="chk-poi" checked onchange="toggleLayers()" /> 沿途营业POI</label>
+            <label class="chk-pill" title="按需叠加全区1.7万段纯高德同源路网遮阴/安全热力"><input type="checkbox" id="chk-edges" onchange="onToggleFullRoadHeatmap()" /> 🌡️全区路网热力</label>
+            <label class="chk-pill" title="显示或隐藏8处预设参考地标铭牌"><input type="checkbox" id="chk-lm" onchange="toggleLandmarks()" /> 地标铭牌</label>
+            <label class="chk-pill" title="仅保留带分类图标的POI与小区/历史建筑群名，彻底剔除17号/18号等单栋楼号，且拖拽时自动动隐静显"><input type="checkbox" id="chk-base-poi" checked onchange="onUserToggleBasePoi()" /> 精简POI与小区名</label>
+          </div>
+          <details class="acc-box" open>
+            <summary style="font-size:11px;color:#cbd5e1;">
+              <span>🎨 9类三维建筑与2024夜光遥感定标图例</span>
+              <span class="acc-arrow">▼</span>
+            </summary>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:10.3px;color:#cbd5e1;background:rgba(15,23,42,0.55);padding:7px 8px;border-radius:7px;border:1px solid var(--border);">
+              <div><span class="swatch" style="background:#fbbf24;vertical-align:-1px;margin-right:4px;"></span>商业综合体 (夏23h/冬22h)</div>
+              <div><span class="swatch" style="background:#fb923c;vertical-align:-1px;margin-right:4px;"></span>沿街底商 (下店上宅退潮)</div>
+              <div><span class="swatch" style="background:#38bdf8;vertical-align:-1px;margin-right:4px;"></span>商务写字楼 (加班阶梯光)</div>
+              <div><span class="swatch" style="background:#fde047;vertical-align:-1px;margin-right:4px;"></span>星级酒店 (24h迎宾门廊)</div>
+              <div><span class="swatch" style="background:#a78bfa;vertical-align:-1px;margin-right:4px;"></span>高校/科研院所 (至23:30)</div>
+              <div><span class="swatch" style="background:#818cf8;vertical-align:-1px;margin-right:4px;"></span>中小学校园 (20:30静校)</div>
+              <div><span class="swatch" style="background:#e879f9;vertical-align:-1px;margin-right:4px;"></span>剧院/展馆/公共文化公建</div>
+              <div><span class="swatch" style="background:#2dd4bf;vertical-align:-1px;margin-right:4px;"></span>医院急诊/警务 (24h常亮)</div>
+              <div><span class="swatch" style="background:#475569;border:1px solid #64748b;vertical-align:-1px;margin-right:4px;"></span>居住里弄 (晚间居家窗光)</div>
+              <div><span id="swatch-native-bldg" class="swatch" style="background:#f8fafc;border:1px solid #94a3b8;vertical-align:-1px;margin-right:4px;"></span><span id="lbl-native-bldg">外围高德原生 3D 白模</span></div>
+            </div>
+          </details>
+        </div>
+      </aside>
+
+      <!-- Right Panel -->
+      <aside id="panel-right" class="panel-right">
+        <div id="view-routing">
+          <div class="section-title">
+            <span id="lbl-route-header">🧭 帕累托三路线对比 (可图上点选)</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button id="btn-cruise" class="cruise-btn" title="第一人称三维相机沿当前选中路线实景巡航" onclick="toggleRouteCruise()">🚶 沿线巡航</button>
+              <span id="lbl-route-mode-tag" style="color:#34d399;font-size:11px;">☀️ 清凉</span>
+            </div>
+          </div>
+          <div id="routes-container"></div>
+
+          <div class="card" style="margin-bottom:0;margin-top:8px;">
+            <div class="section-title" style="margin-bottom:6px;">
+              <span id="lbl-profile-title">📈 选中路线沿途遮阴/安全实测剖面</span>
+              <span style="font-size:10px;color:#38bdf8;">悬停联动 · 点击定位</span>
+            </div>
+            <canvas id="profile-canvas" width="350" height="118" style="cursor:crosshair;"></canvas>
+          </div>
+        </div>
+
+        <div id="view-diagnostics" style="display:none;">
+          <div class="section-title">
+            <span>🔬 Getis-Ord Gi* 与 Moran's I 空间体检</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <button id="btn-diag-sun" class="od-btn active-day" style="background:#dc2626;border-color:#dc2626;" onclick="loadDiagnostics('sun_exposure', 13.5)">☀️ 13:30 暴晒热廊诊断</button>
+            <button id="btn-diag-night" class="od-btn" onclick="loadDiagnostics('night_safety', 23.75)">🌙 23:45 深夜暗巷诊断</button>
+          </div>
+
+          <div class="card">
+            <div style="font-size:12px;font-weight:700;color:#fde68a;margin-bottom:6px;" id="diag-stat-title">全局空间自相关检验</div>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div id="diag-moran" class="kpi-val">0.1627</div>
+                <div class="kpi-lbl">Moran's I</div>
+              </div>
+              <div class="kpi-box">
+                <div id="diag-z" class="kpi-val" style="color:#f87171;">168.2</div>
+                <div class="kpi-lbl">Z-Score (p&lt;0.001)</div>
+              </div>
+              <div class="kpi-box">
+                <div id="diag-cnt" class="kpi-val" style="color:#38bdf8;">7,194</div>
+                <div class="kpi-lbl">95%显著问题段</div>
+              </div>
+            </div>
+            <div id="diag-lisa-desc" style="font-size:11.5px;color:#cbd5e1;margin-top:8px;line-height:1.5;"></div>
+          </div>
+
+          <div id="diag-renewal-banner" class="renewal-banner"></div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="section-title">
+              <span>🛠️ 微更新优先干预街道与治理沙盘 (点击定位)</span>
+              <span id="btn-reset-sim" style="display:none;font-size:10.5px;color:#fbbf24;cursor:pointer;" onclick="resetMicroRenewal()">↺ 重置基线</span>
+            </div>
+            <table class="diag-table">
+              <thead>
+                <tr><th>街道/里弄</th><th>盲区长</th><th>Gi* Z值变化</th><th>微更新沙盘</th></tr>
+              </thead>
+              <tbody id="diag-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Bottom Map Legend (Shown when road heatmap or Gi* diagnostics is active) -->
+      <div id="map-legend-bar" class="map-legend" style="display:none;">
+        <span id="legend-title" style="font-weight:700;color:#e2e8f0;">路段实时综合遮阴率:</span>
+        <span id="legend-min" style="color:#fca5a5;">0% 烈日暴晒</span>
+        <div id="legend-bar" class="grad-bar" style="background:linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #047857);"></div>
+        <span id="legend-max" style="color:#6ee7b7;">100% 浓密遮阴</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Academic Figures Lightbox Modal -->
+  <div id="fig-modal" class="modal-backdrop" onclick="if(event.target===this)closeFigModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:16px;">📊 课程汇报高清专题实验图集 (300 DPI 实证输出)</h3>
+        <button class="pill-btn" style="background:#334155;" onclick="closeFigModal()">✕ 关闭</button>
+      </div>
+      <div class="fig-tabs">
+        <button class="pill-btn active-view" onclick="showFig('/outputs/figures/图1_多源空间底座与时序POI活力演变.png', this)">图1：三级融合空间底座与时序POI曲线</button>
+        <button class="pill-btn" onclick="showFig('/outputs/figures/图2_三维阴影动态投射与多时刻遮阴格局.png', this)">图2：三维阴影投射与U型日变化</button>
+        <button class="pill-btn" onclick="showFig('/outputs/figures/图3_空间自相关LISA与Gi冷热点盲区诊断.png', this)">图3：Moran's I 与 Gi* 盲区体检</button>
+        <button class="pill-btn" onclick="showFig('/outputs/figures/图4_200组随机OD帕累托前沿与导航增益评估.png', this)">图4：200组随机OD帕累托权衡曲线</button>
+      </div>
+      <img id="modal-fig-img" class="fig-img" src="/outputs/figures/图1_多源空间底座与时序POI活力演变.png" alt="专题图" />
+    </div>
+  </div>
+
+  <script>
+    let map = null;
+    let nativeBldgLayer = null;
+    let fastPerfMode = false;
+    let gestureTimer = null;
+    let isCameraMoving = false;
+    let cleanLabelsLayer = null;
+    let cleanLabelsRaw = null;
+    let cleanLabelsThemeIsNight = null;
+    let cleanLabelsLoading = false;
+    let userToggledBasePoi = false;
+    let ctxLngLat = null;
+    let searchTimer = null;
+    let loca = null;
+    let shadowLayer = null;
+    let poiLayer = null;
+    let bldgLayer = null;
+    let edgeLineLayer = null;
+    let routePolylines = [];
+    let routeCalloutMarker = null;
+    let leftCollapsed = false;
+    let rightCollapsed = false;
+    let infoWin = null;
+
+    let initData = null;
+    let fullEdgesFC = null;         // Lazy-loaded ONLY if user opens Gi* Diagnostics or checks Road Heatmap
+    let currentEdgeMetrics = null;
+    let lastCorridor = null;        // Latest 60m corridor bundle (~200 fine buildings, masks, shadows, POIs)
+
+    let currentMode = 'day_cool';
+    let currentDiagType = 'sun_exposure';
+    let currentHour = 14.5;
+    let pickTarget = null;
+    let origCoord = [121.4466, 31.2232];
+    let destCoord = [121.4587, 31.2152];
+    let origMarker = null, destMarker = null;
+    let landmarkMarkers = [];
+    let lastRoutes = [];
+    let selectedRouteIdx = 1;
+    let playTimer = null;
+    let isAutoPlaying = false;
+    let sliderThrottleTimer = null;
+    let probeMarker = null;
+    let hoverProfileIdx = -1;
+    let cruiseTimer = null;
+    let cruiseIdx = 0;
+    let diagHighlightPolylines = [];
+    let activeDiagStreet = '';
+    let intervenedStreets = new Set();
+    let is2DOrtho = false;
+    let routeAbortCtrl = null;
+    let lastEnvSolar = { is_daylight: true, altitude_deg: 55.3, azimuth_deg: 245.0, shadow_length_factor: 0.69 };
+
+    let shadowAdded = false;
+    let poiAdded = false;
+    let bldgAdded = false;
+
+    function setLoadingStep(msg) {
+      const el = document.getElementById('loading-text');
+      if (el) el.innerHTML = msg;
+    }
+
+    function hideLoadingMask() {
+      const m = document.getElementById('loading-mask');
+      if (m) {
+        m.style.opacity = '0';
+        m.style.pointerEvents = 'none';
+        setTimeout(() => { m.style.display = 'none'; }, 240);
+      }
+    }
+
+    function loadScript(src, label, timeoutMs = 12000) {
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            reject(new Error(`${label} 加载超时 (${Math.round(timeoutMs / 1000)}s)，请检查网络或代理设置`));
+          }
+        }, timeoutMs);
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = () => {
+          if (!settled) { settled = true; clearTimeout(timer); resolve(); }
+        };
+        s.onerror = () => {
+          if (!settled) { settled = true; clearTimeout(timer); reject(new Error('无法加载高德脚本: ' + label)); }
+        };
+        document.head.appendChild(s);
+      });
+    }
+
+    function formatClock(val) {
+      const h24 = ((val % 24) + 24) % 24;
+      const hh = Math.floor(h24);
+      const mm = Math.round((h24 - hh) * 60);
+      return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+
+    async function bootstrap() {
+      try {
+        setLoadingStep('正在读取本地空间数据库配置 (1/4)...');
+        const [cfgResp, initResp] = await Promise.all([
+          fetch('/api/amap_config?v=' + Date.now()),
+          fetch('/api/init?v=' + Date.now())
+        ]);
+        if (!cfgResp.ok || !initResp.ok) {
+          throw new Error(`后端接口响应异常 (config=${cfgResp.status}, init=${initResp.status})，请重新运行 启动系统.bat`);
+        }
+        const cfg = await cfgResp.json();
+        initData = await initResp.json();
+
+        if (!cfg.has_js_key) {
+          setLoadingStep('⚠️ 未检测到 <code>AMAP_JS_KEY</code>，请确认已在 <code>.env</code> 中配置高德 Web端 (JS API) 密钥并重启服务。');
+          return;
+        }
+
+        if (cfg.js_secret) {
+          window._AMapSecurityConfig = { securityJsCode: cfg.js_secret };
+        }
+
+        setLoadingStep('正在加载高德 Maps 2.0 矢量 3D 引擎 (2/4)...');
+        await loadScript(
+          `https://webapi.amap.com/maps?v=2.0&key=${encodeURIComponent(cfg.js_key)}&plugin=AMap.ControlBar,AMap.Scale`,
+          'AMap Maps 2.0'
+        );
+
+        setLoadingStep('正在加载高德 Loca 2.0 三维渲染器 (3/4)...');
+        await loadScript(
+          `https://webapi.amap.com/loca?v=2.0.0&key=${encodeURIComponent(cfg.js_key)}`,
+          'AMap Loca 2.0'
+        );
+
+        if (initData.summary) {
+          const s = initData.summary;
+          const subEl = document.getElementById('lbl-brand-sub');
+          if (subEl) {
+            subEl.textContent = `高德20级矢量3D底座 · 外围高德原生白模 + 规划走廊60m精细建筑(全库${s.buildings_total.toLocaleString()}栋/含Overture补缺${s.buildings_overture_gapfill || 367}栋)`;
+          }
+        }
+
+        const selO = document.getElementById('sel-orig');
+        const selD = document.getElementById('sel-dest');
+        initData.landmarks.forEach((lm, idx) => {
+          selO.add(new Option(`起点：${lm.name}`, idx, idx === 0, idx === 0));
+          selD.add(new Option(`终点：${lm.name}`, idx, idx === 5, idx === 5));
+        });
+        origCoord = [initData.landmarks[0].lon, initData.landmarks[0].lat];
+        destCoord = [initData.landmarks[5].lon, initData.landmarks[5].lat];
+
+        setLoadingStep('正在构建高德原生 3D 白模与走廊图层 (4/4)...');
+        initAmap3D();
+        hideLoadingMask();
+
+        // Compute initial route & 60m corridor 3D buildings right after map shows
+        await computeRoutes();
+      } catch (err) {
+        console.error('Bootstrap error:', err);
+        setLoadingStep(
+          `⚠️ 初始化异常：${err.message}<br/><small style="color:#94a3b8;">请双击运行 启动系统.bat 并按 Ctrl+F5 刷新，或检查网络及高德 Web端 JS API Key</small>`
+        );
+      }
+    }
+
+    function isNightVisualState() {
+      return currentMode === 'night_safe' || (currentMode === 'diagnostics' && currentDiagType === 'night_safety');
+    }
+
+    function syncNativeBuildingLegend(isNight) {
+      const sw = document.getElementById('swatch-native-bldg');
+      const lb = document.getElementById('lbl-native-bldg');
+      if (sw && lb) {
+        sw.style.background = isNight ? '#384862' : '#f8fafc';
+        sw.style.borderColor = isNight ? '#64748b' : '#94a3b8';
+        lb.textContent = fastPerfMode
+          ? '外围底模已隐藏 (极速帧率)'
+          : (isNight ? '外围高德 3D 暗夜底模' : '外围高德原生 3D 白模');
+      }
+    }
+
+    const SHANGHAI_THEME_RING = [
+      [121.35, 31.14],
+      [121.58, 31.14],
+      [121.58, 31.30],
+      [121.35, 31.30]
+    ];
+
+    function isSummerDateSelected() {
+      const sel = document.getElementById('sel-date');
+      const v = (sel && sel.value) || '2026-07-15';
+      const m = parseInt(v.split('-')[1] || '7', 10);
+      return m >= 4 && m <= 9;
+    }
+
+    function syncNativeBuildingVisibility() {
+      if (!nativeBldgLayer || !map) return;
+      const isNight = isNightVisualState();
+      syncNativeBuildingLegend(isNight);
+      const z = map.getZoom();
+      if (fastPerfMode || z < 15.55) {
+        nativeBldgLayer.hide();
+      } else {
+        nativeBldgLayer.show();
+      }
+    }
+
+    function toggleFastPerfMode() {
+      fastPerfMode = !fastPerfMode;
+      const btn = document.getElementById('btn-perf-mode');
+      if (btn) {
+        btn.classList.toggle('active-perf', fastPerfMode);
+        btn.textContent = fastPerfMode ? '⚡ 极速已开启' : '🚀 极速帧率';
+      }
+      syncNativeBuildingVisibility();
+    }
+
+    function startFpsMonitor() {
+      let frames = 0;
+      let lastTs = performance.now();
+      const el = document.getElementById('lbl-fps');
+      function tick(now) {
+        frames++;
+        if (now - lastTs >= 650) {
+          const fps = Math.min(120, Math.round((frames * 1000) / (now - lastTs)));
+          if (el) {
+            el.textContent = `⚡ ${fps} FPS`;
+            el.style.color = fps >= 45 ? '#34d399' : (fps >= 26 ? '#fbbf24' : '#f87171');
+          }
+          frames = 0;
+          lastTs = now;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function makeSvgBadgeIcon(bgColor, innerPath) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.2" fill="${bgColor}" stroke="#ffffff" stroke-width="2.2"/>${innerPath}</svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const CLEAN_POI_ICONS = {
+      subway:      makeSvgBadgeIcon('#2563eb', '<path d="M9.5 22V10h2.8l3.7 6.8L19.7 10h2.8v12h-2.4v-7.4l-3.2 5.8h-1.8l-3.2-5.8V22z" fill="#fff"/>'),
+      mall:        makeSvgBadgeIcon('#f59e0b', '<path d="M11 13V11a5 5 0 0 1 10 0v2h2.5l-1.2 10.5H9.7L8.5 13H11zm2.2 0h5.6v-2a2.8 2.8 0 0 0-5.6 0v2z" fill="#fff"/>'),
+      hospital:    makeSvgBadgeIcon('#e11d48', '<path d="M14 8.5h4v5.5h5.5v4H18v5.5h-4V18H8.5v-4H14z" fill="#fff"/>'),
+      school:      makeSvgBadgeIcon('#7c3aed', '<path d="M16 8.5L7.5 13l8.5 4.5 6.8-3.6V19h1.7v-6L16 8.5zm-5.2 6.8v3.6c0 1.6 2.3 2.9 5.2 2.9s5.2-1.3 5.2-2.9v-3.6L16 18l-5.2-2.7z" fill="#fff"/>'),
+      park:        makeSvgBadgeIcon('#16a34a', '<path d="M16 8l6 8h-3.5l4 5.5H17.3V24h-2.6v-2.5H9.5L13.5 16H10z" fill="#fff"/>'),
+      hotel:       makeSvgBadgeIcon('#0284c7', '<path d="M9 11h2.4v9.5H9V11zm3.4 4.5h8.2c1.4 0 2.4 1 2.4 2.4v2.6h-2.2v-1.6h-8.4v1.6h-1V15.5zm1.8-1a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z" fill="#fff"/>'),
+      office:      makeSvgBadgeIcon('#3b82f6', '<path d="M10.5 8.5h11v15h-11v-15zm2.5 2.5v2h2v-2h-2zm4 0v2h2v-2h-2zm-4 4v2h2v-2h-2zm4 0v2h2v-2h-2zm-2 4.5v4h2v-4h-2z" fill="#fff"/>'),
+      convenience: makeSvgBadgeIcon('#10b981', '<path d="M9 10h14l1.2 4.2H7.8L9 10zm.6 5.5h12.8V23H18v-4.5h-4V23H9.6v-7.5z" fill="#fff"/>'),
+      cafe:        makeSvgBadgeIcon('#b45309', '<path d="M9.5 11h10v6.2a4.5 4.5 0 0 1-4.5 4.5h-1a4.5 4.5 0 0 1-4.5-4.5V11zm10 1.6h1.6a2.2 2.2 0 0 1 0 4.4H19.5v-4.4zM9 22.5h11.5V24H9z" fill="#fff"/>'),
+      food:        makeSvgBadgeIcon('#ea580c', '<path d="M11 8.5v6a2 2 0 0 0 1.5 1.9V23.5h2v-7.1A2 2 0 0 0 16 14.5v-6h-1.4v4.8h-1V8.5h-1.2v4.8h-1V8.5H11zm8.8 0c-1.6 0-2.6 2-2.6 4.8 0 1.8.6 3.1 1.6 3.5v6.7h2V8.5h-1z" fill="#fff"/>'),
+      bank:        makeSvgBadgeIcon('#0d9488', '<path d="M16 8.2L8.2 12v1.8h15.6V12L16 8.2zm-5.6 7.2v5.2h2.2v-5.2h-2.2zm4.5 0v5.2h2.2v-5.2h-2.2zm4.5 0v5.2h2.2v-5.2h-2.2zM8.2 21.8V23.8h15.6v-2H8.2z" fill="#fff"/>')
+    };
+
+    async function ensureCleanLabelsBuilt() {
+      if (!map || typeof AMap.LabelsLayer !== 'function') return;
+      const isNight = isNightVisualState();
+      if (!cleanLabelsRaw) {
+        if (cleanLabelsLoading) return;
+        cleanLabelsLoading = true;
+        try {
+          const resp = await fetch('/api/clean_labels');
+          const data = await resp.json();
+          cleanLabelsRaw = data.labels || [];
+        } catch (e) {
+          console.warn('clean_labels fetch warning:', e);
+          cleanLabelsRaw = [];
+        } finally {
+          cleanLabelsLoading = false;
+        }
+      }
+
+      if (!cleanLabelsLayer) {
+        cleanLabelsLayer = new AMap.LabelsLayer({
+          zooms: [13.5, 20],
+          zIndex: 145,
+          collision: true,
+          allowCollision: false
+        });
+        map.add(cleanPoiLayerRef());
+      }
+
+      if (cleanLabelsThemeIsNight === isNight) return;
+      cleanLabelsThemeIsNight = isNight;
+      cleanLabelsLayer.clear();
+
+      const markers = [];
+      for (let i = 0; i < cleanLabelsRaw.length; i++) {
+        const it = cleanLabelsRaw[i];
+        const isComp = it.c === 'compound';
+        const isMajor = it.r >= 8;
+
+        if (isComp) {
+          // Residential compound / historic villa estate name (no icon, zero unit numbers like 17号/18号!)
+          markers.push(new AMap.LabelMarker({
+            position: it.p,
+            zooms: [it.z, 20],
+            rank: it.r,
+            text: {
+              content: it.n,
+              direction: 'center',
+              style: {
+                fontSize: 11,
+                fontWeight: 'normal',
+                fillColor: isNight ? '#94a3b8' : '#64748b',
+                strokeColor: isNight ? '#0f172a' : '#ffffff',
+                strokeWidth: 2
+              }
+            }
+          }));
+        } else {
+          // Icon-prefixed curated POI
+          const iconImg = CLEAN_POI_ICONS[it.c] || CLEAN_POI_ICONS.mall;
+          markers.push(new AMap.LabelMarker({
+            position: it.p,
+            zooms: [it.z, 20],
+            rank: it.r,
+            icon: {
+              type: 'image',
+              image: iconImg,
+              size: isMajor ? [16, 16] : [14, 14],
+              anchor: 'center'
+            },
+            text: {
+              content: it.n,
+              direction: 'right',
+              offset: [3, 0],
+              style: {
+                fontSize: isMajor ? 12 : 11,
+                fontWeight: isMajor ? 'bold' : 'normal',
+                fillColor: isNight ? (isMajor ? '#f1f5f9' : '#cbd5e1') : (isMajor ? '#1e293b' : '#334155'),
+                strokeColor: isNight ? '#0f172a' : '#ffffff',
+                strokeWidth: 2.2
+              }
+            }
+          }));
+        }
+      }
+      cleanLabelsLayer.add(markers);
+    }
+
+    function cleanPoiLayerRef() {
+      return cleanLabelsLayer;
+    }
+
+    async function syncCleanLabelsVisibility() {
+      if (!map) return;
+      // Keep AMap's raw built-in 'point' permanently OFF so 17号/18号/2号楼 door numbers never appear!
+      map.setFeatures(['bg', 'road']);
+      const wantPoi = !!(document.getElementById('chk-base-poi') && document.getElementById('chk-base-poi').checked);
+      if (!wantPoi) {
+        if (cleanLabelsLayer) cleanLabelsLayer.hide();
+        return;
+      }
+      await ensureCleanLabelsBuilt();
+      if (cleanLabelsLayer) {
+        if (isCameraMoving) cleanLabelsLayer.hide();
+        else cleanLabelsLayer.show();
+      }
+    }
+
+    function onUserToggleBasePoi() {
+      userToggledBasePoi = true;
+      syncCleanLabelsVisibility();
+    }
+
+    function onCameraGestureStart() {
+      closeContextMenu();
+      if (!isCameraMoving) {
+        isCameraMoving = true;
+        // 1. Motion-Hide: temporarily hide LabelsLayer during drag/zoom/rotate for 60 FPS zero-collision motion!
+        if (cleanLabelsLayer) cleanLabelsLayer.hide();
+        // 2. Temporarily pause alpha-blended shadow overdraw on second WebGL canvas during fast drag/zoom
+        if (shadowAdded && shadowLayer) shadowLayer.hide();
+      }
+      if (gestureTimer) clearTimeout(gestureTimer);
+    }
+
+    function onCameraGestureEnd() {
+      if (gestureTimer) clearTimeout(gestureTimer);
+      gestureTimer = setTimeout(() => {
+        isCameraMoving = false;
+        syncNativeBuildingVisibility();
+        // Idle-Restore: show curated icon POIs & compound names once stationary!
+        syncCleanLabelsVisibility();
+        if (shadowAdded && shadowLayer) {
+          const hasShFeats = !!(lastCorridor && lastCorridor.corridor_shadows.features.length > 0);
+          const showSh = document.getElementById('chk-shadow').checked && currentMode === 'day_cool' && hasShFeats;
+          showSh ? shadowLayer.show() : shadowLayer.hide();
+        }
+      }, 170);
+    }
+
+    function toggleBaseMapPoiLabels() {
+      syncCleanLabelsVisibility();
+    }
+
+    function initAmap3D() {
+      // 1. Official AMap 20-Level 3D Vector Map
+      // Keep features to ['bg', 'road'] by default: clean street names only, zero 500-label building/unit-number clutter & 60fps panning!
+      map = new AMap.Map('map', {
+        viewMode: '3D',
+        zoom: 16.8,
+        zooms: [13, 20],
+        pitch: 40,
+        rotation: -10,
+        center: [121.4542, 31.2196],
+        mapStyle: 'amap://styles/light',
+        features: ['bg', 'road'],
+        showBuildingBlock: false,
+        jogEnable: false,
+        skyColor: '#dbeafe'
+      });
+
+      // 2. Official AMap Native 3D Context Layer (NO constructor roofColor/wallColor so setStyle per-vertex cutout works 100%!)
+      if (typeof AMap.Buildings === 'function') {
+        nativeBldgLayer = new AMap.Buildings({
+          zooms: [15, 20],
+          zIndex: 10,
+          heightFactor: 1
+        });
+        map.add(nativeBldgLayer);
+      }
+
+      map.addControl(new AMap.Scale({ position: { left: '386px', bottom: '52px' } }));
+      map.addControl(new AMap.ControlBar({ position: { right: '405px', bottom: '18px' }, showControlButton: true }));
+      infoWin = new AMap.InfoWindow({ offset: new AMap.Pixel(0, -10), closeWhenClickMap: true });
+
+      // 3. Official Loca 2.0 Container
+      loca = new Loca.Container({ map });
+
+      shadowLayer = new Loca.PolygonLayer({
+        zIndex: 14,
+        opacity: 0.32,
+        cullface: 'back',
+        hasSide: false
+      });
+
+      poiLayer = new Loca.PointLayer({ zIndex: 55, blend: 'normal' });
+
+      bldgLayer = new Loca.PolygonLayer({
+        zIndex: 120,
+        opacity: 1.0,
+        cullface: 'back',
+        shininess: 12,
+        hasSide: true,
+        depth: true
+      });
+
+      initMarkers();
+      map.on('click', onMapClick);
+      map.on('rightclick', openContextMenu);
+      map.on('dragstart', () => { stopRouteCruise(); onCameraGestureStart(); });
+      map.on('movestart', onCameraGestureStart);
+      map.on('zoomstart', onCameraGestureStart);
+      map.on('rotatestart', onCameraGestureStart);
+      map.on('dragend', onCameraGestureEnd);
+      map.on('moveend', onCameraGestureEnd);
+      map.on('zoomend', onCameraGestureEnd);
+      map.on('rotateend', onCameraGestureEnd);
+      const mapDom = document.getElementById('map');
+      if (mapDom) {
+        mapDom.addEventListener('wheel', () => {
+          onCameraGestureStart();
+          onCameraGestureEnd();
+        }, { passive: true });
+      }
+      syncCleanLabelsVisibility();
+      startFpsMonitor();
+    }
+
+    function toOpenRing(ring) {
+      return (ring.length > 3 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1])
+        ? ring.slice(0, -1)
+        : ring;
+    }
+
+    function updateNativeBuildingCutout(masks, exteriorMasks) {
+      if (!nativeBldgLayer) return;
+      const isNight = isNightVisualState();
+      syncNativeBuildingVisibility();
+
+      // Opaque hex roof/wall colors avoid alpha-blending overdraw on 30,000 exterior blocks
+      const themeRoof = isNight ? '#36455e' : '#f6f8fb';
+      const themeWall = isNight ? '#1f2a3d' : '#d0d8e3';
+      const outerThemeArea = {
+        visible: true,
+        rejectTexture: true,
+        color1: themeRoof,
+        color2: themeWall,
+        path: SHANGHAI_THEME_RING
+      };
+
+      const showFine = document.getElementById('chk-3d').checked;
+      if (!showFine || currentMode === 'diagnostics' || !masks || !masks.length) {
+        nativeBldgLayer.setStyle({ hideWithoutStyle: false, areas: [outerThemeArea] });
+        return;
+      }
+
+      // 1. Place visible:false corridor cutouts FIRST so first-match lookup hides 100% of corridor native blocks
+      const cutoutAreas = masks.map(ring => ({
+        visible: false,
+        rejectTexture: true,
+        color1: themeRoof,
+        color2: themeWall,
+        path: toOpenRing(ring)
+      }));
+
+      // 2. Use strictly disjoint hole-free exterior polygons (SHANGHAI_OUTER_BOX \ corridor_masks)
+      //    with hideWithoutStyle:true so NO visible:true polygon ever covers any Loca corridor building globally!
+      const extRings = exteriorMasks || (lastCorridor && lastCorridor.exterior_masks) || null;
+      const exteriorAreas = (extRings && extRings.length)
+        ? extRings.map(ring => ({
+            visible: true,
+            rejectTexture: true,
+            color1: themeRoof,
+            color2: themeWall,
+            path: toOpenRing(ring)
+          }))
+        : [outerThemeArea];
+
+      nativeBldgLayer.setStyle({
+        hideWithoutStyle: !!(extRings && extRings.length),
+        areas: [...cutoutAreas, ...exteriorAreas]
+      });
+    }
+
+    function isBuildingOpenSimple(closeHourExt, h24, onHr = 17.5) {
+      if (closeHourExt >= 23.99 && closeHourExt <= 24.01) return h24 >= onHr && h24 <= 23.99;
+      if (closeHourExt > 24.0) {
+        const hExt = h24 < 6.0 ? h24 + 24.0 : h24;
+        return hExt >= onHr && hExt < closeHourExt;
+      }
+      return h24 >= onHr && h24 < closeHourExt;
+    }
+
+    function getBldg3DColors(p, isNight, h24, highlightOvGap) {
+      if (highlightOvGap && p.tier && p.tier !== 'amap_exact') {
+        return { top: '#f43f5e', sideTop: '#e11d48', sideBot: '#fda4af' };
+      }
+      const cls = p.bldg_class;
+      const ch = parseFloat(p.close_hour || 22.0);
+      const isSummer = isSummerDateSelected();
+      const onHr = isSummer ? 18.0 : 17.5;
+      // Shanghai Municipal Landscape Lighting Regulation: Summer Apr-Sep off at 23:00, Winter Oct-Mar off at 22:00
+      const muniFacadeOff = isSummer ? 23.0 : 22.0;
+
+      if (!isNight) {
+        const dayMap = {
+          shopping_mall:       { top: '#fcd34d', sideTop: '#f59e0b', sideBot: '#fde68a' },
+          historic_commercial: { top: '#fdba74', sideTop: '#ea580c', sideBot: '#fed7aa' },
+          office_tower:        { top: '#93c5fd', sideTop: '#3b82f6', sideBot: '#dbeafe' },
+          hotel:               { top: '#fde68a', sideTop: '#d97706', sideBot: '#fef3c7' },
+          university_campus:   { top: '#c4b5fd', sideTop: '#7c3aed', sideBot: '#ede9fe' },
+          k12_school:          { top: '#a5b4fc', sideTop: '#4f46e5', sideBot: '#e0e7ff' },
+          cultural_venue:      { top: '#f0abfc', sideTop: '#a21caf', sideBot: '#fae8ff' },
+          cultural_public:     { top: '#c4b5fd', sideTop: '#7c3aed', sideBot: '#ede9fe' },
+          medical_guardian:    { top: '#99f6e4', sideTop: '#0d9488', sideBot: '#ccfbf1' },
+          residential_lane:    { top: '#d6d0c4', sideTop: '#9c9588', sideBot: '#c7c0b3' }
+        };
+        return dayMap[cls] || dayMap.residential_lane;
+      }
+
+      // 1. 24h Hospital Emergency & Police Security Posts
+      if (cls === 'medical_guardian') {
+        return { top: '#2dd4bf', sideTop: '#0d9488', sideBot: '#99f6e4' };
+      }
+      // 2. Starred Hotels (客房23:30渐暗，一楼24h迎宾雨棚大堂常亮)
+      if (cls === 'hotel') {
+        return (h24 >= onHr && h24 < 23.5)
+          ? { top: '#fde047', sideTop: '#ca8a04', sideBot: '#fef08a' }
+          : { top: '#713f12', sideTop: '#451a03', sideBot: '#fde047' };
+      }
+      // 3. Large Shopping Malls (营业期内透强光 + 市绿化市容局夏令23:00/冬令22:00外立面景观灯带)
+      if (cls === 'shopping_mall') {
+        if (ch === 24.0 || isBuildingOpenSimple(ch, h24, onHr)) {
+          return { top: '#fbbf24', sideTop: '#d97706', sideBot: '#fef08a' };
+        }
+        if (h24 >= onHr && h24 < muniFacadeOff) {
+          return { top: '#d97706', sideTop: '#92400e', sideBot: '#fde68a' };
+        }
+        return { top: '#1e293b', sideTop: '#1e293b', sideBot: '#475569' };
+      }
+      // 4. Historic Commercial / Street-Front Shops ("下店上宅"：一楼暖琥珀橱窗店招亮灯，二三楼与屋瓦呈沉稳暖灰褐)
+      if (cls === 'historic_commercial') {
+        return isBuildingOpenSimple(ch, h24, onHr)
+          ? { top: '#57413a', sideTop: '#9a3412', sideBot: '#fde68a' }
+          : { top: '#1e293b', sideTop: '#172033', sideBot: '#263246' };
+      }
+      // 5. Commercial Office Towers (18:00-21:30加班高峰 -> 21:30-市政熄灯阶梯退潮 -> 深夜仅大堂与航空灯)
+      if (cls === 'office_tower') {
+        if (h24 >= onHr && h24 < 21.5) return { top: '#38bdf8', sideTop: '#0284c7', sideBot: '#bae6fd' };
+        if (h24 >= 21.5 && h24 < Math.max(22.5, muniFacadeOff)) return { top: '#2563eb', sideTop: '#1e3a8a', sideBot: '#60a5fa' };
+        return { top: '#172554', sideTop: '#0f172a', sideBot: '#1d4ed8' };
+      }
+      // 6. Universities & Research Campuses (上海音乐学院/医学院/社科院：教学琴房图书馆至22:15 -> 宿舍实验楼至23:30 -> 校园安防底光)
+      if (cls === 'university_campus') {
+        if (h24 >= onHr && h24 < 22.25) {
+          return { top: '#a78bfa', sideTop: '#6d28d9', sideBot: '#fef3c7' };
+        }
+        if (h24 >= 22.25 && h24 < 23.5) {
+          return { top: '#6366f1', sideTop: '#3730a3', sideBot: '#cbd5e1' };
+        }
+        return { top: '#283048', sideTop: '#1e2438', sideBot: '#475569' };
+      }
+      // 7. K-12 Primary & Secondary Schools (向明中学等：18:00-20:30晚托教研局部亮灯，20:30后静校熄灯)
+      if (cls === 'k12_school') {
+        if (h24 >= onHr && h24 < 20.5) {
+          return { top: '#818cf8', sideTop: '#4338ca', sideBot: '#e0e7ff' };
+        }
+        return { top: '#1e2436', sideTop: '#151a28', sideBot: '#293247' };
+      }
+      // 8. Theatres, Concert Halls & Public Cultural Venues
+      if (cls === 'cultural_venue' || cls === 'cultural_public') {
+        if (ch > 20.5 && isBuildingOpenSimple(Math.max(ch, muniFacadeOff), h24, onHr)) {
+          return { top: '#e879f9', sideTop: '#86198f', sideBot: '#fae8ff' };
+        }
+        if (h24 >= onHr && h24 < 19.75) {
+          return { top: '#a78bfa', sideTop: '#5b21b6', sideBot: '#ddd6fe' };
+        }
+        return { top: '#242038', sideTop: '#191628', sideBot: '#332d4f' };
+      }
+      // 9. Shikumen & Residential Estates (18:00-22:15万家灯火柔和居家暖窗 -> 22:15-23:30入睡退潮 -> 23:30+静谧入睡)
+      if (h24 >= onHr && h24 < 22.25) {
+        return { top: '#2c374b', sideTop: '#38465e', sideBot: '#78869c' };
+      }
+      if (h24 >= 22.25 && h24 < 23.5) {
+        return { top: '#222b3c', sideTop: '#263145', sideBot: '#475569' };
+      }
+      return { top: '#192231', sideTop: '#121926', sideBot: '#1e293b' };
+    }
+
+    function refreshCorridorBuildingColors() {
+      if (!bldgLayer || !lastCorridor) return;
+      const isNight = currentMode === 'night_safe';
+      const h24 = ((currentHour % 24) + 24) % 24;
+      const hiGap = !!(document.getElementById('chk-ov-gap') && document.getElementById('chk-ov-gap').checked);
+
+      const feats = lastCorridor.corridor_buildings.features;
+      for (let i = 0; i < feats.length; i++) {
+        const p = feats[i].properties;
+        const c = getBldg3DColors(p, isNight, h24, hiGap);
+        p._tc = c.top;
+        p._stc = c.sideTop;
+        p._sbc = c.sideBot;
+      }
+
+      bldgLayer.setStyle({
+        topColor: (i, f) => f.properties._tc || '#d6d0c4',
+        sideTopColor: (i, f) => f.properties._stc || '#9c9588',
+        sideBottomColor: (i, f) => f.properties._sbc || '#c7c0b3',
+        height: (i, f) => f.properties.height_m || 10,
+        altitude: 0
+      });
+    }
+
+    function applyCorridorBundle(corridor) {
+      lastCorridor = corridor;
+      const statEl = document.getElementById('lbl-corridor-stat');
+      if (statEl) {
+        const ovCnt = corridor.corridor_buildings.features.filter(f => f.properties.tier && f.properties.tier !== 'amap_exact').length;
+        statEl.textContent = `走廊 ${corridor.corridor_bldg_count} 栋精细楼${ovCnt ? `(含补缺${ovCnt}栋)` : ''} · ${corridor.corridor_poi_count} 店`;
+      }
+
+      // 1. Cut out native white/dark-slate buildings inside the 60m corridor using disjoint exterior polygons
+      updateNativeBuildingCutout(corridor.corridor_masks, corridor.exterior_masks);
+
+      // 2. Render ONLY the ~200 corridor fine 3D buildings (attach to Loca only when non-empty!)
+      if (bldgLayer && corridor.corridor_buildings.features.length > 0) {
+        bldgLayer.setSource(new Loca.GeoJSONSource({ data: corridor.corridor_buildings }));
+        refreshCorridorBuildingColors();
+        if (!bldgAdded) {
+          loca.add(bldgLayer);
+          bldgAdded = true;
+        }
+      }
+
+      // 3. Render ONLY corridor shadows (never pass empty FeatureCollection to Loca PolygonLayer!)
+      if (shadowLayer) {
+        if (corridor.corridor_shadows.features.length > 0) {
+          shadowLayer.setSource(new Loca.GeoJSONSource({ data: corridor.corridor_shadows }));
+          shadowLayer.setStyle({ topColor: '#1e293b', height: 0.2 });
+          if (!shadowAdded) {
+            loca.add(shadowLayer);
+            shadowAdded = true;
+          }
+        } else if (shadowAdded) {
+          shadowLayer.hide();
+        }
+      }
+
+      // 4. Render ONLY corridor active POIs
+      if (poiLayer) {
+        if (corridor.corridor_pois.features.length > 0) {
+          poiLayer.setSource(new Loca.GeoJSONSource({ data: corridor.corridor_pois }));
+          applyPoiLayerStyle(currentMode === 'night_safe');
+          if (!poiAdded) {
+            loca.add(poiLayer);
+            poiAdded = true;
+          }
+        } else if (poiAdded) {
+          poiLayer.hide();
+        }
+      }
+
+      toggleLayers();
+    }
+
+    function applyPoiLayerStyle(isNight) {
+      if (!poiLayer) return;
+      const catColor = {
+        convenience: '#10b981',
+        police_medical: '#0284c7',
+        subway: '#2563eb',
+        bar_nightlife: '#e11d48',
+        restaurant: '#f97316',
+        cafe_bakery: '#d97706',
+        mall_retail: '#eab308',
+        hotel: '#9333ea',
+        public_day: '#475569'
+      };
+      poiLayer.setStyle({
+        unit: 'px',
+        radius: (i, f) => {
+          const c = f.properties.category;
+          return (c === 'convenience' || c === 'subway') ? 5.5 : (c === 'police_medical' || c === 'bar_nightlife' ? 4.8 : 4.0);
+        },
+        color: (i, f) => catColor[f.properties.category] || '#64748b',
+        borderWidth: 1.2,
+        borderColor: isNight ? '#0f172a' : '#ffffff'
+      });
+    }
+
+    function lerpHex(c1, c2, t) {
+      const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+      const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+      const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function getEdgeColorHex(v) {
+      const val = Number.isFinite(v) ? v : 0.5;
+      if (currentMode === 'day_cool') {
+        if (val <= 0.38) return lerpHex([239, 68, 68], [245, 158, 11], Math.max(0, val / 0.38));
+        if (val <= 0.68) return lerpHex([245, 158, 11], [16, 185, 129], (val - 0.38) / 0.30);
+        return lerpHex([16, 185, 129], [4, 120, 87], Math.min(1, (val - 0.68) / 0.28));
+      } else if (currentMode === 'night_safe') {
+        if (val <= 0.38) return lerpHex([51, 65, 85], [79, 70, 229], Math.max(0, (val - 0.18) / 0.20));
+        if (val <= 0.58) return lerpHex([79, 70, 229], [56, 189, 248], (val - 0.38) / 0.20);
+        if (val <= 0.76) return lerpHex([56, 189, 248], [253, 224, 71], (val - 0.58) / 0.18);
+        return lerpHex([253, 224, 71], [245, 158, 11], Math.min(1, (val - 0.76) / 0.16));
+      } else {
+        if (val <= -1.96) return lerpHex([37, 99, 235], [96, 165, 250], Math.max(0, (val + 4.0) / 2.04));
+        if (val <= 0.0) return lerpHex([96, 165, 250], [148, 163, 184], (val + 1.96) / 1.96);
+        if (val <= 1.96) return lerpHex([148, 163, 184], [248, 113, 113], val / 1.96);
+        return lerpHex([248, 113, 113], [220, 38, 38], Math.min(1, (val - 1.96) / 2.04));
+      }
+    }
+
+    async function ensureEdgesLayerLoaded() {
+      if (fullEdgesFC && edgeLineLayer) return;
+      const resp = await fetch('/api/edges_layer');
+      const data = await resp.json();
+      fullEdgesFC = data.edges;
+      currentEdgeMetrics = fullEdgesFC.features.map(f => f.properties.canopy_shade);
+      edgeLineLayer = new Loca.LineLayer({ zIndex: 26, opacity: 0.92 });
+      edgeLineLayer.setSource(new Loca.GeoJSONSource({ data: fullEdgesFC }));
+      edgeLineLayer.setStyle({
+        lineWidth: 3.1,
+        color: (idx) => getEdgeColorHex(currentEdgeMetrics[idx])
+      });
+      loca.add(edgeLineLayer);
+    }
+
+    async function onToggleFullRoadHeatmap() {
+      const show = document.getElementById('chk-edges').checked;
+      if (show) {
+        await ensureEdgesLayerLoaded();
+        await refreshFullRoadHeatmapMetrics();
+      }
+      toggleLayers();
+    }
+
+    async function refreshFullRoadHeatmapMetrics() {
+      if (!fullEdgesFC || !edgeLineLayer) return;
+      if (currentMode === 'diagnostics') return;
+      const h24 = ((currentHour % 24) + 24) % 24;
+      const dateStr = document.getElementById('sel-date').value;
+      const resp = await fetch(`/api/environment?hour=${h24}&date_str=${dateStr}&include_shadows=false`);
+      const env = await resp.json();
+      currentEdgeMetrics = currentMode === 'day_cool' ? env.edge_total_shade : env.edge_safety;
+      for (let i = 0; i < fullEdgesFC.features.length; i++) {
+        fullEdgesFC.features[i].properties.metric = currentEdgeMetrics[i];
+      }
+      edgeLineLayer.setStyle({
+        lineWidth: 3.1,
+        color: (idx) => getEdgeColorHex(currentEdgeMetrics[idx])
+      });
+    }
+
+    function toggleCameraPitch() {
+      if (!map) return;
+      is2DOrtho = !is2DOrtho;
+      const btn = document.getElementById('btn-cam-pitch');
+      if (is2DOrtho) {
+        btn.textContent = '🏙️ 3D立体视角';
+        btn.classList.add('active-view');
+        map.setPitch(0);
+        map.setRotation(0);
+      } else {
+        btn.textContent = '📐 2D正射俯视';
+        btn.classList.remove('active-view');
+        map.setPitch(48);
+        map.setRotation(-12);
+      }
+    }
+
+    function initMarkers() {
+      origMarker = new AMap.Marker({
+        position: origCoord,
+        content: '<div class="od-marker od-orig" title="按住可直接拖拽起点重新规划路线">起</div>',
+        offset: new AMap.Pixel(-15, -15),
+        draggable: true,
+        cursor: 'grab',
+        zIndex: 220
+      });
+      destMarker = new AMap.Marker({
+        position: destCoord,
+        content: '<div class="od-marker od-dest" title="按住可直接拖拽终点重新规划路线">终</div>',
+        offset: new AMap.Pixel(-15, -15),
+        draggable: true,
+        cursor: 'grab',
+        zIndex: 220
+      });
+
+      origMarker.on('dragend', async (ev) => {
+        origCoord = [ev.lnglat.getLng(), ev.lnglat.getLat()];
+        if (currentMode === 'diagnostics') await switchMode('day_cool');
+        else await computeRoutes();
+      });
+      destMarker.on('dragend', async (ev) => {
+        destCoord = [ev.lnglat.getLng(), ev.lnglat.getLat()];
+        if (currentMode === 'diagnostics') await switchMode('day_cool');
+        else await computeRoutes();
+      });
+
+      map.add([origMarker, destMarker]);
+
+      initData.landmarks.forEach(lm => {
+        const m = new AMap.Marker({
+          position: [lm.lon, lm.lat],
+          content: `<div class="lm-pin">${lm.name.split(' ')[0]}</div>`,
+          offset: new AMap.Pixel(-36, -26),
+          zIndex: 190,
+          clickable: false
+        });
+        landmarkMarkers.push(m);
+      });
+      if (document.getElementById('chk-lm').checked) {
+        map.add(landmarkMarkers);
+      }
+    }
+
+    function toggleLandmarks() {
+      if (!map) return;
+      const show = document.getElementById('chk-lm').checked;
+      if (show) map.add(landmarkMarkers);
+      else map.remove(landmarkMarkers);
+    }
+
+    function toggleLayers() {
+      if (!map || !bldgLayer) return;
+      const isDiag = currentMode === 'diagnostics';
+      const show3d = document.getElementById('chk-3d').checked && !isDiag && bldgAdded;
+      const hasShFeats = !!(lastCorridor && lastCorridor.corridor_shadows.features.length > 0);
+      const showSh = document.getElementById('chk-shadow').checked && currentMode === 'day_cool' && shadowAdded && hasShFeats;
+      const hasPoiFeats = !!(lastCorridor && lastCorridor.corridor_pois.features.length > 0);
+      const showPoi = document.getElementById('chk-poi').checked && !isDiag && poiAdded && hasPoiFeats;
+      const showEdges = isDiag || document.getElementById('chk-edges').checked;
+
+      if (bldgAdded) { show3d ? bldgLayer.show() : bldgLayer.hide(); }
+      if (shadowAdded) { showSh ? shadowLayer.show() : shadowLayer.hide(); }
+      if (poiAdded) { showPoi ? poiLayer.show() : poiLayer.hide(); }
+      if (edgeLineLayer) {
+        showEdges ? edgeLineLayer.show() : edgeLineLayer.hide();
+      }
+      document.getElementById('map-legend-bar').style.display = showEdges ? 'flex' : 'none';
+
+      if (lastCorridor) {
+        updateNativeBuildingCutout(lastCorridor.corridor_masks);
+      }
+    }
+
+    function applyMapVisualTheme() {
+      if (!map) return;
+      const isNight = currentMode === 'night_safe' || (currentMode === 'diagnostics' && currentDiagType === 'night_safety');
+      // Auto-clean POI labels in Night Mode unless user explicitly toggled the checkbox manually
+      if (!userToggledBasePoi) {
+        const chkPoiText = document.getElementById('chk-base-poi');
+        if (chkPoiText) chkPoiText.checked = !isNight;
+      }
+      // Soft architectural charcoal ('dark') at night (no harsh neon-cyan 'darkblue'!), crisp minimal 'light' during day!
+      map.setMapStyle(isNight ? 'amap://styles/dark' : 'amap://styles/light');
+      toggleBaseMapPoiLabels();
+      updateNativeBuildingCutout(lastCorridor ? lastCorridor.corridor_masks : []);
+      setTimeout(() => {
+        toggleBaseMapPoiLabels();
+        updateNativeBuildingCutout(lastCorridor ? lastCorridor.corridor_masks : []);
+      }, 240);
+      setTimeout(toggleBaseMapPoiLabels, 600);
+      refreshCorridorBuildingColors();
+      applyPoiLayerStyle(isNight);
+
+      const legTitle = document.getElementById('legend-title');
+      const legMin = document.getElementById('legend-min');
+      const legMax = document.getElementById('legend-max');
+      const legBar = document.getElementById('legend-bar');
+
+      if (currentMode === 'day_cool') {
+        legTitle.textContent = '路段实时综合遮阴率:';
+        legMin.textContent = '0% 烈日暴晒'; legMax.textContent = '100% 浓荫覆盖';
+        legBar.style.background = 'linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #047857)';
+      } else if (currentMode === 'night_safe') {
+        legTitle.textContent = '路灯+商厦泛光+街道眼综合亮度:';
+        legMin.textContent = '里弄深处背巷'; legMax.textContent = '市政常亮/商圈通明';
+        legBar.style.background = 'linear-gradient(90deg, #334155, #4f46e5, #38bdf8, #fde047, #f59e0b)';
+      } else {
+        legTitle.textContent = 'Getis-Ord Gi* 空间统计 Z值:';
+        legMin.textContent = '≤-2.58 极显著冷点'; legMax.textContent = '≥+2.58 极显著热点';
+        legBar.style.background = 'linear-gradient(90deg, #2563eb, #60a5fa, #94a3b8, #f87171, #dc2626)';
+      }
+      toggleLayers();
+    }
+
+    async function switchMode(mode, keepCurrentHour = false) {
+      currentMode = mode;
+      document.getElementById('btn-mode-day').className = 'pill-btn' + (mode === 'day_cool' ? ' active-day' : '');
+      document.getElementById('btn-mode-night').className = 'pill-btn' + (mode === 'night_safe' ? ' active-night' : '');
+      document.getElementById('btn-mode-diag').className = 'pill-btn' + (mode === 'diagnostics' ? ' active-diag' : '');
+
+      document.getElementById('view-routing').style.display = mode === 'diagnostics' ? 'none' : 'block';
+      document.getElementById('view-diagnostics').style.display = mode === 'diagnostics' ? 'block' : 'none';
+
+      if (!keepCurrentHour) {
+        if (mode === 'day_cool' && (currentHour >= 18.75 || currentHour < 5.5)) {
+          currentHour = 14.5;
+          document.getElementById('slider-hour').value = currentHour;
+        } else if (mode === 'night_safe' && currentHour >= 5.5 && currentHour < 18.75) {
+          currentHour = 22.5;
+          document.getElementById('slider-hour').value = currentHour;
+        }
+      }
+      document.getElementById('lbl-clock').textContent = formatClock(currentHour);
+      document.getElementById('lbl-route-mode-tag').textContent = mode === 'day_cool' ? '☀️ 清凉' : '🌙 守望';
+      stopRouteCruise();
+
+      applyMapVisualTheme();
+
+      if (mode === 'diagnostics') {
+        clearRoutesOnMap();
+        if (origMarker) origMarker.hide();
+        if (destMarker) destMarker.hide();
+        await loadDiagnostics(currentDiagType, currentDiagType === 'sun_exposure' ? 13.5 : 23.75);
+      } else {
+        clearDiagHighlights();
+        if (origMarker) origMarker.show();
+        if (destMarker) destMarker.show();
+        await computeRoutes();
+        if (document.getElementById('chk-edges').checked) {
+          await refreshFullRoadHeatmapMetrics();
+        }
+      }
+    }
+
+    function setMobileMode(flag) {
+      document.body.classList.toggle('mobile-mode', flag);
+      document.getElementById('btn-view-desk').className = 'pill-btn' + (!flag ? ' active-view' : '');
+      document.getElementById('btn-view-mob').className = 'pill-btn' + (flag ? ' active-view' : '');
+      setTimeout(() => { if (map) map.resize(); drawProfileChart(); }, 360);
+    }
+
+    function onSliderDrag() {
+      currentHour = parseFloat(document.getElementById('slider-hour').value);
+      document.getElementById('lbl-clock').textContent = formatClock(currentHour);
+      if (sliderThrottleTimer) return;
+      sliderThrottleTimer = setTimeout(async () => {
+        sliderThrottleTimer = null;
+        await onTimeChange();
+      }, 155);
+    }
+
+    async function jumpToHour(hr) {
+      stopRouteCruise();
+      currentHour = hr;
+      document.getElementById('slider-hour').value = hr;
+      document.getElementById('lbl-clock').textContent = formatClock(hr);
+      await onTimeChange();
+    }
+
+    async function onTimeChange() {
+      currentHour = parseFloat(document.getElementById('slider-hour').value);
+      document.getElementById('lbl-clock').textContent = formatClock(currentHour);
+      const h24 = ((currentHour % 24) + 24) % 24;
+
+      if (currentMode === 'diagnostics') {
+        await loadDiagnostics(currentDiagType, h24);
+        return;
+      }
+
+      // Single fast /api/route call (~90ms) updates routes, KPIs, and 60m corridor 3D buildings/shadows/POIs!
+      const data = await computeRoutes();
+      if (!data) return;
+
+      if (currentMode === 'day_cool' && !data.solar.is_daylight) {
+        await switchMode('night_safe', true);
+        return;
+      }
+      if (currentMode === 'night_safe' && data.solar.is_daylight) {
+        await switchMode('day_cool', true);
+        return;
+      }
+      if (document.getElementById('chk-edges').checked) {
+        await refreshFullRoadHeatmapMetrics();
+      }
+    }
+
+    function updateKpiTelemetry(solar, kpi) {
+      lastEnvSolar = solar;
+      if (!kpi) return;
+      if (currentMode === 'night_safe') {
+        document.getElementById('kpi-sun').textContent = `${kpi.mean_phys_lux_pct}%`;
+        document.getElementById('kpi-sun-lbl').textContent = '全区物理照度';
+        document.getElementById('kpi-shade').textContent = `${kpi.dim_segment_pct}%`;
+        document.getElementById('kpi-shade-lbl').textContent = '深弄背巷占比';
+      } else {
+        document.getElementById('kpi-sun').textContent = solar.is_daylight ? `${solar.altitude_deg}°` : '夜间';
+        document.getElementById('kpi-sun-lbl').textContent = '太阳高度角';
+        document.getElementById('kpi-shade').textContent = `${kpi.mean_shade_pct}%`;
+        document.getElementById('kpi-shade-lbl').textContent = '全区平均遮阴';
+      }
+      document.getElementById('kpi-pois').textContent = `${kpi.active_poi_count.toLocaleString()}`;
+    }
+
+    async function computeRoutes() {
+      const h24 = ((currentHour % 24) + 24) % 24;
+      const dateStr = document.getElementById('sel-date').value;
+      const intensity = parseFloat(document.getElementById('slider-intensity').value);
+      if (routeAbortCtrl) routeAbortCtrl.abort();
+      routeAbortCtrl = new AbortController();
+
+      const url = `/api/route?orig_lon=${origCoord[0]}&orig_lat=${origCoord[1]}&dest_lon=${destCoord[0]}&dest_lat=${destCoord[1]}&hour=${h24}&date_str=${dateStr}&mode=${currentMode}&intensity=${intensity}`;
+      let data;
+      try {
+        const resp = await fetch(url, { signal: routeAbortCtrl.signal });
+        data = await resp.json();
+      } catch (e) {
+        if (e.name === 'AbortError') return null;
+        throw e;
+      }
+
+      if (origMarker) origMarker.setPosition(data.origin.coordinates);
+      if (destMarker) destMarker.setPosition(data.destination.coordinates);
+      updateKpiTelemetry(data.solar, data.kpi);
+
+      lastRoutes = data.routes;
+      renderRoutesUI();
+      renderRoutesOnMap();
+      drawProfileChart();
+
+      if (data.corridor) {
+        applyCorridorBundle(data.corridor);
+      }
+      return data;
+    }
+
+    function toggleDrawer(side, forceState) {
+      if (side === 'left') {
+        leftCollapsed = typeof forceState === 'boolean' ? forceState : !leftCollapsed;
+        document.getElementById('panel-left').classList.toggle('collapsed', leftCollapsed);
+        const btn = document.getElementById('btn-drawer-left');
+        btn.classList.toggle('collapsed', leftCollapsed);
+        btn.textContent = leftCollapsed ? '▶ 控制栏' : '◀';
+      } else {
+        rightCollapsed = typeof forceState === 'boolean' ? forceState : !rightCollapsed;
+        document.getElementById('panel-right').classList.toggle('collapsed', rightCollapsed);
+        const btn = document.getElementById('btn-drawer-right');
+        btn.classList.toggle('collapsed', rightCollapsed);
+        btn.textContent = rightCollapsed ? '分析栏 ◀' : '▶';
+      }
+      const immBtn = document.getElementById('btn-immerse');
+      if (immBtn) immBtn.classList.toggle('active-view', leftCollapsed && rightCollapsed);
+    }
+
+    function toggleImmersionMode() {
+      const target = !(leftCollapsed && rightCollapsed);
+      toggleDrawer('left', target);
+      toggleDrawer('right', target);
+    }
+
+    document.addEventListener('keydown', (ev) => {
+      const tag = (ev.target && ev.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (ev.key === 'h' || ev.key === 'H') {
+        toggleImmersionMode();
+      } else if (ev.key === 'Escape') {
+        closeContextMenu();
+        stopRouteCruise();
+      }
+    });
+
+    function clearRoutesOnMap() {
+      if (routePolylines.length && map) {
+        map.remove(routePolylines);
+      }
+      routePolylines = [];
+      if (routeCalloutMarker && map) {
+        map.remove(routeCalloutMarker);
+        routeCalloutMarker = null;
+      }
+    }
+
+    function getRoutePalette(key) {
+      if (currentMode === 'day_cool') {
+        if (key === 'shortest') return '#f97316';
+        if (key === 'balanced') return '#10b981';
+        return '#0ea5e9';
+      } else {
+        if (key === 'shortest') return '#94a3b8';
+        if (key === 'balanced') return '#38bdf8';
+        return '#fbbf24';
+      }
+    }
+
+    function selectRouteByIndex(idx) {
+      if (idx < 0 || idx >= lastRoutes.length) return;
+      stopRouteCruise();
+      selectedRouteIdx = idx;
+      renderRoutesUI();
+      renderRoutesOnMap();
+      drawProfileChart();
+    }
+
+    function renderRoutesOnMap() {
+      clearRoutesOnMap();
+      if (!map || !lastRoutes.length) return;
+
+      lastRoutes.forEach((r, idx) => {
+        if (!r.coordinates || r.coordinates.length < 2) return;
+        const isSel = idx === selectedRouteIdx;
+        const col = getRoutePalette(r.key);
+        const pl = new AMap.Polyline({
+          path: r.coordinates,
+          strokeColor: col,
+          strokeWeight: isSel ? 7.0 : 4.2,
+          strokeOpacity: isSel ? 0.97 : 0.75,
+          strokeStyle: isSel ? 'solid' : 'dashed',
+          strokeDasharray: isSel ? [0, 0] : [9, 6],
+          lineJoin: 'round',
+          lineCap: 'round',
+          cursor: 'pointer',
+          bubble: false,
+          zIndex: isSel ? 185 : 165
+        });
+        pl.on('click', () => selectRouteByIndex(idx));
+        routePolylines.push(pl);
+      });
+      map.add(routePolylines);
+
+      // Floating mid-route benefit capsule on selected route
+      const selR = lastRoutes[selectedRouteIdx];
+      if (selR && selR.coordinates && selR.coordinates.length >= 2) {
+        const midCoord = selR.coordinates[Math.floor(selR.coordinates.length * 0.52)];
+        const col = getRoutePalette(selR.key);
+        let txt = '';
+        if (selectedRouteIdx === 0) {
+          txt = `最短基准 · ${selR.total_length_m}m`;
+        } else if (currentMode === 'day_cool') {
+          txt = `${selR.label} · 绕行+${selR.detour_pct}% / 暴晒-${selR.sun_reduction_pct}%`;
+        } else {
+          txt = `${selR.label} · 绕行+${selR.detour_pct}% / 暗巷-${selR.dark_reduction_pct}%`;
+        }
+        routeCalloutMarker = new AMap.Marker({
+          position: midCoord,
+          content: `<div class="route-callout-pill" style="border-color:${col};">${txt}</div>`,
+          offset: new AMap.Pixel(-70, -28),
+          clickable: false,
+          zIndex: 205
+        });
+        map.add(routeCalloutMarker);
+      }
+    }
+
+    function renderRoutesUI() {
+      const box = document.getElementById('routes-container');
+      box.innerHTML = '';
+      lastRoutes.forEach((r, idx) => {
+        const color = getRoutePalette(r.key);
+        const div = document.createElement('div');
+        div.className = 'route-card' + (idx === selectedRouteIdx ? ' selected' : '');
+        div.onclick = () => selectRouteByIndex(idx);
+
+        let badgeHtml = '';
+        if (idx === 0) {
+          badgeHtml = `<span class="gain-badge" style="background:rgba(148,163,184,0.2);color:#cbd5e1;">基准对照</span>`;
+        } else if (currentMode === 'day_cool') {
+          badgeHtml = `<span class="gain-badge">绕行+${r.detour_pct}% · 暴晒-${r.sun_reduction_pct}%</span>`;
+        } else {
+          badgeHtml = `<span class="gain-badge" style="background:rgba(56,189,248,0.2);color:#7dd3fc;">绕行+${r.detour_pct}% · 暗巷-${r.dark_reduction_pct}%</span>`;
+        }
+
+        const metricsHtml = currentMode === 'day_cool'
+          ? `<span>📏 <b>${r.total_length_m}m</b> (${r.walk_minutes}分)</span>
+             <span>🌳 遮阴率 <b>${r.mean_shade_pct}%</b></span>
+             <span>🔥 暴晒段 <b>${r.sun_exposed_m}m</b></span>`
+          : `<span>📏 <b>${r.total_length_m}m</b> (${r.walk_minutes}分)</span>
+             <span>💡 安全度 <b>${r.mean_safety_pct}%</b></span>
+             <span>🏪 亮灯店 <b>${r.active_pois_along}家</b></span>`;
+
+        const streetsStr = r.main_streets.length ? `途经：${r.main_streets.join(' → ')}` : '途经：高德同源街区步道';
+
+        div.innerHTML = `
+          <div class="route-head">
+            <div class="route-tag"><span class="swatch" style="background:${color};"></span>${r.label}</div>
+            ${badgeHtml}
+          </div>
+          <div class="route-metrics">${metricsHtml}</div>
+          <div class="route-streets">${streetsStr}</div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function ensureProbeMarker(isWalker = false) {
+      if (!map) return null;
+      const html = isWalker ? '<div class="walker-badge">🚶</div>' : '<div class="probe-dot"></div>';
+      const off = isWalker ? new AMap.Pixel(-13, -13) : new AMap.Pixel(-9, -9);
+      if (!probeMarker) {
+        probeMarker = new AMap.Marker({
+          position: origCoord,
+          content: html,
+          offset: off,
+          clickable: false,
+          zIndex: 235
+        });
+        map.add(probeMarker);
+      } else {
+        probeMarker.setContent(html);
+        probeMarker.setOffset(off);
+        probeMarker.show();
+      }
+      return probeMarker;
+    }
+
+    function hideProbeMarker() {
+      if (probeMarker) probeMarker.hide();
+    }
+
+    function initProfileChartEvents() {
+      const canvas = document.getElementById('profile-canvas');
+      if (!canvas) return;
+
+      function pickIdxFromEvent(ev) {
+        if (!lastRoutes.length) return -1;
+        const r = lastRoutes[selectedRouteIdx] || lastRoutes[0];
+        const prof = r.profile || [];
+        if (prof.length < 2) return -1;
+        const rect = canvas.getBoundingClientRect();
+        const mx = ev.clientX - rect.left;
+        const padL = 32, padR = 10;
+        const pw = Math.max(10, rect.width - padL - padR);
+        const ratio = Math.max(0, Math.min(1, (mx - padL) / pw));
+        const targetD = ratio * (prof[prof.length - 1].dist_m || 1);
+        let bestK = 0, bestDiff = Infinity;
+        for (let k = 0; k < prof.length; k++) {
+          const d = Math.abs(prof[k].dist_m - targetD);
+          if (d < bestDiff) { bestDiff = d; bestK = k; }
+        }
+        return bestK;
+      }
+
+      canvas.addEventListener('mousemove', (ev) => {
+        if (cruiseTimer) return;
+        const k = pickIdxFromEvent(ev);
+        if (k < 0) return;
+        hoverProfileIdx = k;
+        drawProfileChart();
+        const r = lastRoutes[selectedRouteIdx] || lastRoutes[0];
+        const pt = r.profile[k];
+        if (pt && pt.lon && pt.lat) {
+          const pm = ensureProbeMarker(false);
+          if (pm) pm.setPosition([pt.lon, pt.lat]);
+        }
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        if (cruiseTimer) return;
+        hoverProfileIdx = -1;
+        hideProbeMarker();
+        drawProfileChart();
+      });
+
+      canvas.addEventListener('click', (ev) => {
+        const k = pickIdxFromEvent(ev);
+        if (k < 0 || !map) return;
+        stopRouteCruise();
+        const r = lastRoutes[selectedRouteIdx] || lastRoutes[0];
+        const pt = r.profile[k];
+        if (pt && pt.lon && pt.lat) {
+          map.setZoomAndCenter(Math.max(map.getZoom(), 17.5), [pt.lon, pt.lat]);
+          const pm = ensureProbeMarker(false);
+          if (pm) pm.setPosition([pt.lon, pt.lat]);
+        }
+      });
+    }
+
+    function stopRouteCruise() {
+      if (cruiseTimer) {
+        clearInterval(cruiseTimer);
+        cruiseTimer = null;
+      }
+      const btn = document.getElementById('btn-cruise');
+      if (btn) {
+        btn.classList.remove('active');
+        btn.textContent = '🚶 沿线巡航';
+      }
+      hoverProfileIdx = -1;
+      hideProbeMarker();
+      drawProfileChart();
+    }
+
+    function toggleRouteCruise() {
+      if (cruiseTimer) {
+        stopRouteCruise();
+        return;
+      }
+      if (!map || !lastRoutes.length) return;
+      const r = lastRoutes[selectedRouteIdx] || lastRoutes[0];
+      const prof = r.profile || [];
+      if (prof.length < 2) return;
+
+      const btn = document.getElementById('btn-cruise');
+      if (btn) {
+        btn.classList.add('active');
+        btn.textContent = '⏹ 停止巡航';
+      }
+      is2DOrtho = false;
+      const camBtn = document.getElementById('btn-cam-pitch');
+      if (camBtn) {
+        camBtn.textContent = '📐 2D正射俯视';
+        camBtn.classList.remove('active-view');
+      }
+
+      cruiseIdx = 0;
+      map.setPitch(54);
+      if (map.getZoom() < 17.3) map.setZoom(17.4);
+
+      const stepStride = Math.max(1, Math.round(prof.length / 42));
+      function runStep() {
+        const curR = lastRoutes[selectedRouteIdx] || lastRoutes[0];
+        const curProf = (curR && curR.profile) || [];
+        if (!curProf.length || cruiseIdx >= curProf.length) {
+          stopRouteCruise();
+          return;
+        }
+        const pt = curProf[cruiseIdx];
+        const nextPt = curProf[Math.min(curProf.length - 1, cruiseIdx + stepStride)];
+        hoverProfileIdx = cruiseIdx;
+        drawProfileChart();
+
+        if (pt && pt.lon && pt.lat) {
+          const pm = ensureProbeMarker(true);
+          if (pm) pm.setPosition([pt.lon, pt.lat]);
+          map.panTo([pt.lon, pt.lat]);
+          if (nextPt && (nextPt.lon !== pt.lon || nextPt.lat !== pt.lat)) {
+            const dLon = (nextPt.lon - pt.lon) * Math.cos((pt.lat * Math.PI) / 180);
+            const dLat = nextPt.lat - pt.lat;
+            const bearingDeg = (Math.atan2(dLon, dLat) * 180) / Math.PI;
+            map.setRotation(-bearingDeg);
+          }
+        }
+        cruiseIdx += stepStride;
+      }
+
+      runStep();
+      cruiseTimer = setInterval(runStep, 320);
+    }
+
+    function drawProfileChart() {
+      const canvas = document.getElementById('profile-canvas');
+      if (!canvas || !lastRoutes.length) return;
+      const r = lastRoutes[selectedRouteIdx] || lastRoutes[0];
+      const prof = r.profile || [];
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+      ctx.scale(dpr, dpr);
+      const cw = canvas.clientWidth, ch = canvas.clientHeight;
+
+      ctx.clearRect(0, 0, cw, ch);
+      if (prof.length < 2) return;
+
+      const padL = 32, padR = 10, padT = 16, padB = 20;
+      const pw = cw - padL - padR, ph = ch - padT - padB;
+      const maxD = prof[prof.length - 1].dist_m || 1;
+      const isDay = currentMode === 'day_cool';
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.18)';
+      ctx.lineWidth = 1;
+      [0, 50, 100].forEach(pct => {
+        const y = padT + ph * (1 - pct / 100);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif';
+        ctx.fillText(`${pct}%`, 3, y + 3);
+      });
+
+      ctx.beginPath();
+      prof.forEach((pt, i) => {
+        const x = padL + (pt.dist_m / maxD) * pw;
+        const val = isDay ? pt.shade_pct : pt.safety_pct;
+        const y = padT + ph * (1 - val / 100);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = isDay ? '#10b981' : '#38bdf8';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      ctx.lineTo(padL + pw, padT + ph);
+      ctx.lineTo(padL, padT + ph);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, padT, 0, padT + ph);
+      grad.addColorStop(0, isDay ? 'rgba(16,185,129,0.42)' : 'rgba(56,189,248,0.42)');
+      grad.addColorStop(1, 'rgba(15,23,42,0.04)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      const y40 = padT + ph * (1 - 0.40);
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, y40); ctx.lineTo(padL + pw, y40); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw interactive scrub / cruise probe indicator
+      if (hoverProfileIdx >= 0 && hoverProfileIdx < prof.length) {
+        const hp = prof[hoverProfileIdx];
+        const hx = padL + (hp.dist_m / maxD) * pw;
+        const hVal = isDay ? hp.shade_pct : hp.safety_pct;
+        const hy = padT + ph * (1 - hVal / 100);
+
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + ph); ctx.stroke();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(hx, hy, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const tip = `${Math.round(hp.dist_m)}m · ${hp.street} · ${isDay ? '遮阴' : '安全'} ${hVal}%`;
+        ctx.font = 'bold 10.5px sans-serif';
+        const tw = ctx.measureText(tip).width + 10;
+        const tx = Math.max(padL, Math.min(cw - tw - 4, hx - tw / 2));
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.fillRect(tx, 1, tw, 15);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
+        ctx.strokeRect(tx, 1, tw, 15);
+        ctx.fillStyle = '#fef08a';
+        ctx.fillText(tip, tx + 5, 12);
+      }
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '10px sans-serif';
+      ctx.fillText('起点 0m', padL, ch - 4);
+      ctx.fillText(`终点 ${Math.round(maxD)}m`, cw - 68, ch - 4);
+      document.getElementById('lbl-profile-title').textContent =
+        isDay ? `📈 【${r.label}】遮阴剖面` : `📈 【${r.label}】安全度剖面`;
+    }
+
+    function clearDiagHighlights() {
+      if (diagHighlightPolylines.length && map) {
+        map.remove(diagHighlightPolylines);
+      }
+      diagHighlightPolylines = [];
+      activeDiagStreet = '';
+    }
+
+    async function toggleStreetIntervention(streetName, ev) {
+      if (ev) ev.stopPropagation();
+      if (intervenedStreets.has(streetName)) {
+        intervenedStreets.delete(streetName);
+      } else {
+        intervenedStreets.add(streetName);
+      }
+      flyToStreet(streetName);
+      await loadDiagnostics(currentDiagType, currentHour, true);
+    }
+
+    async function resetMicroRenewal() {
+      intervenedStreets.clear();
+      clearDiagHighlights();
+      await loadDiagnostics(currentDiagType, currentHour, true);
+    }
+
+    async function loadDiagnostics(diagType, targetHr, preserveSim = false) {
+      if (!preserveSim && diagType !== currentDiagType) {
+        intervenedStreets.clear();
+        clearDiagHighlights();
+      }
+      currentDiagType = diagType;
+      currentHour = targetHr;
+      document.getElementById('slider-hour').value = targetHr;
+      document.getElementById('lbl-clock').textContent = formatClock(targetHr);
+
+      document.getElementById('btn-diag-sun').style.background = diagType === 'sun_exposure' ? '#dc2626' : 'rgba(15,23,42,0.75)';
+      document.getElementById('btn-diag-night').style.background = diagType === 'night_safety' ? '#2563eb' : 'rgba(15,23,42,0.75)';
+
+      await ensureEdgesLayerLoaded();
+      applyMapVisualTheme();
+
+      const dateStr = document.getElementById('sel-date').value;
+      const simParam = intervenedStreets.size ? `&intervene_streets=${encodeURIComponent(Array.from(intervenedStreets).join(','))}` : '';
+      const [envResp, diagResp] = await Promise.all([
+        fetch(`/api/environment?hour=${targetHr}&date_str=${dateStr}&include_shadows=false`),
+        fetch(`/api/diagnostics?diag_type=${diagType}&hour=${targetHr}&date_str=${dateStr}${simParam}`)
+      ]);
+      const env = await envResp.json();
+      const diag = await diagResp.json();
+
+      updateKpiTelemetry(env.solar, {
+        mean_shade_pct: env.mean_shade_pct,
+        mean_phys_lux_pct: env.mean_phys_lux_pct,
+        dim_segment_pct: env.dim_segment_pct,
+        active_poi_count: env.active_poi_count
+      });
+
+      currentEdgeMetrics = diag.edge_gi_z;
+      for (let i = 0; i < fullEdgesFC.features.length; i++) {
+        fullEdgesFC.features[i].properties.metric = currentEdgeMetrics[i];
+      }
+      edgeLineLayer.setStyle({
+        lineWidth: 3.1,
+        color: (idx) => getEdgeColorHex(currentEdgeMetrics[idx])
+      });
+
+      document.getElementById('diag-moran').textContent = diag.global_moran.moran_i.toFixed(4);
+      document.getElementById('diag-z').textContent = diag.global_moran.z_score.toFixed(1);
+      const probCnt = diagType === 'sun_exposure'
+        ? diag.summary_counts.gi_hotspot_95_segments
+        : diag.summary_counts.gi_coldspot_95_segments;
+      document.getElementById('diag-cnt').textContent = probCnt.toLocaleString();
+
+      const banner = document.getElementById('diag-renewal-banner');
+      const resetBtn = document.getElementById('btn-reset-sim');
+      if (diag.renewal_effect) {
+        const ef = diag.renewal_effect;
+        const actLabel = diagType === 'sun_exposure' ? '🌳 补植林荫遮阳廊道' : '💡 补装CJJ45智慧路灯';
+        banner.innerHTML = `<b>${actLabel}模拟生效</b>（${ef.streets.join('、')}，治理走廊 ${ef.corridor_length_m}m）：<br/>` +
+          `靶点街道平均 Gi* Z 值由 <b>${ef.mean_z_before}</b> 改善至 <b style="color:#34d399;">${ef.mean_z_after}</b>，全区 95% 显著盲区段净减 <b style="color:#fde047;">-${ef.reduced_segments} 段</b>！`;
+        banner.classList.add('open');
+        if (resetBtn) resetBtn.style.display = 'inline';
+      } else {
+        banner.classList.remove('open');
+        banner.innerHTML = '';
+        if (resetBtn) resetBtn.style.display = 'none';
+      }
+
+      const lc = diag.summary_counts.lisa_clusters;
+      document.getElementById('diag-lisa-desc').innerHTML = diagType === 'sun_exposure'
+        ? `Anselin LISA 识别出 <b>${lc.HH || 0}</b> 段高-高暴晒集聚段（主要分布于宽幅干道），以及 <b>${lc.LL || 0}</b> 段衡复梧桐林荫清凉绿洲。`
+        : `Anselin LISA 识别出 <b>${lc.LL || 0}</b> 段深夜低-低照度暗巷孤岛（集中于无商业值守的石库门深弄堂），以及 <b>${lc.HH || 0}</b> 段 24h 便利店与餐酒馆守望核。`;
+
+      const tbody = document.getElementById('diag-tbody');
+      tbody.innerHTML = '';
+      diag.priority_interventions.forEach(item => {
+        const isSim = !!item.intervened || intervenedStreets.has(item.street_name);
+        const tr = document.createElement('tr');
+        if (activeDiagStreet === item.street_name) tr.classList.add('row-active');
+        tr.onclick = () => flyToStreet(item.street_name);
+        const zColor = diagType === 'sun_exposure' ? '#f87171' : '#60a5fa';
+        const zHtml = isSim
+          ? `<span style="text-decoration:line-through;color:#94a3b8;font-size:10.5px;">${item.mean_gi_z}</span> → <b style="color:#34d399;">${item.after_gi_z}</b>`
+          : `<b style="color:${zColor};">${item.mean_gi_z}</b>`;
+        const btnLabel = isSim
+          ? '✅ 已改造'
+          : (diagType === 'sun_exposure' ? '🌳 模拟补树' : '💡 模拟加灯');
+        tr.innerHTML = `
+          <td style="font-weight:700;color:#f8fafc;">${item.street_name}</td>
+          <td>${item.affected_length_m}m</td>
+          <td>${zHtml}</td>
+          <td><button class="sim-btn ${isSim ? 'done' : ''}" onclick="toggleStreetIntervention('${item.street_name.replace(/'/g, "\\'")}', event)">${btnLabel}</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function flyToStreet(streetName) {
+      if (!fullEdgesFC || !map) return;
+      clearDiagHighlights();
+      activeDiagStreet = streetName;
+      document.querySelectorAll('#diag-tbody tr').forEach(tr => {
+        const firstTd = tr.querySelector('td');
+        tr.classList.toggle('row-active', !!(firstTd && firstTd.textContent === streetName));
+      });
+
+      const matches = fullEdgesFC.features.filter(f => f.properties.name === streetName);
+      if (!matches.length) return;
+
+      const isSim = intervenedStreets.has(streetName);
+      const hiColor = isSim ? '#10b981' : '#fde047';
+      matches.forEach(f => {
+        const pl = new AMap.Polyline({
+          path: f.geometry.coordinates,
+          strokeColor: hiColor,
+          strokeWeight: 7.5,
+          strokeOpacity: 0.95,
+          lineJoin: 'round',
+          lineCap: 'round',
+          clickable: false,
+          zIndex: 215
+        });
+        diagHighlightPolylines.push(pl);
+      });
+      map.add(diagHighlightPolylines);
+      map.setFitView(diagHighlightPolylines, false, [110, 420, 110, 400], 17.5);
+    }
+
+    function startPick(which) {
+      pickTarget = which;
+      document.getElementById('btn-pick-orig').classList.toggle('picking', which === 'orig');
+      document.getElementById('btn-pick-dest').classList.toggle('picking', which === 'dest');
+      if (map) map.setDefaultCursor('crosshair');
+    }
+
+    function safeQueryLoca(layer, px) {
+      if (!layer) return null;
+      try {
+        return layer.queryFeature(px);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function closeContextMenu() {
+      const m = document.getElementById('map-ctx-menu');
+      if (m) m.classList.remove('open');
+    }
+
+    function openContextMenu(e) {
+      if (!e || !e.lnglat || !e.pixel) return;
+      ctxLngLat = [e.lnglat.getLng(), e.lnglat.getLat()];
+      const menu = document.getElementById('map-ctx-menu');
+      const shell = document.getElementById('app-shell');
+      if (!menu || !shell) return;
+      const maxX = shell.clientWidth - 175;
+      const maxY = shell.clientHeight - 125;
+      menu.style.left = `${Math.max(8, Math.min(maxX, e.pixel.x))}px`;
+      menu.style.top = `${Math.max(8, Math.min(maxY, e.pixel.y))}px`;
+      menu.classList.add('open');
+    }
+
+    async function applyContextMenuAction(action) {
+      closeContextMenu();
+      if (!ctxLngLat) return;
+      if (action === 'zoom') {
+        if (map) map.setZoomAndCenter(17.5, ctxLngLat);
+        return;
+      }
+      if (action === 'orig') origCoord = ctxLngLat;
+      else if (action === 'dest') destCoord = ctxLngLat;
+      if (currentMode === 'diagnostics') await switchMode('day_cool');
+      else await computeRoutes();
+    }
+
+    let lastSearchItems = [];
+
+    function clearPlaceSearch() {
+      const inp = document.getElementById('inp-place-search');
+      const clr = document.getElementById('btn-search-clear');
+      const dd = document.getElementById('search-dropdown');
+      if (inp) inp.value = '';
+      if (clr) clr.style.display = 'none';
+      if (dd) dd.classList.remove('open');
+    }
+
+    function onSearchInput() {
+      const inp = document.getElementById('inp-place-search');
+      const clr = document.getElementById('btn-search-clear');
+      const dd = document.getElementById('search-dropdown');
+      if (!inp || !dd) return;
+      const q = inp.value.trim();
+      if (clr) clr.style.display = q ? 'block' : 'none';
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(async () => {
+        try {
+          const resp = await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=10`);
+          const data = await resp.json();
+          lastSearchItems = data.results || [];
+          renderSearchDropdown(lastSearchItems);
+        } catch (_) {}
+      }, 90);
+    }
+
+    function renderSearchDropdown(items) {
+      const dd = document.getElementById('search-dropdown');
+      if (!dd) return;
+      if (!items.length) {
+        dd.innerHTML = '<div style="padding:8px 10px;font-size:11.5px;color:#94a3b8;">未找到匹配的研究区建筑或设施</div>';
+        dd.classList.add('open');
+        return;
+      }
+      const iconMap = { landmark: '⭐', building: '🏢', poi: '📍' };
+      dd.innerHTML = items.map((it, idx) => `
+        <div class="search-item" onclick="previewSearchPlace(${idx})">
+          <div class="search-item-info">
+            <div class="search-item-name">${iconMap[it.kind] || '📍'} ${it.name}</div>
+            <div class="search-item-sub">${it.subtitle}</div>
+          </div>
+          <div class="search-act-group">
+            <button class="mini-set-btn mini-set-orig" title="设为步行起点" onclick="event.stopPropagation();selectSearchPlace(${idx}, 'orig')">设为起</button>
+            <button class="mini-set-btn mini-set-dest" title="设为步行终点" onclick="event.stopPropagation();selectSearchPlace(${idx}, 'dest')">设为终</button>
+          </div>
+        </div>
+      `).join('');
+      dd.classList.add('open');
+    }
+
+    function previewSearchPlace(idx) {
+      const it = lastSearchItems[idx];
+      if (!it || !map) return;
+      map.setZoomAndCenter(Math.max(map.getZoom(), 17.0), [it.lon, it.lat]);
+      if (infoWin) {
+        infoWin.setContent(`<div style="color:#0f172a;font-size:12px;"><b>${it.name}</b><br/><span style="color:#475569;font-size:11px;">${it.subtitle}</span></div>`);
+        infoWin.open(map, [it.lon, it.lat]);
+      }
+    }
+
+    async function selectSearchPlace(idx, role) {
+      const it = lastSearchItems[idx];
+      if (!it) return;
+      const dd = document.getElementById('search-dropdown');
+      if (dd) dd.classList.remove('open');
+      if (role === 'orig') origCoord = [it.lon, it.lat];
+      else destCoord = [it.lon, it.lat];
+      if (map) map.panTo([it.lon, it.lat]);
+      if (currentMode === 'diagnostics') await switchMode('day_cool');
+      else await computeRoutes();
+    }
+
+    document.addEventListener('click', (ev) => {
+      const wrap = document.querySelector('.search-wrap');
+      const dd = document.getElementById('search-dropdown');
+      if (dd && wrap && !wrap.contains(ev.target)) {
+        dd.classList.remove('open');
+      }
+      const ctx = document.getElementById('map-ctx-menu');
+      if (ctx && !ctx.contains(ev.target)) {
+        ctx.classList.remove('open');
+      }
+    });
+
+    async function onMapClick(e) {
+      closeContextMenu();
+      const lngLat = [e.lnglat.getLng(), e.lnglat.getLat()];
+      if (pickTarget) {
+        if (pickTarget === 'orig') origCoord = lngLat;
+        else destCoord = lngLat;
+        pickTarget = null;
+        document.getElementById('btn-pick-orig').classList.remove('picking');
+        document.getElementById('btn-pick-dest').classList.remove('picking');
+        map.setDefaultCursor('default');
+        if (currentMode === 'diagnostics') await switchMode('day_cool');
+        else await computeRoutes();
+        return;
+      }
+
+      if (!e.pixel) return;
+      const px = [e.pixel.x, e.pixel.y];
+
+      // 1. Query Corridor Active POI
+      if (currentMode !== 'diagnostics' && document.getElementById('chk-poi').checked) {
+        const poiFeat = safeQueryLoca(poiLayer, px);
+        if (poiFeat && poiFeat.properties) {
+          const p = poiFeat.properties;
+          const ohStr = p.is_24h ? '24小时全天营业/值守' : `${formatClock(parseFloat(p.open_hour || 9))} - ${formatClock(parseFloat(p.close_hour || 22))}`;
+          const html = `<div style="color:#0f172a;font-size:12px;line-height:1.55;min-width:210px;">
+            <div style="font-weight:800;font-size:13px;margin-bottom:3px;">📍 ${p.name}</div>
+            <div style="display:inline-block;background:#dbeafe;color:#1e40af;padding:1px 6px;border-radius:4px;font-weight:700;font-size:11px;margin-bottom:4px;">${p.archetype}</div>
+            <div>🕒 营业时段: <b>${ohStr}</b> ${p.has_real_oh ? '<span style="color:#059669;font-size:10.5px;">(实测核验)</span>' : ''}</div>
+            <div style="color:#475569;font-size:11px;">📡 数据源: ${p.source || '高德实测'} · 街道眼权重: ${p.weight}</div>
+          </div>`;
+          infoWin.setContent(html);
+          infoWin.open(map, lngLat);
+          return;
+        }
+      }
+
+      // 2. Query Corridor Fine 3-Tier Fused 3D Building
+      if (currentMode !== 'diagnostics' && document.getElementById('chk-3d').checked) {
+        const bFeat = safeQueryLoca(bldgLayer, px);
+        if (bFeat && bFeat.properties) {
+          const p = bFeat.properties;
+          const h24 = ((currentHour % 24) + 24) % 24;
+          const isDaytime = lastEnvSolar && lastEnvSolar.is_daylight;
+          let timeNoteHtml = '';
+
+          if (isDaytime) {
+            const shadLen = (parseFloat(p.height_m || 10) * parseFloat(lastEnvSolar.shadow_length_factor || 0)).toFixed(1);
+            timeNoteHtml = `<div style="color:#047857;font-size:11px;font-weight:600;">☀️ 日间微气候：太阳高度 ${lastEnvSolar.altitude_deg}°，投射阴影约 ${shadLen} m</div>`;
+          } else {
+            const isSum = isSummerDateSelected();
+            const onHr = isSum ? 18.0 : 17.5;
+            const muniOff = isSum ? 23.0 : 22.0;
+            const openFlag = isBuildingOpenSimple(parseFloat(p.close_hour || 22), h24, onHr);
+            let nightNote = '';
+            if (p.bldg_class === 'residential_lane') {
+              nightNote = (h24 >= onHr && h24 < 22.25)
+                ? '🌙 夜间状态：万家灯火居家起居窗光 (不开启商业强泛光)'
+                : ((h24 >= 22.25 && h24 < 23.5) ? '🌙 夜间状态：居民入睡渐次熄灯退潮' : '🌙 夜间状态：深夜静谧入睡期');
+            } else if (p.bldg_class === 'university_campus') {
+              nightNote = (h24 >= onHr && h24 < 22.25)
+                ? '🌙 夜间状态：高校教学楼/琴房/图书馆开放内透光 (至22:00-22:30)'
+                : ((h24 >= 22.25 && h24 < 23.5) ? '🌙 夜间状态：学生宿舍与科研实验楼晚间照明 (至23:30)' : '🌙 夜间状态：校舍熄灯，保留校园庭院灯与校门安防光');
+            } else if (p.bldg_class === 'k12_school') {
+              nightNote = (h24 >= onHr && h24 < 20.5) ? '🌙 夜间状态：教研/晚托局部亮灯 (20:30静校)' : '🌙 夜间状态：20:30后静校熄灯，仅留门卫微光';
+            } else if (p.bldg_class === 'hotel' || p.bldg_class === 'medical_guardian') {
+              nightNote = '🌙 夜间状态：24h 常亮迎宾门廊 / 急诊警务安全照明';
+            } else if (p.bldg_class === 'office_tower') {
+              nightNote = (h24 >= onHr && h24 < Math.max(22.5, muniOff))
+                ? '🌙 夜间状态：写字楼加班幕墙分时内透光'
+                : '🌙 夜间状态：高层熄灯，保留一楼大堂安防照明';
+            } else if (p.bldg_class === 'shopping_mall') {
+              nightNote = openFlag
+                ? '🌙 夜间状态：商场营业橱窗与内透全开'
+                : ((h24 >= onHr && h24 < muniOff)
+                    ? `🌙 夜间状态：上海市绿化市容局${isSum ? '夏令(至23:00)' : '冬令(至22:00)'}外立面景观照明`
+                    : '🌙 夜间状态：已过市政景观灯关闭时刻，仅留一楼安防光');
+            } else {
+              nightNote = openFlag ? '🌙 夜间状态：一楼临街底商营业暖光 (“下店上宅”)' : '🌙 夜间状态：沿街商铺已打烊熄灯';
+            }
+            timeNoteHtml = `<div style="color:#0369a1;font-size:11px;font-weight:600;">${nightNote}</div>`;
+          }
+
+          const ntlHtml = p.ntl_level_zh
+            ? `<div style="color:#6d28d9;font-size:10.8px;font-weight:600;">🛰️ 遥感佐证：${p.ntl_level_zh}</div>`
+            : '';
+          const srcBadgeColor = (p.tier && p.tier !== 'amap_exact') ? 'background:#fce7f3;color:#be185d;' : 'background:#dcfce7;color:#166534;';
+          const html = `<div style="color:#0f172a;font-size:12px;line-height:1.55;max-width:285px;">
+            <div style="font-weight:800;font-size:13px;margin-bottom:3px;">🏢 ${p.name}</div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px;">
+              <span style="background:#e2e8f0;color:#1e293b;padding:1px 6px;border-radius:4px;font-weight:700;font-size:10.5px;">${p.bldg_class_zh}</span>
+              <span style="${srcBadgeColor}padding:1px 6px;border-radius:4px;font-weight:700;font-size:10.5px;">${p.geom_source || '高德精确轮廓'}</span>
+            </div>
+            <div>📐 建筑高度: <b>${p.height_m} m</b> · 基底面积: ${p.area_m2} m²</div>
+            <div style="color:#334155;font-size:11px;">📌 <b>定性依据</b>：${p.class_reason}</div>
+            ${ntlHtml}
+            ${timeNoteHtml}
+          </div>`;
+          infoWin.setContent(html);
+          infoWin.open(map, lngLat);
+          return;
+        }
+      }
+
+      // 3. Query Full Road Segment (when heatmap or Gi* diagnostics is active)
+      if (edgeLineLayer && (currentMode === 'diagnostics' || document.getElementById('chk-edges').checked)) {
+        const eFeat = safeQueryLoca(edgeLineLayer, px);
+        if (eFeat && eFeat.properties) {
+          const ep = eFeat.properties;
+          const valDisp = currentMode === 'diagnostics' ? `Gi* Z = ${ep.metric.toFixed(2)}` : `${(ep.metric * 100).toFixed(1)}%`;
+          const html = `<div style="color:#0f172a;font-size:12px;line-height:1.55;">
+            <b>🛣️ ${ep.name}</b> <span style="font-size:10.5px;color:#059669;font-weight:700;">(高德同源路网)</span><br/>
+            林荫道授牌: ${ep.is_tree_avenue ? '✅ 上海市命名林荫道' : '普通市政/里弄步道'}<br/>
+            当前空间指标: <b>${valDisp}</b>
+          </div>`;
+          infoWin.setContent(html);
+          infoWin.open(map, lngLat);
+        }
+      }
+    }
+
+    async function onPresetSelect() {
+      const oIdx = parseInt(document.getElementById('sel-orig').value, 10);
+      const dIdx = parseInt(document.getElementById('sel-dest').value, 10);
+      origCoord = [initData.landmarks[oIdx].lon, initData.landmarks[oIdx].lat];
+      destCoord = [initData.landmarks[dIdx].lon, initData.landmarks[dIdx].lat];
+      if (currentMode !== 'diagnostics') await computeRoutes();
+    }
+
+    async function swapOD() {
+      const tmp = origCoord; origCoord = destCoord; destCoord = tmp;
+      await computeRoutes();
+    }
+
+    async function onIntensityChange() {
+      const v = parseFloat(document.getElementById('slider-intensity').value);
+      document.getElementById('lbl-intensity').textContent = `${v.toFixed(1)}x 权重`;
+      if (currentMode !== 'diagnostics') await computeRoutes();
+    }
+
+    async function loadScenario(key) {
+      const lm = initData.landmarks;
+      if (key === 'jingan_iapm_day') {
+        origCoord = [lm[0].lon, lm[0].lat];
+        destCoord = [lm[5].lon, lm[5].lat];
+        currentHour = 14.5;
+        document.getElementById('slider-hour').value = 14.5;
+        selectedRouteIdx = 1;
+        await switchMode('day_cool', true);
+        map.setZoomAndCenter(16.6, [(lm[0].lon + lm[5].lon) / 2, (lm[0].lat + lm[5].lat) / 2]);
+      } else if (key === 'plaza_anfu_noon') {
+        origCoord = [lm[1].lon, lm[1].lat];
+        destCoord = [lm[7].lon, lm[7].lat];
+        currentHour = 12.5;
+        document.getElementById('slider-hour').value = 12.5;
+        selectedRouteIdx = 2;
+        await switchMode('day_cool', true);
+        map.setZoomAndCenter(16.6, [(lm[1].lon + lm[7].lon) / 2, (lm[1].lat + lm[7].lat) / 2]);
+      } else if (key === 'julu_anfu_night') {
+        origCoord = [lm[3].lon, lm[3].lat];
+        destCoord = [lm[7].lon, lm[7].lat];
+        currentHour = 23.75;
+        document.getElementById('slider-hour').value = 23.75;
+        selectedRouteIdx = 2;
+        await switchMode('night_safe', true);
+        map.setZoomAndCenter(16.8, [(lm[3].lon + lm[7].lon) / 2, (lm[3].lat + lm[7].lat) / 2]);
+      } else if (key === 'kerry_iapm_late') {
+        origCoord = [lm[2].lon, lm[2].lat];
+        destCoord = [lm[5].lon, lm[5].lat];
+        currentHour = 0.5;
+        document.getElementById('slider-hour').value = 0.5;
+        selectedRouteIdx = 2;
+        await switchMode('night_safe', true);
+        map.setZoomAndCenter(16.6, [(lm[2].lon + lm[5].lon) / 2, (lm[2].lat + lm[5].lat) / 2]);
+      }
+    }
+
+    async function togglePlay() {
+      const btn = document.getElementById('btn-play');
+      if (isAutoPlaying) {
+        isAutoPlaying = false;
+        if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+        btn.textContent = '▶ 24h闭环推演';
+        return;
+      }
+      stopRouteCruise();
+      isAutoPlaying = true;
+      btn.textContent = '⏸ 暂停推演';
+      while (isAutoPlaying) {
+        currentHour = (currentHour + 0.5) % 24.0;
+        document.getElementById('slider-hour').value = currentHour;
+        document.getElementById('lbl-clock').textContent = formatClock(currentHour);
+        await onTimeChange();
+        if (!isAutoPlaying) break;
+        await new Promise(res => { playTimer = setTimeout(res, 650); });
+      }
+    }
+
+    function openFigModal() { document.getElementById('fig-modal').classList.add('open'); }
+    function closeFigModal() { document.getElementById('fig-modal').classList.remove('open'); }
+    function showFig(src, btn) {
+      document.getElementById('modal-fig-img').src = src + '?v=' + Date.now();
+      document.querySelectorAll('.fig-tabs .pill-btn').forEach(b => b.classList.remove('active-view'));
+      btn.classList.add('active-view');
+    }
+
+    window.addEventListener('resize', () => drawProfileChart());
+    initProfileChartEvents();
+    bootstrap();
+  </script>
+</body>
+</html>
