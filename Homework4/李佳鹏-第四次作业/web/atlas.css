@@ -1,0 +1,108 @@
+.at-shell {
+  --at-bg: #0d1b2a;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.at-top,.at-cap,.at-caption,.at-legend,.at-tools,.at-legend span,.at-list button {display:flex;align-items:center}
+.at-top,.at-cap,.at-caption,.at-list button {justify-content:space-between;gap:12px}
+.at-top {margin-bottom:20px;flex-wrap:wrap}
+.at-shell h2,.at-shell h3,.at-shell p {margin:0}
+.at-shell h2 {font-size:clamp(24px,2.3vw,32px);font-weight:650;letter-spacing:.01em}
+.at-shell h3 {font-size:17px;font-weight:600;line-height:1.5}
+.at-shell p {font-size:13px;line-height:1.8;color:var(--muted)}
+.at-tools {padding:4px;border:1px solid var(--line);border-radius:13px;background:#081623;gap:3px;flex-wrap:wrap}
+.at-shell .at-tools button {
+  color:var(--muted);border:1px solid transparent;border-radius:9px;background:transparent;
+  font-size:13px;padding:9px 14px;white-space:nowrap;cursor:pointer
+}
+.at-shell .at-tools button[aria-pressed=true] {color:var(--mint);border-color:#2b5c5c;background:#133536}
+.at-shell .at-tools button:hover {color:var(--ink)}
+.at-cols {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.at-panel,.at-method,.at-focus {background:var(--at-bg);border:1px solid var(--line);border-radius:16px;min-width:0}
+.at-panel {padding:22px;display:flex;flex-direction:column}
+.at-kicker {font:600 10px/1.4 Consolas,monospace;letter-spacing:.15em;color:var(--mint);margin-bottom:5px}
+.at-cap {margin-bottom:17px;flex-wrap:wrap}
+.at-cap>span {color:var(--muted);font-size:12px}
+.at-legend {gap:8px 17px;flex-wrap:wrap;font-size:12px;color:#b1c5d5}
+.at-legend i {height:8px;width:8px;border-radius:50%;display:inline-block;margin-right:7px}
+.at-plot {width:100%;min-width:0}
+.at-pca,.at-mapbox {height:clamp(335px,43vh,500px);flex:1 0 auto}
+.at-pca {margin:6px 0 8px}
+.at-mapbox {position:relative;min-height:360px;overflow:hidden;border-radius:11px;background:#091623}
+.at-map {position:absolute;inset:0;height:100%}
+.at-map .maplibregl-ctrl-attrib a {color:#101820}
+.at-shell .at-map .maplibregl-ctrl button {border:0;padding:0}
+.at-choose {
+  color:var(--ink);background:#091623;border-radius:9px;border:1px solid #345267;
+  max-width:100%;padding:9px 12px;font-size:13px;cursor:pointer
+}
+.at-caption {margin-top:12px;flex-wrap:wrap;gap:4px}
+.at-caption a {color:var(--mint);font-size:13px;text-decoration:none}
+.at-caption a:hover {text-decoration:underline}
+.at-status {
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;
+  width:max-content;max-width:75%;padding:7px 10px;border-radius:8px;background:#081828ea;
+  border:1px solid var(--line);color:var(--gold);font-size:12px;pointer-events:none
+}
+.at-pin {height:19px;width:19px;border:3px solid white;background:#088372;border-radius:50%;box-shadow:0 0 0 10px #53e4c355,0 2px 8px #121b24}
+.at-focus {margin-top:18px;padding:16px;display:grid;grid-template-columns:1fr repeat(3,minmax(0,1fr));align-items:center;gap:12px}
+.at-focus>div {padding:4px 10px}
+.at-focus p {margin-top:3px;font-size:12px}
+.at-shell .at-focus button,.at-shell .at-list button {width:100%;min-width:0;text-align:left;cursor:pointer}
+.at-shell .at-focus button {border-radius:11px;padding:14px;background:#132637;border:1px solid #2a4255}
+.at-focus button span,.at-list button span {font-size:14px;line-height:1.6;color:var(--ink);font-weight:550}
+.at-shell small {display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.6}
+.at-focus small {margin-top:6px}
+.at-shell .at-focus button:hover,.at-shell .at-list button:hover {border-color:#3d867e;background:#133436}
+.at-mantel {grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+.at-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 20px}
+.at-metrics strong {font:500 clamp(21px,2vw,30px)/1.6 Consolas,monospace;color:var(--mint)}
+.at-decay {min-height:350px;height:42vh;margin:10px 0;flex:1 0 auto}
+.at-mantel h3+p {margin-top:6px}
+.at-list {margin-top:18px}
+.at-list h3 {font-size:14px;margin-bottom:7px}
+.at-far h3,.at-good {color:var(--mint)}
+.at-same h3 {color:var(--gold)}
+.at-shell .at-list button {padding:8px 4px;border:0;border-top:1px solid var(--line);background:transparent;gap:5px 9px;flex-wrap:wrap}
+.at-list button span {font-size:13px}
+.at-method {margin-top:18px}
+.at-method summary {padding:16px 22px;font-size:14px;cursor:pointer}
+.at-method summary span {display:inline-block;color:var(--muted);font-size:12px;margin-left:10px}
+.at-method .at-cols {gap:30px;padding:8px 22px 22px}
+.at-method p {margin:6px 0 12px}
+.at-method table {width:100%;font-size:13px;text-align:right;border-collapse:collapse}
+.at-method th,.at-method td {border-bottom:1px solid var(--line);padding:7px 4px;font-weight:400;color:inherit}
+.at-method th:first-child {text-align:left}
+.at-method thead th {font-size:12px;color:var(--muted)}
+.at-method td.at-good {color:var(--mint)}
+@media(max-width:1070px) {
+  .at-focus {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .at-tools button {padding:8px 11px}
+  .at-panel {padding:17px}
+}
+@media(max-width:880px) {
+  .at-cols {grid-template-columns:1fr}
+  .at-top {gap:14px}
+  .at-pca,.at-mapbox {height:375px}
+  .at-shell .at-tools button {padding:8px 10px}
+}
+@media(max-width:560px) {
+  .at-tools {display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .at-shell .at-tools button {font-size:12px;padding:9px 2px}
+  .at-tools button:last-child {grid-column:1/-1}
+  .at-panel,.at-focus {padding:14px}
+  .at-panel h3 {font-size:16px}
+  .at-cap {margin-bottom:12px}
+  .at-cap>div {width:100%}
+  .at-cap>span {display:none}
+  .at-choose {width:100%}
+  .at-pca,.at-mapbox,.at-decay {height:320px;min-height:320px}
+  .at-legend {gap:7px 11px;font-size:11px}
+  .at-focus {grid-template-columns:1fr}
+  .at-list button span {width:100%}
+  .at-metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .at-method .at-cols {padding:0 12px 14px}
+  .at-method summary {padding:14px}
+  .at-method th,.at-method td {font-size:11px;padding:6px 2px}
+}

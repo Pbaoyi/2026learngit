@@ -1,0 +1,143 @@
+{
+  "id": "kaifeng_gulou",
+  "group": "礼制/规划正交棋盘系",
+  "city": "开封",
+  "district": "鼓楼",
+  "name": "开封 · 鼓楼",
+  "lon": 114.34726,
+  "lat": 34.79809,
+  "epsg": 32650,
+  "aliases": [
+    "鼓楼",
+    "开封鼓楼",
+    "汴梁",
+    "汴京",
+    "开封",
+    "开封市"
+  ],
+  "poi": "开封鼓楼",
+  "fact": "鼓楼附近的街巷和老城湖泊同处一个窗口，水面会打断部分街道的延伸。",
+  "anchor": "开封鼓楼",
+  "source": "https://mapcarta.com/W1321406536",
+  "date_window": "2025-04-01/2025-10-31",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    255509.500611203,
+    3852059.9557687338,
+    259109.500611203,
+    3855659.9557687338
+  ],
+  "s2": {
+    "id": "S2C_MSIL2A_20250526T030541_R075_T49SGU_20250526T073818",
+    "date": "2025-05-26",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.016705,
+    "epsg": 32649,
+    "target_epsg": 32650,
+    "width_m": 3600,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 100.0
+  },
+  "s2_date": "2025-05-26",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N34_00_E114_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32650,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "overpass",
+    "host": "overpass.openstreetmap.fr",
+    "cache_key": "1083c7b9e5a9f100",
+    "timestamp": "2026-12-19T10:10:51Z",
+    "epsg": 32650,
+    "width_m": 3600,
+    "nodes": 546,
+    "dead_ends": 30,
+    "clipped_segments": 894,
+    "length_m": 134821.7107654709,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 100.0,
+    "water_area_m2": 751100,
+    "water_perimeter_m": 33400
+  },
+  "reused_png": [],
+  "gcj": [
+    114.35316989876587,
+    34.79727203242047
+  ],
+  "raw_dna": {
+    "ndvi": 0.24075472354888916,
+    "water_pct": 5.7955246913580245,
+    "water_lsi": 10.871579694367714,
+    "built_pct": 67.58564814814815,
+    "slope_deg": 1.9699581861495972,
+    "grid_order": 0.2970246896498234,
+    "road_density": 10.402909781286334,
+    "dead_end_pct": 5.4945054945054945,
+    "entropy": 2.9308889902818547,
+    "elev_std": 2.6220953464508057
+  },
+  "rose": [
+    4.778042475259472,
+    11.029790141087922,
+    4.062170618672193,
+    1.0760126239774108,
+    0.8170534690836512,
+    0.5504997623569086,
+    0.5331820940656805,
+    0.24046368843465799,
+    0.9248395882006764,
+    6.21707479742806,
+    12.234922361158668,
+    3.686778807445492,
+    0.4844593550173762,
+    0.705534480904625,
+    0.5778684383678844,
+    0.9753643054658627,
+    0.4560597869738662,
+    0.6498832060995932,
+    4.778042475259472,
+    11.029790141087922,
+    4.062170618672193,
+    1.0760126239774108,
+    0.8170534690836512,
+    0.5504997623569086,
+    0.5331820940656805,
+    0.24046368843465799,
+    0.9248395882006764,
+    6.21707479742806,
+    12.234922361158668,
+    3.686778807445492,
+    0.4844593550173762,
+    0.705534480904625,
+    0.5778684383678844,
+    0.9753643054658627,
+    0.4560597869738662,
+    0.6498832060995932
+  ],
+  "tiles": {
+    "water": "tiles/kaifeng_gulou/water.png",
+    "veg": "tiles/kaifeng_gulou/veg.png",
+    "dem": "tiles/kaifeng_gulou/dem.png",
+    "streets": "tiles/kaifeng_gulou/streets.png",
+    "truecolor": "tiles/kaifeng_gulou/truecolor.png"
+  },
+  "hashes": {
+    "water": "b002a8c0bf6f28eb05e00c422ed9389d18db9bc9b8d6f5f97f4769d7b0eb3f41",
+    "veg": "3a9d234fe340a36b229913c6f4aebd40241bc247c4e0bc7c1dffdf42f0f33332",
+    "dem": "a497b75154fda1a9bbc9842b6c4472290fa3f8b942b8fe8e19f9fea169de4f6e",
+    "streets": "eedb00c4bd0b480ba60b753a0c9fd6a26089f1b694b2d84c25cd2a0cbd04b3e1",
+    "truecolor": "9835eb6d204dd83f53e4403c1ae1066d5a40b2288b01d0a8320fff3b5a1f1cc0"
+  }
+}

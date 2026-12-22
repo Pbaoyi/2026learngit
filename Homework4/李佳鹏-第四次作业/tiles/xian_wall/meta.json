@@ -1,0 +1,150 @@
+{
+  "id": "xian_wall",
+  "group": "同城古今双面",
+  "city": "西安",
+  "district": "明城墙内",
+  "name": "西安 · 明城墙内",
+  "lon": 108.9402,
+  "lat": 34.2655,
+  "epsg": 32649,
+  "aliases": [
+    "明城墙内",
+    "西安明城墙内",
+    "明城墙",
+    "西安城墙",
+    "西安古城",
+    "西安老城",
+    "钟楼",
+    "西安钟楼",
+    "城墙内"
+  ],
+  "poi": "西安钟楼",
+  "fact": "钟楼是东西南北四条大街的交汇点，可在路网图里寻找这组十字轴线。",
+  "anchor": "原型固定窗口中心",
+  "source": "citydna_demo/build_citydna_demo.py#SAMPLES/xian_wall",
+  "date_window": "2025-04-01/2025-10-31",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    308560.7036293604,
+    3791714.470315346,
+    312160.7036293604,
+    3795314.470315346
+  ],
+  "s2": {
+    "id": "S2A_MSIL2A_20250901T033151_R018_T49SCU_20250901T061016",
+    "date": "2025-09-01",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.071908,
+    "epsg": 32649,
+    "target_epsg": 32649,
+    "width_m": 5000,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 100.0
+  },
+  "s2_date": "2025-09-01",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N34_00_E108_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32649,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "demo_osmnx_cache",
+    "host": "overpass.openstreetmap.fr",
+    "cache_key": "0f80bbe82e35a935",
+    "timestamp": "2026-12-19T07:47:36Z",
+    "epsg": 32649,
+    "width_m": 3600,
+    "nodes": 827,
+    "dead_ends": 72,
+    "clipped_segments": 1367,
+    "length_m": 183699.62447396855,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 100.0,
+    "water_area_m2": 159000,
+    "water_perimeter_m": 36340
+  },
+  "reused_png": [
+    "water",
+    "veg",
+    "truecolor"
+  ],
+  "gcj": [
+    108.9448505225569,
+    34.263911198529875
+  ],
+  "raw_dna": {
+    "ndvi": 0.22277876734733582,
+    "water_pct": 1.2268518518518519,
+    "water_lsi": 25.708777687896475,
+    "built_pct": 64.95679012345678,
+    "slope_deg": 3.0597586631774902,
+    "grid_order": 0.6891692211347651,
+    "road_density": 14.17435374027535,
+    "dead_end_pct": 8.706166868198308,
+    "entropy": 2.069259387835144,
+    "elev_std": 4.624054431915283
+  },
+  "rose": [
+    16.267214683194513,
+    0.7778465176407516,
+    0.46720723280881127,
+    0.40878351514849137,
+    0.32280735512604614,
+    0.22026199282202363,
+    0.22036540568218344,
+    0.3013002041526697,
+    0.7071017677338672,
+    26.249536263253532,
+    1.3672459533490329,
+    0.17697898329789893,
+    0.27990716417335443,
+    0.26234034397189393,
+    0.35863159149608526,
+    0.590111543231879,
+    0.23660043345017906,
+    0.7857590494667834,
+    16.267214683194513,
+    0.7778465176407516,
+    0.46720723280881127,
+    0.40878351514849137,
+    0.32280735512604614,
+    0.22026199282202363,
+    0.22036540568218344,
+    0.3013002041526697,
+    0.7071017677338672,
+    26.249536263253532,
+    1.3672459533490329,
+    0.17697898329789893,
+    0.27990716417335443,
+    0.26234034397189393,
+    0.35863159149608526,
+    0.590111543231879,
+    0.23660043345017906,
+    0.7857590494667834
+  ],
+  "tiles": {
+    "water": "tiles/xian_wall/water.png",
+    "veg": "tiles/xian_wall/veg.png",
+    "dem": "tiles/xian_wall/dem.png",
+    "streets": "tiles/xian_wall/streets.png",
+    "truecolor": "tiles/xian_wall/truecolor.png"
+  },
+  "hashes": {
+    "water": "350dca515aa66c5b93ae564a364b58c9022ce070c4eec25b83e8e6e530431373",
+    "veg": "8497eb0c128fea956c387692f07fdb5fef36a6b6ac1776887c0a0b039a663ba2",
+    "dem": "9c8ab299ca6518f627354a14a7523893ae21e7c835bd92574e8fbc30d6637cf9",
+    "streets": "251da88e6a56fef0bc8ddcddefc2dfd1ec932720fe49e4f91728073f0ec0a3be",
+    "truecolor": "6447e3e4685f1903c16d64c1645a17de11105b71d004e9d45b6e8fe43ff0fcd0"
+  }
+}

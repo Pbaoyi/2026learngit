@@ -1,0 +1,143 @@
+{
+  "id": "guilin_liangjiang",
+  "group": "山海/河谷/自由曲街系",
+  "city": "桂林",
+  "district": "两江四湖",
+  "name": "桂林 · 两江四湖",
+  "lon": 110.29043,
+  "lat": 25.27441,
+  "epsg": 32649,
+  "aliases": [
+    "两江四湖",
+    "桂林两江四湖",
+    "日月双塔",
+    "象鼻山",
+    "桂林",
+    "桂林市"
+  ],
+  "poi": "日月双塔",
+  "fact": "从杉湖出发比对城内湖泊与漓江，再从地形晕渲寻找散布的山峰。",
+  "anchor": "杉湖日塔",
+  "source": "https://mapcarta.com/W674587990",
+  "date_window": "2025-04-01/2025-10-31",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    426756.17782127054,
+    2793722.225670256,
+    430356.17782127054,
+    2797322.225670256
+  ],
+  "s2": {
+    "id": "S2B_MSIL2A_20250401T030519_R075_T49RDJ_20250401T051005",
+    "date": "2025-04-01",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.001229,
+    "epsg": 32649,
+    "target_epsg": 32649,
+    "width_m": 3600,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 100.0
+  },
+  "s2_date": "2025-04-01",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N25_00_E110_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32649,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "overpass",
+    "host": "overpass.openstreetmap.fr",
+    "cache_key": "dfb8ee79a6581bef",
+    "timestamp": "2026-12-19T10:30:21Z",
+    "epsg": 32649,
+    "width_m": 3600,
+    "nodes": 369,
+    "dead_ends": 42,
+    "clipped_segments": 583,
+    "length_m": 100954.76209075174,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 100.0,
+    "water_area_m2": 915800,
+    "water_perimeter_m": 35700
+  },
+  "reused_png": [],
+  "gcj": [
+    110.29501564584345,
+    25.27157507262193
+  ],
+  "raw_dna": {
+    "ndvi": 0.27994340658187866,
+    "water_pct": 7.0663580246913575,
+    "water_lsi": 10.523566856885845,
+    "built_pct": 65.31481481481481,
+    "slope_deg": 5.67622709274292,
+    "grid_order": 0.13018877439849774,
+    "road_density": 7.789719297125906,
+    "dead_end_pct": 11.382113821138212,
+    "entropy": 3.29746496365445,
+    "elev_std": 13.337596893310547
+  },
+  "rose": [
+    7.547743004096895,
+    4.41473702806484,
+    5.452213654390032,
+    1.9961267204213233,
+    2.0663696811282812,
+    1.049814567582055,
+    0.2310035979476966,
+    1.102384700324358,
+    1.2020843551679965,
+    7.613987850681325,
+    2.894269769563249,
+    3.458297903472421,
+    1.3093830498903665,
+    2.373453667359382,
+    0.6350951874376539,
+    1.8293396383228355,
+    0.8387082395124541,
+    3.984987384636836,
+    7.547743004096895,
+    4.41473702806484,
+    5.452213654390032,
+    1.9961267204213233,
+    2.0663696811282812,
+    1.049814567582055,
+    0.2310035979476966,
+    1.102384700324358,
+    1.2020843551679965,
+    7.613987850681325,
+    2.894269769563249,
+    3.458297903472421,
+    1.3093830498903665,
+    2.373453667359382,
+    0.6350951874376539,
+    1.8293396383228355,
+    0.8387082395124541,
+    3.984987384636836
+  ],
+  "tiles": {
+    "water": "tiles/guilin_liangjiang/water.png",
+    "veg": "tiles/guilin_liangjiang/veg.png",
+    "dem": "tiles/guilin_liangjiang/dem.png",
+    "streets": "tiles/guilin_liangjiang/streets.png",
+    "truecolor": "tiles/guilin_liangjiang/truecolor.png"
+  },
+  "hashes": {
+    "water": "186e26cd0c44ab7ba586097e2d738435e39bcc34d84a20932da359b28fa5b218",
+    "veg": "e20ed6133e43096601ec7c414494caf4b4b36cd228d3c347b2c187dc67599a7e",
+    "dem": "18ecda1586286d9b10377151f11089a65907556d94f97d1675c20c1859a9d9d0",
+    "streets": "d6610dc1d2c26c82462da698f5f6c497c6a6a6d65f4eaba3e86d62b451e2243a",
+    "truecolor": "ae31901408f330909c58f80e7270b28c8a9a37e082e39bc6e28afefbf57f369b"
+  }
+}

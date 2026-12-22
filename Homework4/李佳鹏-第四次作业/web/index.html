@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111c">
+<title>CityDNA · 卫星城市 DNA 侦探</title>
+<link rel="icon" href="/web/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/maplibre-gl.css">
+<link rel="stylesheet" href="/web/app.css">
+<link rel="stylesheet" href="/web/charts.css">
+<link rel="stylesheet" href="/web/atlas.css">
+<script defer src="/assets/echarts.min.js"></script>
+<script defer src="/web/charts.js"></script>
+<script defer src="/web/atlas.js"></script>
+<script defer src="/web/app.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
+  <symbol id="twins" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="7"/><circle cx="15.5" cy="12" r="7"/></symbol>
+  <symbol id="network" viewBox="0 0 24 24"><circle cx="5" cy="13" r="3"/><circle cx="17" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 6-4m3 1 .7 8M8 14l7 4"/></symbol>
+  <symbol id="upsize" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 15.5 4 10a8 8 0 1 1 16 0c0 5.5-8 12-8 12Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 16-4l2 2M21 4v5h-5m5 4A9 9 0 0 1 5 17l-2-2m0 5v-5h5"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 .9-2 1.1-2 2.8m0 2.8v.2"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 18C1 5 13 6 21 3c-1 10-1 19-16 15Zm-2 3 12-11"/></symbol>
+  <symbol id="mount" viewBox="0 0 24 24"><path d="M2 19 10 4l8 15H2Zm12-8 3-4 5 12h-4M7 10l3 2 3-2"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18m6-18v9M3 9h6m0 3h12M3 16h6"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q-9 9 0 18 9-9 0-18Z"/></symbol>
+</svg>
+<header class="mast"><div class="frame mast-inner">
+  <div class="brand"><img width="42" height="42" src="/web/mark.svg" alt=""><span>City<b>DNA</b></span></div>
+  <nav aria-label="主功能">
+    <button data-tab="game" aria-current="page"><svg><use href="#scope"/></svg>盲盒猜城</button>
+    <button data-tab="twins"><svg><use href="#twins"/></svg>双胞胎寻亲</button>
+    <button data-tab="atlas"><svg><use href="#network"/></svg>基因星系</button>
+  </nav>
+  <div class="mast-end"><span class="signal" id="health">连接中</span><button class="g-link" id="helpBtn" title="玩法与数据说明" aria-label="玩法与数据说明"><svg><use href="#help"/></svg></button></div>
+</div></header>
+<main class="frame">
+<noscript>请启用 JavaScript 以使用互动图表和盲盒猜城。</noscript>
+<section id="game">
+  <div class="g-head"><h1>太空盲盒猜城</h1><div class="g-round">第 <b id="roundNum">01</b> 轮</div>
+    <button class="g-link" id="newRound"><svg><use href="#swap"/></svg>换一座城</button>
+  </div>
+  <div class="g-layout">
+    <div class="g-observe">
+      <div class="g-screen" id="screen">
+        <div class="g-meta"><b id="source"></b><span id="composite"></span></div>
+        <button class="g-zoom" id="zoom" aria-label="放大影像" title="放大影像"><svg><use href="#upsize"/></svg></button>
+        <div class="g-orbit">
+          <div class="g-dial"></div><div class="g-ticks"></div><span class="g-north">N</span>
+          <img id="disc" alt="匿名遥感圆盘" draggable="false" hidden>
+          <div class="g-load" id="loading" role="status">正在读取影像…</div>
+        </div>
+        <div class="g-corner">3.6 × 3.6 km</div><span class="g-layer" id="number"></span>
+      </div>
+      <div class="g-strip" id="bands" role="group" aria-label="按顺序解锁五层线索"></div>
+    </div>
+    <aside class="g-side">
+      <section class="g-panel g-evidence">
+        <div class="g-overline"><span class="g-strokes"></span>线索 <span id="step"></span></div>
+        <h2 id="clueTitle"></h2><p id="explain"></p>
+        <div id="streetRead" hidden><div id="rose" aria-label="路网方向玫瑰图"></div><p id="roadNumbers"></p></div>
+        <button class="g-secondary" id="nextClue">解锁下一条线索 <svg><use href="#arrow"/></svg></button>
+      </section>
+      <section class="g-panel g-entry" id="entry">
+        <div class="g-title"><h2>这是哪座城市？</h2><span id="attempts">已猜 0 次</span></div>
+        <form id="guessForm" autocomplete="off">
+          <label class="g-field"><svg><use href="#pin"/></svg><input id="query" name="guess" type="text" autocomplete="off" placeholder="输入城市、片区或地标" aria-label="城市、片区或地标" maxlength="48" required></label>
+          <button class="g-primary" id="submit" type="submit">猜一猜</button>
+        </form>
+        <div id="feedback" role="status" aria-live="polite"></div>
+        <div id="history"></div>
+        <div class="g-base"><span id="guidance">按 Enter 提交，可多次尝试</span><button class="g-link" id="reveal"><svg><use href="#eye"/></svg>揭晓答案</button></div>
+      </section>
+      <section class="g-panel g-finish" id="finish" hidden></section>
+      <div class="g-error" role="alert" id="error" hidden></div>
+    </aside>
+  </div>
+</section>
+<section id="explore" hidden></section>
+<footer class="g-foot"><span>Sentinel-2 L2A　·　Copernicus DEM　·　© OpenStreetMap 贡献者　·　高德地图</span><a href="/docs" target="_blank" rel="noopener">接口文档 ↗</a></footer>
+</main>
+<dialog id="how" class="g-modal" aria-labelledby="howTitle">
+  <button class="g-close" aria-label="关闭">×</button><h2 id="howTitle">怎么玩盲盒猜城</h2>
+  <p>先看水系。你可以直接猜，也可以依次翻开红外植被、地形起伏、路网肌理和真彩影像。点圆盘可放大，已解锁的图层可以回看。</p>
+  <p>输入城市、片区或地标。遇到同城的两个片区时，再选一个。猜错后，箭头指向从你所猜地点出发的目标方向。第 2 次和第 4 次猜错会得到额外提示。</p>
+  <p>切换到对比或星系页将结束本轮。仅在配置自己的高德密钥后，库外地名才会发送给高德查询，请勿输入私人地址。</p>
+  <h3>读图与数据边界</h3>
+  <p>每张圆盘取自边长 3.6 km 的本地 UTM 正方形窗口，朝上为格网北。统计覆盖完整方窗，水体与硬化地表来自光谱指数估计。采集日期、云影和道路收录完整度会影响对比。</p>
+  <p>双胞胎按八维马氏距离匹配。基因星系可查看 PCA、聚类、Mantel 检验和尺度敏感性。结论限于本次选取的片区。</p>
+</dialog>
+<dialog id="prize" class="g-modal" aria-labelledby="resultTitle"><button class="g-close" aria-label="关闭">×</button><div id="winner"></div></dialog>
+<dialog id="lightbox" class="g-modal" aria-label="放大预览"><button class="g-close" aria-label="关闭">×</button><img alt="" id="preview"><div id="caption"></div></dialog>
+</body></html>

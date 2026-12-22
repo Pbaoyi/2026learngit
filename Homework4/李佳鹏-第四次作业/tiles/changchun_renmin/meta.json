@@ -1,0 +1,142 @@
+{
+  "id": "changchun_renmin",
+  "group": "礼制/规划正交棋盘系",
+  "city": "长春",
+  "district": "人民广场",
+  "name": "长春 · 人民广场",
+  "lon": 125.31812,
+  "lat": 43.88551,
+  "epsg": 32651,
+  "aliases": [
+    "人民广场",
+    "长春人民广场",
+    "北国春城",
+    "长春",
+    "长春市"
+  ],
+  "poi": "长春人民广场",
+  "fact": "注意人民大街与人民广场环路的衔接，局部放射路口可以嵌入较大的方格网。",
+  "anchor": "人民广场站",
+  "source": "https://mapcarta.com/zh/N6520150650",
+  "date_window": "2025-04-01/2025-10-31",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    684412.2799393755,
+    4859968.881608089,
+    688012.2799393755,
+    4863568.881608089
+  ],
+  "s2": {
+    "id": "S2B_MSIL2A_20250817T022539_R046_T51TXJ_20250817T040612",
+    "date": "2025-08-17",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.001852,
+    "epsg": 32651,
+    "target_epsg": 32651,
+    "width_m": 3600,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 100.0
+  },
+  "s2_date": "2025-08-17",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N43_00_E125_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32651,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "overpass",
+    "host": "overpass.openstreetmap.fr",
+    "cache_key": "d159c721194b0e01",
+    "timestamp": "2026-12-19T10:10:51Z",
+    "epsg": 32651,
+    "width_m": 3600,
+    "nodes": 998,
+    "dead_ends": 8,
+    "clipped_segments": 1803,
+    "length_m": 200934.65465485086,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 100.0,
+    "water_area_m2": 247000,
+    "water_perimeter_m": 56660
+  },
+  "reused_png": [],
+  "gcj": [
+    125.32462248618782,
+    43.887913036107015
+  ],
+  "raw_dna": {
+    "ndvi": 0.2422427386045456,
+    "water_pct": 1.9058641975308641,
+    "water_lsi": 32.16052735705844,
+    "built_pct": 61.85648148148148,
+    "slope_deg": 3.193636655807495,
+    "grid_order": 0.20808696968900253,
+    "road_density": 15.504217180158246,
+    "dead_end_pct": 0.8016032064128257,
+    "entropy": 3.1263051344320165,
+    "elev_std": 9.070043563842773
+  },
+  "rose": [
+    10.043727408849087,
+    0.2977171225750989,
+    2.5546749338455466,
+    1.8268271513037937,
+    1.399806697820092,
+    1.5630833616079427,
+    3.581516681102661,
+    1.6234775030722972,
+    0.6432166525372698,
+    11.231533308989967,
+    0.3905828490260385,
+    4.933802533781103,
+    0.9497793322063696,
+    1.237516422963463,
+    1.9893944972126067,
+    3.846465335392963,
+    1.193107269323914,
+    0.6937709383897809,
+    10.043727408849087,
+    0.2977171225750989,
+    2.5546749338455466,
+    1.8268271513037937,
+    1.399806697820092,
+    1.5630833616079427,
+    3.581516681102661,
+    1.6234775030722972,
+    0.6432166525372698,
+    11.231533308989967,
+    0.3905828490260385,
+    4.933802533781103,
+    0.9497793322063696,
+    1.237516422963463,
+    1.9893944972126067,
+    3.846465335392963,
+    1.193107269323914,
+    0.6937709383897809
+  ],
+  "tiles": {
+    "water": "tiles/changchun_renmin/water.png",
+    "veg": "tiles/changchun_renmin/veg.png",
+    "dem": "tiles/changchun_renmin/dem.png",
+    "streets": "tiles/changchun_renmin/streets.png",
+    "truecolor": "tiles/changchun_renmin/truecolor.png"
+  },
+  "hashes": {
+    "water": "ca37448a4b7cf75ecb7adaeeb233f67842621f00297614c9767ce6dabf0c4556",
+    "veg": "7096a04a79ad4e79e8ed4a3b626d0457a61d68c29777271bef6ccd74d5ab83e7",
+    "dem": "869656f683128b75f1e04cdb9df62a763863c7ca7307ad69eab51563af0a4217",
+    "streets": "44736d2a9bfc0564a6b69781cd3467f2e5578f0a6ba1511bcf92734a3fc13b51",
+    "truecolor": "e1cb97c09b6c5f7921f774aa7eb48df2a3a002e7af248f7c4d03ad7233548aea"
+  }
+}

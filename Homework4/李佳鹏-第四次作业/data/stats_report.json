@@ -1,0 +1,3508 @@
+{
+  "version": 3,
+  "n": 40,
+  "distinct_cities": 36,
+  "ids": [
+    "suzhou_gusu",
+    "suzhou_sip",
+    "xian_wall",
+    "xian_gaoxin",
+    "beijing_hutong",
+    "beijing_guomao",
+    "shanghai_yuyuan",
+    "shanghai_ljz",
+    "taiyuan_yingze",
+    "jinan_quancheng",
+    "zhengzhou_erqi",
+    "changchun_renmin",
+    "hohhot_dazhao",
+    "luoyang_shizi",
+    "kaifeng_gulou",
+    "tekesi_bagua",
+    "harbin_sophia",
+    "dalian_zhongshan",
+    "chengdu_tianfu",
+    "tianjin_wudadao",
+    "hangzhou_hubin",
+    "shaoxing_luxun",
+    "nanjing_fuzimiao",
+    "wuhan_jianghan",
+    "changsha_wuyi",
+    "nanchang_tengwang",
+    "yangzhou_dongguan",
+    "wuxi_nanchang",
+    "chongqing_yz",
+    "qingdao_old",
+    "xiamen_lujiang",
+    "fuzhou_sanfang",
+    "guangzhou_yuexiu",
+    "shenzhen_futian",
+    "lanzhou_zhongshan",
+    "guiyang_jiaxiu",
+    "kunming_cuihu",
+    "guilin_liangjiang",
+    "lhasa_barkhor",
+    "lijiang_dayan"
+  ],
+  "keys": [
+    "ndvi",
+    "water_pct",
+    "water_lsi",
+    "built_pct",
+    "slope_deg",
+    "grid_order",
+    "road_density",
+    "dead_end_pct"
+  ],
+  "z_ddof": 1,
+  "mean": [
+    0.2226398785947822,
+    9.669003946364867,
+    17.572259596244965,
+    58.062619635584994,
+    3.7319169372320173,
+    0.23298804473688217,
+    11.626283544484714,
+    8.894248482569783
+  ],
+  "sd": [
+    0.09022680721244213,
+    11.24265746051516,
+    9.44755571157378,
+    10.770591548152886,
+    1.9693288481582591,
+    0.1693178730963978,
+    3.1055038571046762,
+    4.925023673022919
+  ],
+  "covariance": {
+    "rank": 8,
+    "condition_number": 48.02591702716113,
+    "ridge": 0.0,
+    "ridge_threshold": 1000000.0,
+    "covariance": [
+      [
+        1.0000000000000002,
+        -0.7738381285314014,
+        0.2325379698214951,
+        -0.03298675957052486,
+        0.012331647478247476,
+        0.35202545090504045,
+        0.05313206859245673,
+        0.03188058001575459
+      ],
+      [
+        -0.7738381285314014,
+        0.9999999999999998,
+        -0.4103181114064243,
+        -0.421746222350901,
+        0.00833310831330095,
+        -0.3440628910079183,
+        -0.18583090292743523,
+        -0.022135559616561114
+      ],
+      [
+        0.2325379698214951,
+        -0.4103181114064243,
+        1.0,
+        -0.08006674118988343,
+        -0.23425215042387137,
+        0.2392289557775458,
+        0.20932754524351346,
+        -0.04067383569263836
+      ],
+      [
+        -0.03298675957052486,
+        -0.421746222350901,
+        -0.08006674118988343,
+        0.9999999999999998,
+        0.20830160815813445,
+        -0.06881905064601246,
+        -0.0798523077177801,
+        -0.013606021726582469
+      ],
+      [
+        0.012331647478247476,
+        0.00833310831330095,
+        -0.23425215042387137,
+        0.20830160815813445,
+        1.0,
+        -0.3414922230893598,
+        -0.03859872385338695,
+        0.3100641638340613
+      ],
+      [
+        0.35202545090504045,
+        -0.3440628910079183,
+        0.2392289557775458,
+        -0.06881905064601246,
+        -0.3414922230893598,
+        1.0000000000000002,
+        0.04585153762691118,
+        -0.054292508708219694
+      ],
+      [
+        0.05313206859245673,
+        -0.18583090292743523,
+        0.20932754524351346,
+        -0.0798523077177801,
+        -0.03859872385338695,
+        0.04585153762691118,
+        0.9999999999999998,
+        -0.43989363777477636
+      ],
+      [
+        0.03188058001575459,
+        -0.022135559616561114,
+        -0.04067383569263836,
+        -0.013606021726582469,
+        0.3100641638340613,
+        -0.054292508708219694,
+        -0.43989363777477636,
+        0.9999999999999998
+      ]
+    ],
+    "precision": [
+      [
+        6.584973459144935,
+        7.557417992327753,
+        1.4275844493169927,
+        3.827561711933287,
+        -0.8946251038264104,
+        -0.11525530144458837,
+        1.464426597291723,
+        0.9828237548341775
+      ],
+      [
+        7.5574179923277525,
+        10.635408418981422,
+        2.3253019739682443,
+        5.332424496898134,
+        -0.9376336545493412,
+        0.46989673832588363,
+        2.066193692733039,
+        1.3867618097547134
+      ],
+      [
+        1.4275844493169916,
+        2.3253019739682435,
+        1.709140345107165,
+        1.1605190204050018,
+        0.08608543681884445,
+        -0.001956995473622957,
+        0.1524306221014271,
+        0.13152198246902522
+      ],
+      [
+        3.8275617119332863,
+        5.332424496898133,
+        1.160519020405002,
+        3.744645968451656,
+        -0.7508629508678685,
+        0.20331372883277982,
+        1.1829484541087727,
+        0.8583894114745512
+      ],
+      [
+        -0.8946251038264103,
+        -0.9376336545493409,
+        0.08608543681884448,
+        -0.7508629508678685,
+        1.5238649026088456,
+        0.4259832101086258,
+        -0.44961389140355523,
+        -0.6460992011253162
+      ],
+      [
+        -0.11525530144458883,
+        0.4698967383258832,
+        -0.0019569954736230063,
+        0.20331372883277954,
+        0.4259832101086259,
+        1.3586689167866028,
+        0.05698221964012715,
+        -0.016487942343229204
+      ],
+      [
+        1.4644265972917223,
+        2.066193692733038,
+        0.1524306221014271,
+        1.1829484541087725,
+        -0.4496138914035553,
+        0.056982219640127216,
+        1.761720314531786,
+        0.9388171656419657
+      ],
+      [
+        0.9828237548341774,
+        1.3867618097547132,
+        0.13152198246902516,
+        0.8583894114745513,
+        -0.6460992011253163,
+        -0.016487942343229166,
+        0.9388171656419659,
+        1.628809260840902
+      ]
+    ]
+  },
+  "rankings": {
+    "exclude_same_city": true,
+    "hits": 74,
+    "total": 120,
+    "overlap_rate": 0.6166666666666667,
+    "same_first": 26,
+    "same_set": 6,
+    "by_window": {
+      "suzhou_gusu": {
+        "mahalanobis": [
+          "luoyang_shizi",
+          "kaifeng_gulou",
+          "zhengzhou_erqi"
+        ],
+        "euclidean": [
+          "yangzhou_dongguan",
+          "kaifeng_gulou",
+          "luoyang_shizi"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "suzhou_sip": {
+        "mahalanobis": [
+          "changsha_wuyi",
+          "kaifeng_gulou",
+          "shaoxing_luxun"
+        ],
+        "euclidean": [
+          "changsha_wuyi",
+          "hangzhou_hubin",
+          "kaifeng_gulou"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "xian_wall": {
+        "mahalanobis": [
+          "taiyuan_yingze",
+          "suzhou_gusu",
+          "chengdu_tianfu"
+        ],
+        "euclidean": [
+          "taiyuan_yingze",
+          "suzhou_gusu",
+          "beijing_guomao"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "xian_gaoxin": {
+        "mahalanobis": [
+          "shenzhen_futian",
+          "hangzhou_hubin",
+          "guangzhou_yuexiu"
+        ],
+        "euclidean": [
+          "shenzhen_futian",
+          "hangzhou_hubin",
+          "beijing_guomao"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "beijing_hutong": {
+        "mahalanobis": [
+          "suzhou_gusu",
+          "hangzhou_hubin",
+          "yangzhou_dongguan"
+        ],
+        "euclidean": [
+          "suzhou_gusu",
+          "yangzhou_dongguan",
+          "fuzhou_sanfang"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "beijing_guomao": {
+        "mahalanobis": [
+          "fuzhou_sanfang",
+          "shenzhen_futian",
+          "hangzhou_hubin"
+        ],
+        "euclidean": [
+          "fuzhou_sanfang",
+          "shenzhen_futian",
+          "xian_wall"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "shanghai_yuyuan": {
+        "mahalanobis": [
+          "harbin_sophia",
+          "chengdu_tianfu",
+          "nanjing_fuzimiao"
+        ],
+        "euclidean": [
+          "harbin_sophia",
+          "tianjin_wudadao",
+          "changsha_wuyi"
+        ],
+        "overlap": 1,
+        "same_first": true,
+        "same_set": false
+      },
+      "shanghai_ljz": {
+        "mahalanobis": [
+          "harbin_sophia",
+          "nanchang_tengwang",
+          "zhengzhou_erqi"
+        ],
+        "euclidean": [
+          "harbin_sophia",
+          "changsha_wuyi",
+          "tianjin_wudadao"
+        ],
+        "overlap": 1,
+        "same_first": true,
+        "same_set": false
+      },
+      "taiyuan_yingze": {
+        "mahalanobis": [
+          "luoyang_shizi",
+          "chengdu_tianfu",
+          "xian_wall"
+        ],
+        "euclidean": [
+          "chengdu_tianfu",
+          "luoyang_shizi",
+          "xian_wall"
+        ],
+        "overlap": 3,
+        "same_first": false,
+        "same_set": true
+      },
+      "jinan_quancheng": {
+        "mahalanobis": [
+          "wuhan_jianghan",
+          "kunming_cuihu",
+          "nanjing_fuzimiao"
+        ],
+        "euclidean": [
+          "nanjing_fuzimiao",
+          "fuzhou_sanfang",
+          "wuxi_nanchang"
+        ],
+        "overlap": 1,
+        "same_first": false,
+        "same_set": false
+      },
+      "zhengzhou_erqi": {
+        "mahalanobis": [
+          "wuxi_nanchang",
+          "guangzhou_yuexiu",
+          "kaifeng_gulou"
+        ],
+        "euclidean": [
+          "wuxi_nanchang",
+          "nanjing_fuzimiao",
+          "chengdu_tianfu"
+        ],
+        "overlap": 1,
+        "same_first": true,
+        "same_set": false
+      },
+      "changchun_renmin": {
+        "mahalanobis": [
+          "harbin_sophia",
+          "dalian_zhongshan",
+          "tianjin_wudadao"
+        ],
+        "euclidean": [
+          "tianjin_wudadao",
+          "harbin_sophia",
+          "wuxi_nanchang"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "hohhot_dazhao": {
+        "mahalanobis": [
+          "kunming_cuihu",
+          "zhengzhou_erqi",
+          "lijiang_dayan"
+        ],
+        "euclidean": [
+          "kunming_cuihu",
+          "lijiang_dayan",
+          "zhengzhou_erqi"
+        ],
+        "overlap": 3,
+        "same_first": true,
+        "same_set": true
+      },
+      "luoyang_shizi": {
+        "mahalanobis": [
+          "kaifeng_gulou",
+          "chengdu_tianfu",
+          "suzhou_gusu"
+        ],
+        "euclidean": [
+          "kaifeng_gulou",
+          "chengdu_tianfu",
+          "suzhou_gusu"
+        ],
+        "overlap": 3,
+        "same_first": true,
+        "same_set": true
+      },
+      "kaifeng_gulou": {
+        "mahalanobis": [
+          "luoyang_shizi",
+          "zhengzhou_erqi",
+          "chengdu_tianfu"
+        ],
+        "euclidean": [
+          "luoyang_shizi",
+          "zhengzhou_erqi",
+          "yangzhou_dongguan"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "tekesi_bagua": {
+        "mahalanobis": [
+          "yangzhou_dongguan",
+          "wuxi_nanchang",
+          "guilin_liangjiang"
+        ],
+        "euclidean": [
+          "yangzhou_dongguan",
+          "shaoxing_luxun",
+          "kaifeng_gulou"
+        ],
+        "overlap": 1,
+        "same_first": true,
+        "same_set": false
+      },
+      "harbin_sophia": {
+        "mahalanobis": [
+          "changchun_renmin",
+          "shanghai_ljz",
+          "tianjin_wudadao"
+        ],
+        "euclidean": [
+          "tianjin_wudadao",
+          "shanghai_yuyuan",
+          "changchun_renmin"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "dalian_zhongshan": {
+        "mahalanobis": [
+          "nanjing_fuzimiao",
+          "harbin_sophia",
+          "changchun_renmin"
+        ],
+        "euclidean": [
+          "nanjing_fuzimiao",
+          "tianjin_wudadao",
+          "harbin_sophia"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "chengdu_tianfu": {
+        "mahalanobis": [
+          "zhengzhou_erqi",
+          "luoyang_shizi",
+          "kaifeng_gulou"
+        ],
+        "euclidean": [
+          "zhengzhou_erqi",
+          "guangzhou_yuexiu",
+          "kaifeng_gulou"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "tianjin_wudadao": {
+        "mahalanobis": [
+          "wuxi_nanchang",
+          "harbin_sophia",
+          "zhengzhou_erqi"
+        ],
+        "euclidean": [
+          "harbin_sophia",
+          "changchun_renmin",
+          "wuxi_nanchang"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "hangzhou_hubin": {
+        "mahalanobis": [
+          "xian_gaoxin",
+          "guangzhou_yuexiu",
+          "shenzhen_futian"
+        ],
+        "euclidean": [
+          "changsha_wuyi",
+          "wuxi_nanchang",
+          "nanjing_fuzimiao"
+        ],
+        "overlap": 0,
+        "same_first": false,
+        "same_set": false
+      },
+      "shaoxing_luxun": {
+        "mahalanobis": [
+          "fuzhou_sanfang",
+          "nanjing_fuzimiao",
+          "guilin_liangjiang"
+        ],
+        "euclidean": [
+          "nanjing_fuzimiao",
+          "fuzhou_sanfang",
+          "wuxi_nanchang"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "nanjing_fuzimiao": {
+        "mahalanobis": [
+          "lijiang_dayan",
+          "wuxi_nanchang",
+          "dalian_zhongshan"
+        ],
+        "euclidean": [
+          "wuxi_nanchang",
+          "zhengzhou_erqi",
+          "shaoxing_luxun"
+        ],
+        "overlap": 1,
+        "same_first": false,
+        "same_set": false
+      },
+      "wuhan_jianghan": {
+        "mahalanobis": [
+          "qingdao_old",
+          "nanchang_tengwang",
+          "kunming_cuihu"
+        ],
+        "euclidean": [
+          "qingdao_old",
+          "changsha_wuyi",
+          "nanchang_tengwang"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "changsha_wuyi": {
+        "mahalanobis": [
+          "shanghai_yuyuan",
+          "nanjing_fuzimiao",
+          "qingdao_old"
+        ],
+        "euclidean": [
+          "hangzhou_hubin",
+          "wuhan_jianghan",
+          "guangzhou_yuexiu"
+        ],
+        "overlap": 0,
+        "same_first": false,
+        "same_set": false
+      },
+      "nanchang_tengwang": {
+        "mahalanobis": [
+          "xiamen_lujiang",
+          "shanghai_ljz",
+          "wuhan_jianghan"
+        ],
+        "euclidean": [
+          "xiamen_lujiang",
+          "wuhan_jianghan",
+          "qingdao_old"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "yangzhou_dongguan": {
+        "mahalanobis": [
+          "suzhou_gusu",
+          "wuxi_nanchang",
+          "zhengzhou_erqi"
+        ],
+        "euclidean": [
+          "suzhou_gusu",
+          "kaifeng_gulou",
+          "shaoxing_luxun"
+        ],
+        "overlap": 1,
+        "same_first": true,
+        "same_set": false
+      },
+      "wuxi_nanchang": {
+        "mahalanobis": [
+          "zhengzhou_erqi",
+          "tianjin_wudadao",
+          "nanjing_fuzimiao"
+        ],
+        "euclidean": [
+          "nanjing_fuzimiao",
+          "zhengzhou_erqi",
+          "tianjin_wudadao"
+        ],
+        "overlap": 3,
+        "same_first": false,
+        "same_set": true
+      },
+      "chongqing_yz": {
+        "mahalanobis": [
+          "shanghai_ljz",
+          "nanchang_tengwang",
+          "qingdao_old"
+        ],
+        "euclidean": [
+          "qingdao_old",
+          "nanchang_tengwang",
+          "wuhan_jianghan"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "qingdao_old": {
+        "mahalanobis": [
+          "hangzhou_hubin",
+          "nanjing_fuzimiao",
+          "wuhan_jianghan"
+        ],
+        "euclidean": [
+          "wuhan_jianghan",
+          "changsha_wuyi",
+          "nanchang_tengwang"
+        ],
+        "overlap": 1,
+        "same_first": false,
+        "same_set": false
+      },
+      "xiamen_lujiang": {
+        "mahalanobis": [
+          "nanchang_tengwang",
+          "qingdao_old",
+          "wuhan_jianghan"
+        ],
+        "euclidean": [
+          "nanchang_tengwang",
+          "qingdao_old",
+          "wuhan_jianghan"
+        ],
+        "overlap": 3,
+        "same_first": true,
+        "same_set": true
+      },
+      "fuzhou_sanfang": {
+        "mahalanobis": [
+          "beijing_guomao",
+          "shaoxing_luxun",
+          "wuxi_nanchang"
+        ],
+        "euclidean": [
+          "shaoxing_luxun",
+          "nanjing_fuzimiao",
+          "wuxi_nanchang"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "guangzhou_yuexiu": {
+        "mahalanobis": [
+          "zhengzhou_erqi",
+          "chengdu_tianfu",
+          "hangzhou_hubin"
+        ],
+        "euclidean": [
+          "zhengzhou_erqi",
+          "chengdu_tianfu",
+          "changsha_wuyi"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "shenzhen_futian": {
+        "mahalanobis": [
+          "xian_gaoxin",
+          "hangzhou_hubin",
+          "beijing_guomao"
+        ],
+        "euclidean": [
+          "xian_gaoxin",
+          "hangzhou_hubin",
+          "fuzhou_sanfang"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "lanzhou_zhongshan": {
+        "mahalanobis": [
+          "guiyang_jiaxiu",
+          "chongqing_yz",
+          "guilin_liangjiang"
+        ],
+        "euclidean": [
+          "guiyang_jiaxiu",
+          "guilin_liangjiang",
+          "kunming_cuihu"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "guiyang_jiaxiu": {
+        "mahalanobis": [
+          "guilin_liangjiang",
+          "lijiang_dayan",
+          "guangzhou_yuexiu"
+        ],
+        "euclidean": [
+          "guilin_liangjiang",
+          "lijiang_dayan",
+          "kunming_cuihu"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "kunming_cuihu": {
+        "mahalanobis": [
+          "lijiang_dayan",
+          "hohhot_dazhao",
+          "nanjing_fuzimiao"
+        ],
+        "euclidean": [
+          "lijiang_dayan",
+          "hohhot_dazhao",
+          "guilin_liangjiang"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "guilin_liangjiang": {
+        "mahalanobis": [
+          "lijiang_dayan",
+          "guiyang_jiaxiu",
+          "guangzhou_yuexiu"
+        ],
+        "euclidean": [
+          "lijiang_dayan",
+          "guiyang_jiaxiu",
+          "kunming_cuihu"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "lhasa_barkhor": {
+        "mahalanobis": [
+          "hohhot_dazhao",
+          "dalian_zhongshan",
+          "shaoxing_luxun"
+        ],
+        "euclidean": [
+          "hohhot_dazhao",
+          "fuzhou_sanfang",
+          "shaoxing_luxun"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "lijiang_dayan": {
+        "mahalanobis": [
+          "guilin_liangjiang",
+          "kunming_cuihu",
+          "nanjing_fuzimiao"
+        ],
+        "euclidean": [
+          "guilin_liangjiang",
+          "kunming_cuihu",
+          "nanjing_fuzimiao"
+        ],
+        "overlap": 3,
+        "same_first": true,
+        "same_set": true
+      }
+    }
+  },
+  "rankings_including_same_city": {
+    "exclude_same_city": false,
+    "hits": 75,
+    "total": 120,
+    "overlap_rate": 0.625,
+    "same_first": 26,
+    "same_set": 6,
+    "by_window": {
+      "suzhou_gusu": {
+        "mahalanobis": [
+          "luoyang_shizi",
+          "kaifeng_gulou",
+          "zhengzhou_erqi"
+        ],
+        "euclidean": [
+          "yangzhou_dongguan",
+          "kaifeng_gulou",
+          "luoyang_shizi"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "suzhou_sip": {
+        "mahalanobis": [
+          "changsha_wuyi",
+          "kaifeng_gulou",
+          "shaoxing_luxun"
+        ],
+        "euclidean": [
+          "changsha_wuyi",
+          "hangzhou_hubin",
+          "kaifeng_gulou"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "xian_wall": {
+        "mahalanobis": [
+          "taiyuan_yingze",
+          "suzhou_gusu",
+          "chengdu_tianfu"
+        ],
+        "euclidean": [
+          "taiyuan_yingze",
+          "suzhou_gusu",
+          "beijing_guomao"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "xian_gaoxin": {
+        "mahalanobis": [
+          "shenzhen_futian",
+          "hangzhou_hubin",
+          "guangzhou_yuexiu"
+        ],
+        "euclidean": [
+          "shenzhen_futian",
+          "hangzhou_hubin",
+          "beijing_guomao"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "beijing_hutong": {
+        "mahalanobis": [
+          "suzhou_gusu",
+          "beijing_guomao",
+          "hangzhou_hubin"
+        ],
+        "euclidean": [
+          "suzhou_gusu",
+          "yangzhou_dongguan",
+          "fuzhou_sanfang"
+        ],
+        "overlap": 1,
+        "same_first": true,
+        "same_set": false
+      },
+      "beijing_guomao": {
+        "mahalanobis": [
+          "fuzhou_sanfang",
+          "shenzhen_futian",
+          "hangzhou_hubin"
+        ],
+        "euclidean": [
+          "fuzhou_sanfang",
+          "shenzhen_futian",
+          "xian_wall"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "shanghai_yuyuan": {
+        "mahalanobis": [
+          "shanghai_ljz",
+          "harbin_sophia",
+          "chengdu_tianfu"
+        ],
+        "euclidean": [
+          "shanghai_ljz",
+          "harbin_sophia",
+          "tianjin_wudadao"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "shanghai_ljz": {
+        "mahalanobis": [
+          "shanghai_yuyuan",
+          "harbin_sophia",
+          "nanchang_tengwang"
+        ],
+        "euclidean": [
+          "shanghai_yuyuan",
+          "harbin_sophia",
+          "changsha_wuyi"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "taiyuan_yingze": {
+        "mahalanobis": [
+          "luoyang_shizi",
+          "chengdu_tianfu",
+          "xian_wall"
+        ],
+        "euclidean": [
+          "chengdu_tianfu",
+          "luoyang_shizi",
+          "xian_wall"
+        ],
+        "overlap": 3,
+        "same_first": false,
+        "same_set": true
+      },
+      "jinan_quancheng": {
+        "mahalanobis": [
+          "wuhan_jianghan",
+          "kunming_cuihu",
+          "nanjing_fuzimiao"
+        ],
+        "euclidean": [
+          "nanjing_fuzimiao",
+          "fuzhou_sanfang",
+          "wuxi_nanchang"
+        ],
+        "overlap": 1,
+        "same_first": false,
+        "same_set": false
+      },
+      "zhengzhou_erqi": {
+        "mahalanobis": [
+          "wuxi_nanchang",
+          "guangzhou_yuexiu",
+          "kaifeng_gulou"
+        ],
+        "euclidean": [
+          "wuxi_nanchang",
+          "nanjing_fuzimiao",
+          "chengdu_tianfu"
+        ],
+        "overlap": 1,
+        "same_first": true,
+        "same_set": false
+      },
+      "changchun_renmin": {
+        "mahalanobis": [
+          "harbin_sophia",
+          "dalian_zhongshan",
+          "tianjin_wudadao"
+        ],
+        "euclidean": [
+          "tianjin_wudadao",
+          "harbin_sophia",
+          "wuxi_nanchang"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "hohhot_dazhao": {
+        "mahalanobis": [
+          "kunming_cuihu",
+          "zhengzhou_erqi",
+          "lijiang_dayan"
+        ],
+        "euclidean": [
+          "kunming_cuihu",
+          "lijiang_dayan",
+          "zhengzhou_erqi"
+        ],
+        "overlap": 3,
+        "same_first": true,
+        "same_set": true
+      },
+      "luoyang_shizi": {
+        "mahalanobis": [
+          "kaifeng_gulou",
+          "chengdu_tianfu",
+          "suzhou_gusu"
+        ],
+        "euclidean": [
+          "kaifeng_gulou",
+          "chengdu_tianfu",
+          "suzhou_gusu"
+        ],
+        "overlap": 3,
+        "same_first": true,
+        "same_set": true
+      },
+      "kaifeng_gulou": {
+        "mahalanobis": [
+          "luoyang_shizi",
+          "zhengzhou_erqi",
+          "chengdu_tianfu"
+        ],
+        "euclidean": [
+          "luoyang_shizi",
+          "zhengzhou_erqi",
+          "yangzhou_dongguan"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "tekesi_bagua": {
+        "mahalanobis": [
+          "yangzhou_dongguan",
+          "wuxi_nanchang",
+          "guilin_liangjiang"
+        ],
+        "euclidean": [
+          "yangzhou_dongguan",
+          "shaoxing_luxun",
+          "kaifeng_gulou"
+        ],
+        "overlap": 1,
+        "same_first": true,
+        "same_set": false
+      },
+      "harbin_sophia": {
+        "mahalanobis": [
+          "changchun_renmin",
+          "shanghai_ljz",
+          "tianjin_wudadao"
+        ],
+        "euclidean": [
+          "tianjin_wudadao",
+          "shanghai_yuyuan",
+          "changchun_renmin"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "dalian_zhongshan": {
+        "mahalanobis": [
+          "nanjing_fuzimiao",
+          "harbin_sophia",
+          "changchun_renmin"
+        ],
+        "euclidean": [
+          "nanjing_fuzimiao",
+          "tianjin_wudadao",
+          "harbin_sophia"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "chengdu_tianfu": {
+        "mahalanobis": [
+          "zhengzhou_erqi",
+          "luoyang_shizi",
+          "kaifeng_gulou"
+        ],
+        "euclidean": [
+          "zhengzhou_erqi",
+          "guangzhou_yuexiu",
+          "kaifeng_gulou"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "tianjin_wudadao": {
+        "mahalanobis": [
+          "wuxi_nanchang",
+          "harbin_sophia",
+          "zhengzhou_erqi"
+        ],
+        "euclidean": [
+          "harbin_sophia",
+          "changchun_renmin",
+          "wuxi_nanchang"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "hangzhou_hubin": {
+        "mahalanobis": [
+          "xian_gaoxin",
+          "guangzhou_yuexiu",
+          "shenzhen_futian"
+        ],
+        "euclidean": [
+          "changsha_wuyi",
+          "wuxi_nanchang",
+          "nanjing_fuzimiao"
+        ],
+        "overlap": 0,
+        "same_first": false,
+        "same_set": false
+      },
+      "shaoxing_luxun": {
+        "mahalanobis": [
+          "fuzhou_sanfang",
+          "nanjing_fuzimiao",
+          "guilin_liangjiang"
+        ],
+        "euclidean": [
+          "nanjing_fuzimiao",
+          "fuzhou_sanfang",
+          "wuxi_nanchang"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "nanjing_fuzimiao": {
+        "mahalanobis": [
+          "lijiang_dayan",
+          "wuxi_nanchang",
+          "dalian_zhongshan"
+        ],
+        "euclidean": [
+          "wuxi_nanchang",
+          "zhengzhou_erqi",
+          "shaoxing_luxun"
+        ],
+        "overlap": 1,
+        "same_first": false,
+        "same_set": false
+      },
+      "wuhan_jianghan": {
+        "mahalanobis": [
+          "qingdao_old",
+          "nanchang_tengwang",
+          "kunming_cuihu"
+        ],
+        "euclidean": [
+          "qingdao_old",
+          "changsha_wuyi",
+          "nanchang_tengwang"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "changsha_wuyi": {
+        "mahalanobis": [
+          "shanghai_yuyuan",
+          "nanjing_fuzimiao",
+          "qingdao_old"
+        ],
+        "euclidean": [
+          "hangzhou_hubin",
+          "wuhan_jianghan",
+          "guangzhou_yuexiu"
+        ],
+        "overlap": 0,
+        "same_first": false,
+        "same_set": false
+      },
+      "nanchang_tengwang": {
+        "mahalanobis": [
+          "xiamen_lujiang",
+          "shanghai_ljz",
+          "wuhan_jianghan"
+        ],
+        "euclidean": [
+          "xiamen_lujiang",
+          "wuhan_jianghan",
+          "qingdao_old"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "yangzhou_dongguan": {
+        "mahalanobis": [
+          "suzhou_gusu",
+          "wuxi_nanchang",
+          "zhengzhou_erqi"
+        ],
+        "euclidean": [
+          "suzhou_gusu",
+          "kaifeng_gulou",
+          "shaoxing_luxun"
+        ],
+        "overlap": 1,
+        "same_first": true,
+        "same_set": false
+      },
+      "wuxi_nanchang": {
+        "mahalanobis": [
+          "zhengzhou_erqi",
+          "tianjin_wudadao",
+          "nanjing_fuzimiao"
+        ],
+        "euclidean": [
+          "nanjing_fuzimiao",
+          "zhengzhou_erqi",
+          "tianjin_wudadao"
+        ],
+        "overlap": 3,
+        "same_first": false,
+        "same_set": true
+      },
+      "chongqing_yz": {
+        "mahalanobis": [
+          "shanghai_ljz",
+          "nanchang_tengwang",
+          "qingdao_old"
+        ],
+        "euclidean": [
+          "qingdao_old",
+          "nanchang_tengwang",
+          "wuhan_jianghan"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "qingdao_old": {
+        "mahalanobis": [
+          "hangzhou_hubin",
+          "nanjing_fuzimiao",
+          "wuhan_jianghan"
+        ],
+        "euclidean": [
+          "wuhan_jianghan",
+          "changsha_wuyi",
+          "nanchang_tengwang"
+        ],
+        "overlap": 1,
+        "same_first": false,
+        "same_set": false
+      },
+      "xiamen_lujiang": {
+        "mahalanobis": [
+          "nanchang_tengwang",
+          "qingdao_old",
+          "wuhan_jianghan"
+        ],
+        "euclidean": [
+          "nanchang_tengwang",
+          "qingdao_old",
+          "wuhan_jianghan"
+        ],
+        "overlap": 3,
+        "same_first": true,
+        "same_set": true
+      },
+      "fuzhou_sanfang": {
+        "mahalanobis": [
+          "beijing_guomao",
+          "shaoxing_luxun",
+          "wuxi_nanchang"
+        ],
+        "euclidean": [
+          "shaoxing_luxun",
+          "nanjing_fuzimiao",
+          "wuxi_nanchang"
+        ],
+        "overlap": 2,
+        "same_first": false,
+        "same_set": false
+      },
+      "guangzhou_yuexiu": {
+        "mahalanobis": [
+          "zhengzhou_erqi",
+          "chengdu_tianfu",
+          "hangzhou_hubin"
+        ],
+        "euclidean": [
+          "zhengzhou_erqi",
+          "chengdu_tianfu",
+          "changsha_wuyi"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "shenzhen_futian": {
+        "mahalanobis": [
+          "xian_gaoxin",
+          "hangzhou_hubin",
+          "beijing_guomao"
+        ],
+        "euclidean": [
+          "xian_gaoxin",
+          "hangzhou_hubin",
+          "fuzhou_sanfang"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "lanzhou_zhongshan": {
+        "mahalanobis": [
+          "guiyang_jiaxiu",
+          "chongqing_yz",
+          "guilin_liangjiang"
+        ],
+        "euclidean": [
+          "guiyang_jiaxiu",
+          "guilin_liangjiang",
+          "kunming_cuihu"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "guiyang_jiaxiu": {
+        "mahalanobis": [
+          "guilin_liangjiang",
+          "lijiang_dayan",
+          "guangzhou_yuexiu"
+        ],
+        "euclidean": [
+          "guilin_liangjiang",
+          "lijiang_dayan",
+          "kunming_cuihu"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "kunming_cuihu": {
+        "mahalanobis": [
+          "lijiang_dayan",
+          "hohhot_dazhao",
+          "nanjing_fuzimiao"
+        ],
+        "euclidean": [
+          "lijiang_dayan",
+          "hohhot_dazhao",
+          "guilin_liangjiang"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "guilin_liangjiang": {
+        "mahalanobis": [
+          "lijiang_dayan",
+          "guiyang_jiaxiu",
+          "guangzhou_yuexiu"
+        ],
+        "euclidean": [
+          "lijiang_dayan",
+          "guiyang_jiaxiu",
+          "kunming_cuihu"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "lhasa_barkhor": {
+        "mahalanobis": [
+          "hohhot_dazhao",
+          "dalian_zhongshan",
+          "shaoxing_luxun"
+        ],
+        "euclidean": [
+          "hohhot_dazhao",
+          "fuzhou_sanfang",
+          "shaoxing_luxun"
+        ],
+        "overlap": 2,
+        "same_first": true,
+        "same_set": false
+      },
+      "lijiang_dayan": {
+        "mahalanobis": [
+          "guilin_liangjiang",
+          "kunming_cuihu",
+          "nanjing_fuzimiao"
+        ],
+        "euclidean": [
+          "guilin_liangjiang",
+          "kunming_cuihu",
+          "nanjing_fuzimiao"
+        ],
+        "overlap": 3,
+        "same_first": true,
+        "same_set": true
+      }
+    }
+  },
+  "pca": {
+    "eigenvalues": [
+      2.34576199644561,
+      1.658315950624093,
+      1.2646849970453988,
+      0.9374832651212227,
+      0.7861283667933578,
+      0.5666655385374728,
+      0.39211621639641503,
+      0.048843669036428006
+    ],
+    "variance_ratio": [
+      0.2932202495557013,
+      0.20728949382801168,
+      0.15808562463067488,
+      0.11718540814015287,
+      0.09826604584916976,
+      0.07083319231718412,
+      0.04901452704955189,
+      0.0061054586295535025
+    ],
+    "coefficients": [
+      [
+        -0.502416418500877,
+        0.24662066339129016,
+        -0.10884973520476618,
+        -0.22440961026478998,
+        -0.42386146724869583,
+        -0.39729263156040234,
+        -0.018824784279052605,
+        0.5354378598514387
+      ],
+      [
+        0.5672336811438592,
+        -0.3173531164652864,
+        -0.15516960989149667,
+        -0.03550566492579925,
+        -0.012685854916682213,
+        0.12651348936658424,
+        -0.18076868230236487,
+        0.7094721840650593
+      ],
+      [
+        -0.3974642304475613,
+        -0.13233099913432084,
+        -0.10057504055910302,
+        -0.25904643040927494,
+        0.7800273510897666,
+        -0.014531434777114079,
+        -0.3391075638764057,
+        0.15376127395608252
+      ],
+      [
+        -0.07982195752459524,
+        0.4109701382548752,
+        0.4846887022269917,
+        0.6049072467588246,
+        0.24458582842313611,
+        0.12955234180660127,
+        0.056514429906892566,
+        0.37960001026235124
+      ],
+      [
+        0.19265180147496377,
+        0.5002403107315747,
+        0.3001120338194627,
+        -0.46366296475223334,
+        -0.1416133241212155,
+        0.31276722756894443,
+        -0.5320179543740392,
+        -0.0816918673760255
+      ],
+      [
+        -0.40415186572421485,
+        -0.11975442423692442,
+        -0.3594731725010211,
+        0.2879172208169512,
+        -0.2696936149114861,
+        0.694103054905739,
+        -0.23538848054695236,
+        0.01677575598015235
+      ],
+      [
+        -0.21455963640546133,
+        -0.35961877969112005,
+        0.5309594525540505,
+        -0.40455715634995787,
+        -0.06198459812013567,
+        0.3819332512360355,
+        0.4538035274149573,
+        0.15297490778053585
+      ],
+      [
+        0.12241343575788859,
+        0.5080847790255301,
+        -0.4667220967710041,
+        -0.23198206958750234,
+        0.23512668894973532,
+        0.2892793324478508,
+        0.5517173264315923,
+        0.10890597559978218
+      ]
+    ],
+    "loadings": [
+      [
+        -0.7694949895135158,
+        0.3175872806683962,
+        -0.12241046851499632,
+        -0.2172817314973105,
+        -0.3758120239133345,
+        -0.29907073046361987,
+        -0.011787926243883126,
+        0.11833500024804848
+      ],
+      [
+        0.8687683352902706,
+        -0.408673433458174,
+        -0.17450097246792026,
+        -0.03437790540226001,
+        -0.011247771216985841,
+        0.09523580019533609,
+        -0.11319587319549668,
+        0.156797636798818
+      ],
+      [
+        -0.6087514710463426,
+        -0.1704100604762427,
+        -0.1131048946751639,
+        -0.25081838906591664,
+        0.691602516793072,
+        -0.010938855816195081,
+        -0.21234638827527283,
+        0.03398217002582095
+      ],
+      [
+        -0.12225435735482339,
+        0.5292293307848192,
+        0.545072259587212,
+        0.5856936956306926,
+        0.2168592861173822,
+        0.09752336293073727,
+        0.03538887466555763,
+        0.08389389446801153
+      ],
+      [
+        0.29506319956277144,
+        0.6441875460933705,
+        0.33750063422497206,
+        -0.44893572825899936,
+        -0.12555986817235928,
+        0.23544238121593294,
+        -0.3331453000266929,
+        -0.018054395983294322
+      ],
+      [
+        -0.6189941734095213,
+        -0.15421449856807695,
+        -0.4042571107926345,
+        0.2787721621778344,
+        -0.23912082387267508,
+        0.5225012777920829,
+        -0.14739834498049487,
+        0.0037075433713696054
+      ],
+      [
+        -0.32861697804080825,
+        -0.46310130201127103,
+        0.5971075191624478,
+        -0.391707286143525,
+        -0.05495794987496479,
+        0.28750862050191384,
+        0.28416806434983116,
+        0.03380837835258329
+      ],
+      [
+        0.1874869570263964,
+        0.654289308530908,
+        -0.5248673359155628,
+        -0.22461366826860327,
+        0.2084724460182998,
+        0.21776135369893912,
+        0.34548088599798327,
+        0.024068878232088205
+      ]
+    ],
+    "scores": [
+      [
+        -0.9038224320312097,
+        0.4030312617157406,
+        -1.0309696034278515,
+        0.9807966322067709,
+        -0.37740736581777107,
+        0.5871032611941344,
+        0.4692056810344167,
+        -0.1840052463078171
+      ],
+      [
+        1.381800497821779,
+        -1.2216166002747877,
+        -1.2090051457736173,
+        1.2556612467063468,
+        -1.157497874417107,
+        0.013687089816704278,
+        -0.7135963147609503,
+        0.7978791494595027
+      ],
+      [
+        -2.155466474058642,
+        -0.4200829846390061,
+        -0.2774817743234128,
+        0.8013025283625895,
+        0.0990941601229034,
+        2.0404501566442748,
+        -0.2214930780100658,
+        0.037919146806014936
+      ],
+      [
+        -2.083517361037197,
+        -1.6571262276865593,
+        0.5198032904964023,
+        -0.3414989597230111,
+        -1.9546162915740124,
+        0.3479850706402532,
+        0.17485752791668205,
+        -0.18072403087054884
+      ],
+      [
+        -0.9624093521043073,
+        0.3444079373659916,
+        -3.5072566446736557,
+        0.016316451132933413,
+        -0.578949602051816,
+        0.9794360041605971,
+        -0.05502453864916553,
+        -0.1193538254978317
+      ],
+      [
+        -2.5697083784337504,
+        -1.351750547898798,
+        -1.1683334897482789,
+        -1.3453025937928655,
+        -0.0424344769476106,
+        0.6167646208732382,
+        -0.6839483058639639,
+        0.043438521958067286
+      ],
+      [
+        0.43839105029955355,
+        -1.4649426143903643,
+        1.4358676924987441,
+        0.07614223714731648,
+        0.40244415414500606,
+        0.3580004458426576,
+        0.44186318703883876,
+        0.18335983959559268
+      ],
+      [
+        1.122478905750801,
+        -1.9440987056435386,
+        1.010100021739271,
+        0.23469382264304872,
+        0.296992200465795,
+        0.2429499359072842,
+        -0.008492717793601372,
+        -0.038726051474620896
+      ],
+      [
+        -1.0952914781827054,
+        -0.3926186435561642,
+        0.8547954168912303,
+        1.9283022879659282,
+        1.0232059055723906,
+        1.214203081125917,
+        -0.6089837440860391,
+        -0.2512203610311801
+      ],
+      [
+        -0.5658583035447116,
+        0.0847878807416675,
+        -1.287600160982881,
+        -2.249655217842182,
+        0.16071155962290992,
+        0.3597864023377541,
+        1.9871914452622288,
+        -0.071551604758093
+      ],
+      [
+        -0.6989510590279833,
+        0.1940244612690117,
+        0.7883518174994862,
+        0.43902870702830615,
+        0.05790894956384117,
+        -0.36812802513694565,
+        0.37856111446627855,
+        -0.13613077869248022
+      ],
+      [
+        -1.6049821638807953,
+        -1.1899144562869912,
+        1.499688113966943,
+        -0.25077230365055353,
+        0.8219046314813994,
+        -0.33645215587005306,
+        -0.5428392425503756,
+        0.02950853744689573
+      ],
+      [
+        -0.44848303793207206,
+        1.0413556164868327,
+        -0.3978928154028592,
+        0.9754079321058181,
+        1.3829436952627592,
+        -0.14786541430444594,
+        0.7956005569630953,
+        0.0016031879686037019
+      ],
+      [
+        0.11632195115456173,
+        0.5137959014274283,
+        0.053694025314144925,
+        1.9854344080825717,
+        0.006731373184410803,
+        0.22728317266437698,
+        -0.0023935206868052027,
+        -0.007333083728459129
+      ],
+      [
+        -0.4101724009842561,
+        -0.0858441468554786,
+        0.24003638281350317,
+        1.5289854147218158,
+        -0.5308946836570214,
+        -0.3659678037688733,
+        0.17633316712130742,
+        0.033632157152816304
+      ],
+      [
+        -0.3022669891489028,
+        0.43425377343341065,
+        -0.9462076256053474,
+        1.0656090264543776,
+        -0.8346554171445137,
+        -2.5936606122121555,
+        -0.36302673150856835,
+        -0.20133192540417186
+      ],
+      [
+        -0.1442846736652298,
+        -1.755132946517645,
+        1.0862816910561457,
+        -0.428582868059107,
+        1.326739861986182,
+        -0.3259463752388751,
+        -0.33565554252807894,
+        0.003417615151123213
+      ],
+      [
+        -0.07203474699388086,
+        0.05472483063633828,
+        0.8005737296441565,
+        -1.2096592186318056,
+        1.3166751581868619,
+        -0.3300789420495986,
+        -0.4124037422763566,
+        0.28629913282266756
+      ],
+      [
+        -0.5843425625712021,
+        0.4921636186630863,
+        1.5478429751079024,
+        1.1024097905351484,
+        0.047220794309167896,
+        0.47826366632567313,
+        0.19619839146999682,
+        0.030950991541358712
+      ],
+      [
+        -0.7682931760425495,
+        -1.2003569595638548,
+        1.2742729375653918,
+        -0.7927337340243051,
+        0.8019476369006843,
+        -0.7434238173224856,
+        0.3147135764103432,
+        -0.30038461198404887
+      ],
+      [
+        -0.004387701661061886,
+        -0.7707013432265366,
+        -0.2676947866664504,
+        -0.25241208803841203,
+        -1.3101722479019866,
+        0.08169337751057915,
+        0.13771939704572655,
+        -0.03524261574008042
+      ],
+      [
+        -1.39883576256559,
+        0.2306485705769462,
+        -0.4695801288131467,
+        -0.07624875779855386,
+        0.4048505876085998,
+        -1.0572109826602285,
+        -0.9476896203998055,
+        0.23159815209667206
+      ],
+      [
+        -0.9258718727188344,
+        0.19096806070030256,
+        0.059623364850745014,
+        -0.4637358102447284,
+        0.26493327077960577,
+        -0.4083044106323616,
+        0.35156886203018894,
+        0.26638603707885805
+      ],
+      [
+        2.352431027116153,
+        -0.18440660461931901,
+        0.05589683957691983,
+        0.34539578569123286,
+        0.10382858171123382,
+        0.241205809241874,
+        1.1380728631799104,
+        -0.07155308294502755
+      ],
+      [
+        1.0330827678682883,
+        -0.41729216000018,
+        0.38702105673406323,
+        0.08269070198297804,
+        -0.8479329401129564,
+        0.36836279661927185,
+        0.5478442880929011,
+        0.5154329886609421
+      ],
+      [
+        3.522150682358537,
+        -1.676790701826305,
+        -0.3217707667992216,
+        0.3365029617632674,
+        0.22178970116065974,
+        -0.0759281498535651,
+        0.047279708319924584,
+        -0.238866086028059
+      ],
+      [
+        -0.7242145233299794,
+        0.3760636608636823,
+        -1.0857811659822396,
+        1.1412219724763675,
+        -0.25837996472117003,
+        -0.6306020792391435,
+        -0.45997017647968275,
+        -0.39825101952970954
+      ],
+      [
+        -0.7536175921232381,
+        -0.27347028370180226,
+        0.19688614468785184,
+        -0.1331257586146411,
+        0.11927027174987995,
+        -0.7463214813266101,
+        0.39164696198533777,
+        -0.14504603676727054
+      ],
+      [
+        3.2687039274255207,
+        -0.011708285905879802,
+        1.2052299584738173,
+        -0.9237580261018831,
+        0.004319841559996413,
+        0.8852262668603962,
+        -1.1318585819215006,
+        -0.19104910822090762
+      ],
+      [
+        2.0949692761486722,
+        -0.3556962977966237,
+        -0.3601559411175526,
+        -0.8682698628025581,
+        -0.11747160503607407,
+        -0.37761510449811736,
+        0.1932607424210204,
+        0.10288145086900645
+      ],
+      [
+        4.32497542571266,
+        -1.511606186264165,
+        -1.7465275091292525,
+        -0.4274893235143647,
+        -0.28025157410096935,
+        -0.15130385658728052,
+        -0.2167678755778473,
+        -0.2272314048959903
+      ],
+      [
+        -1.203081612329802,
+        0.10587689908645487,
+        -0.8194674174574171,
+        -1.532995598061684,
+        0.19144838230497752,
+        -0.4330557186622367,
+        -0.8497155199289947,
+        -0.08961045166716144
+      ],
+      [
+        0.29883035173799144,
+        0.7015433638528771,
+        1.4819971411633073,
+        0.1329662650253923,
+        -0.9163908672546133,
+        -0.14325477408281254,
+        0.13010410250090268,
+        -0.11077296462789958
+      ],
+      [
+        -1.7182765888725842,
+        -0.4473489547360475,
+        0.5897957943242831,
+        -1.601032683497696,
+        -1.727421505778417,
+        0.27403221915177783,
+        -0.189162905142961,
+        0.003994615657141982
+      ],
+      [
+        1.7658786260862784,
+        4.517220319047098,
+        0.8263022303369072,
+        -0.9627129251727904,
+        -0.44029009705025546,
+        1.2773401479180841,
+        -0.86299023130222,
+        -0.15052928874528562
+      ],
+      [
+        0.025585079683623464,
+        2.5469520124235525,
+        0.8432684132829904,
+        -0.9299603638170634,
+        -0.22333568489988115,
+        -0.506546883227207,
+        -0.3486790026679293,
+        0.08476070308598906
+      ],
+      [
+        0.07880212523264112,
+        1.8899058682049343,
+        0.6516203149122972,
+        0.2515296506156927,
+        0.40281259179532114,
+        -0.05643915583493911,
+        1.1824829988973424,
+        0.1658041302211376
+      ],
+      [
+        0.5548811616401358,
+        1.8730731223097106,
+        -0.00898124285679478,
+        0.21630074289013831,
+        -0.46426306792261757,
+        -0.6218735609630381,
+        -0.34333120136380163,
+        0.09188449074206331
+      ],
+      [
+        0.10392947964319721,
+        0.6396003810652277,
+        -2.459780074867359,
+        -0.17319872911642356,
+        2.9148209824553346,
+        0.22070250356811127,
+        -0.2576899730561426,
+        0.12428851891847953
+      ],
+      [
+        -0.38504209243991316,
+        1.6981081115197627,
+        -0.04446305930916257,
+        0.06644625696658818,
+        -0.3102290255411158,
+        -0.3944967249319665,
+        0.5012079943984223,
+        0.11387421168372278
+      ]
+    ],
+    "orientation": "每个主成分绝对值最大的系数取正，载荷为原始变量与主成分得分的相关系数。"
+  },
+  "ward": {
+    "k": 4,
+    "input": "8 维标准化特征，Ward 最小方差法，按 PC1 均值升序编号",
+    "labels": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      3,
+      3,
+      2,
+      1,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2,
+      3,
+      2,
+      1,
+      2,
+      4,
+      2,
+      4,
+      2,
+      2,
+      4,
+      4,
+      4,
+      1,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "clusters": [
+      {
+        "id": 1,
+        "n": 8,
+        "ids": [
+          "xian_gaoxin",
+          "beijing_hutong",
+          "beijing_guomao",
+          "jinan_quancheng",
+          "shaoxing_luxun",
+          "fuzhou_sanfang",
+          "shenzhen_futian",
+          "lhasa_barkhor"
+        ],
+        "centroid_z": {
+          "ndvi": 0.8782375951812059,
+          "water_pct": -0.4215056384934559,
+          "water_lsi": 0.8648988959036814,
+          "built_pct": -1.081719765808132,
+          "slope_deg": -0.16050886046783358,
+          "grid_order": 0.8385291625084151,
+          "road_density": 0.18913092889315128,
+          "dead_end_pct": 0.39562766725252385
+        }
+      },
+      {
+        "id": 2,
+        "n": 21,
+        "ids": [
+          "suzhou_gusu",
+          "suzhou_sip",
+          "xian_wall",
+          "taiyuan_yingze",
+          "zhengzhou_erqi",
+          "hohhot_dazhao",
+          "luoyang_shizi",
+          "kaifeng_gulou",
+          "tekesi_bagua",
+          "chengdu_tianfu",
+          "hangzhou_hubin",
+          "nanjing_fuzimiao",
+          "changsha_wuyi",
+          "yangzhou_dongguan",
+          "wuxi_nanchang",
+          "guangzhou_yuexiu",
+          "lanzhou_zhongshan",
+          "guiyang_jiaxiu",
+          "kunming_cuihu",
+          "guilin_liangjiang",
+          "lijiang_dayan"
+        ],
+        "centroid_z": {
+          "ndvi": 0.23278800981754932,
+          "water_pct": -0.3467395868370903,
+          "water_lsi": -0.3322753642172885,
+          "built_pct": 0.6192600760958544,
+          "slope_deg": 0.05175638698777639,
+          "grid_order": 0.12925144360188504,
+          "road_density": -0.3014324339919812,
+          "dead_end_pct": 0.09480089963503695
+        }
+      },
+      {
+        "id": 3,
+        "n": 6,
+        "ids": [
+          "shanghai_yuyuan",
+          "shanghai_ljz",
+          "changchun_renmin",
+          "harbin_sophia",
+          "dalian_zhongshan",
+          "tianjin_wudadao"
+        ],
+        "centroid_z": {
+          "ndvi": -0.5217986505448516,
+          "water_pct": 0.13091121117023183,
+          "water_lsi": 0.9001006258646904,
+          "built_pct": 0.01824624345458961,
+          "slope_deg": -0.25010119146934745,
+          "grid_order": -0.6533642229184842,
+          "road_density": 1.1146147848187213,
+          "dead_end_pct": -1.0242496577082914
+        }
+      },
+      {
+        "id": 4,
+        "n": 5,
+        "ids": [
+          "wuhan_jianghan",
+          "nanchang_tengwang",
+          "chongqing_yz",
+          "qingdao_old",
+          "xiamen_lujiang"
+        ],
+        "centroid_z": {
+          "ndvi": -1.756731412869815,
+          "water_pct": 1.9736218329010309,
+          "water_lsi": -1.0684024547709057,
+          "built_pct": -0.892036186455082,
+          "slope_deg": 0.3395587811630903,
+          "grid_order": -1.1004656556391987,
+          "road_density": -0.37413100524518444,
+          "dead_end_pct": 0.19793154317875972
+        }
+      }
+    ],
+    "linkage": [
+      [
+        22.0,
+        27.0,
+        0.8245449925591259,
+        2.0
+      ],
+      [
+        6.0,
+        7.0,
+        1.0865002470727345,
+        2.0
+      ],
+      [
+        10.0,
+        40.0,
+        1.2411269209659501,
+        3.0
+      ],
+      [
+        13.0,
+        14.0,
+        1.2467732456250644,
+        2.0
+      ],
+      [
+        37.0,
+        39.0,
+        1.3141310884356285,
+        2.0
+      ],
+      [
+        16.0,
+        19.0,
+        1.3528043638778426,
+        2.0
+      ],
+      [
+        0.0,
+        26.0,
+        1.5709773051880982,
+        2.0
+      ],
+      [
+        20.0,
+        24.0,
+        1.5841339345112908,
+        2.0
+      ],
+      [
+        11.0,
+        45.0,
+        1.6520911578681987,
+        3.0
+      ],
+      [
+        21.0,
+        31.0,
+        1.6870993791156306,
+        2.0
+      ],
+      [
+        23.0,
+        29.0,
+        1.7597503746025158,
+        2.0
+      ],
+      [
+        18.0,
+        32.0,
+        1.7627471282409979,
+        2.0
+      ],
+      [
+        36.0,
+        44.0,
+        1.8378390497157195,
+        3.0
+      ],
+      [
+        3.0,
+        33.0,
+        1.8471611658739298,
+        2.0
+      ],
+      [
+        25.0,
+        30.0,
+        1.9007927059784706,
+        2.0
+      ],
+      [
+        35.0,
+        52.0,
+        2.0639547584263935,
+        4.0
+      ],
+      [
+        43.0,
+        46.0,
+        2.244052487312851,
+        4.0
+      ],
+      [
+        2.0,
+        8.0,
+        2.3339500480882687,
+        2.0
+      ],
+      [
+        17.0,
+        48.0,
+        2.36440220144721,
+        4.0
+      ],
+      [
+        12.0,
+        56.0,
+        2.5707937220279833,
+        5.0
+      ],
+      [
+        1.0,
+        47.0,
+        2.8356718281839854,
+        3.0
+      ],
+      [
+        42.0,
+        51.0,
+        2.8507751519969635,
+        5.0
+      ],
+      [
+        5.0,
+        49.0,
+        2.944943757130587,
+        3.0
+      ],
+      [
+        28.0,
+        50.0,
+        3.188071630876323,
+        3.0
+      ],
+      [
+        41.0,
+        58.0,
+        3.4484766601510026,
+        6.0
+      ],
+      [
+        15.0,
+        59.0,
+        3.6125331337776605,
+        6.0
+      ],
+      [
+        54.0,
+        63.0,
+        3.78676265421426,
+        5.0
+      ],
+      [
+        4.0,
+        38.0,
+        3.903829471574377,
+        2.0
+      ],
+      [
+        55.0,
+        61.0,
+        4.080448132508141,
+        9.0
+      ],
+      [
+        9.0,
+        62.0,
+        4.1895824899541045,
+        4.0
+      ],
+      [
+        53.0,
+        69.0,
+        4.478317987214861,
+        6.0
+      ],
+      [
+        60.0,
+        65.0,
+        4.786622477354885,
+        9.0
+      ],
+      [
+        57.0,
+        71.0,
+        5.223580889501716,
+        11.0
+      ],
+      [
+        68.0,
+        72.0,
+        5.6850015523992425,
+        20.0
+      ],
+      [
+        67.0,
+        70.0,
+        6.2838331247848584,
+        8.0
+      ],
+      [
+        34.0,
+        73.0,
+        7.148320434862394,
+        21.0
+      ],
+      [
+        64.0,
+        74.0,
+        7.671591331244118,
+        14.0
+      ],
+      [
+        75.0,
+        76.0,
+        8.155671643820858,
+        35.0
+      ],
+      [
+        66.0,
+        77.0,
+        10.914722162317045,
+        40.0
+      ]
+    ]
+  },
+  "moran": {
+    "k": 5,
+    "weights": "按地理距离选择 5 个最近窗口，有向邻接，每行和为 1",
+    "permutations": 999,
+    "seed": 42,
+    "expected": -0.02564102564102564,
+    "tail": "按与随机期望的绝对偏差做双侧检验，p 值加一校正，另报 BH 校正 q 值",
+    "neighbors": {
+      "suzhou_gusu": [
+        "suzhou_sip",
+        "wuxi_nanchang",
+        "shanghai_yuyuan",
+        "shanghai_ljz",
+        "hangzhou_hubin"
+      ],
+      "suzhou_sip": [
+        "suzhou_gusu",
+        "wuxi_nanchang",
+        "shanghai_yuyuan",
+        "shanghai_ljz",
+        "hangzhou_hubin"
+      ],
+      "xian_wall": [
+        "xian_gaoxin",
+        "luoyang_shizi",
+        "zhengzhou_erqi",
+        "kaifeng_gulou",
+        "lanzhou_zhongshan"
+      ],
+      "xian_gaoxin": [
+        "xian_wall",
+        "luoyang_shizi",
+        "zhengzhou_erqi",
+        "lanzhou_zhongshan",
+        "kaifeng_gulou"
+      ],
+      "beijing_hutong": [
+        "beijing_guomao",
+        "tianjin_wudadao",
+        "jinan_quancheng",
+        "taiyuan_yingze",
+        "hohhot_dazhao"
+      ],
+      "beijing_guomao": [
+        "beijing_hutong",
+        "tianjin_wudadao",
+        "jinan_quancheng",
+        "taiyuan_yingze",
+        "hohhot_dazhao"
+      ],
+      "shanghai_yuyuan": [
+        "shanghai_ljz",
+        "suzhou_sip",
+        "suzhou_gusu",
+        "wuxi_nanchang",
+        "shaoxing_luxun"
+      ],
+      "shanghai_ljz": [
+        "shanghai_yuyuan",
+        "suzhou_sip",
+        "suzhou_gusu",
+        "wuxi_nanchang",
+        "shaoxing_luxun"
+      ],
+      "taiyuan_yingze": [
+        "hohhot_dazhao",
+        "luoyang_shizi",
+        "zhengzhou_erqi",
+        "kaifeng_gulou",
+        "beijing_hutong"
+      ],
+      "jinan_quancheng": [
+        "tianjin_wudadao",
+        "qingdao_old",
+        "kaifeng_gulou",
+        "beijing_guomao",
+        "beijing_hutong"
+      ],
+      "zhengzhou_erqi": [
+        "kaifeng_gulou",
+        "luoyang_shizi",
+        "taiyuan_yingze",
+        "jinan_quancheng",
+        "xian_wall"
+      ],
+      "changchun_renmin": [
+        "harbin_sophia",
+        "dalian_zhongshan",
+        "beijing_guomao",
+        "tianjin_wudadao",
+        "beijing_hutong"
+      ],
+      "hohhot_dazhao": [
+        "taiyuan_yingze",
+        "beijing_hutong",
+        "beijing_guomao",
+        "tianjin_wudadao",
+        "jinan_quancheng"
+      ],
+      "luoyang_shizi": [
+        "zhengzhou_erqi",
+        "kaifeng_gulou",
+        "xian_wall",
+        "xian_gaoxin",
+        "taiyuan_yingze"
+      ],
+      "kaifeng_gulou": [
+        "zhengzhou_erqi",
+        "luoyang_shizi",
+        "jinan_quancheng",
+        "taiyuan_yingze",
+        "wuhan_jianghan"
+      ],
+      "tekesi_bagua": [
+        "lhasa_barkhor",
+        "lanzhou_zhongshan",
+        "chengdu_tianfu",
+        "lijiang_dayan",
+        "hohhot_dazhao"
+      ],
+      "harbin_sophia": [
+        "changchun_renmin",
+        "dalian_zhongshan",
+        "beijing_guomao",
+        "beijing_hutong",
+        "tianjin_wudadao"
+      ],
+      "dalian_zhongshan": [
+        "qingdao_old",
+        "tianjin_wudadao",
+        "beijing_guomao",
+        "beijing_hutong",
+        "jinan_quancheng"
+      ],
+      "chengdu_tianfu": [
+        "chongqing_yz",
+        "guiyang_jiaxiu",
+        "lijiang_dayan",
+        "xian_gaoxin",
+        "lanzhou_zhongshan"
+      ],
+      "tianjin_wudadao": [
+        "beijing_guomao",
+        "beijing_hutong",
+        "jinan_quancheng",
+        "dalian_zhongshan",
+        "taiyuan_yingze"
+      ],
+      "hangzhou_hubin": [
+        "shaoxing_luxun",
+        "suzhou_gusu",
+        "suzhou_sip",
+        "wuxi_nanchang",
+        "shanghai_yuyuan"
+      ],
+      "shaoxing_luxun": [
+        "hangzhou_hubin",
+        "suzhou_gusu",
+        "suzhou_sip",
+        "shanghai_yuyuan",
+        "shanghai_ljz"
+      ],
+      "nanjing_fuzimiao": [
+        "yangzhou_dongguan",
+        "wuxi_nanchang",
+        "suzhou_gusu",
+        "suzhou_sip",
+        "hangzhou_hubin"
+      ],
+      "wuhan_jianghan": [
+        "nanchang_tengwang",
+        "changsha_wuyi",
+        "nanjing_fuzimiao",
+        "zhengzhou_erqi",
+        "kaifeng_gulou"
+      ],
+      "changsha_wuyi": [
+        "nanchang_tengwang",
+        "wuhan_jianghan",
+        "guilin_liangjiang",
+        "guangzhou_yuexiu",
+        "shenzhen_futian"
+      ],
+      "nanchang_tengwang": [
+        "wuhan_jianghan",
+        "changsha_wuyi",
+        "fuzhou_sanfang",
+        "hangzhou_hubin",
+        "nanjing_fuzimiao"
+      ],
+      "yangzhou_dongguan": [
+        "nanjing_fuzimiao",
+        "wuxi_nanchang",
+        "suzhou_gusu",
+        "suzhou_sip",
+        "shanghai_yuyuan"
+      ],
+      "wuxi_nanchang": [
+        "suzhou_gusu",
+        "suzhou_sip",
+        "shanghai_yuyuan",
+        "shanghai_ljz",
+        "yangzhou_dongguan"
+      ],
+      "chongqing_yz": [
+        "chengdu_tianfu",
+        "guiyang_jiaxiu",
+        "xian_gaoxin",
+        "xian_wall",
+        "guilin_liangjiang"
+      ],
+      "qingdao_old": [
+        "jinan_quancheng",
+        "dalian_zhongshan",
+        "yangzhou_dongguan",
+        "tianjin_wudadao",
+        "nanjing_fuzimiao"
+      ],
+      "xiamen_lujiang": [
+        "fuzhou_sanfang",
+        "shenzhen_futian",
+        "guangzhou_yuexiu",
+        "nanchang_tengwang",
+        "changsha_wuyi"
+      ],
+      "fuzhou_sanfang": [
+        "xiamen_lujiang",
+        "nanchang_tengwang",
+        "shaoxing_luxun",
+        "hangzhou_hubin",
+        "suzhou_gusu"
+      ],
+      "guangzhou_yuexiu": [
+        "shenzhen_futian",
+        "guilin_liangjiang",
+        "xiamen_lujiang",
+        "changsha_wuyi",
+        "nanchang_tengwang"
+      ],
+      "shenzhen_futian": [
+        "guangzhou_yuexiu",
+        "xiamen_lujiang",
+        "guilin_liangjiang",
+        "changsha_wuyi",
+        "fuzhou_sanfang"
+      ],
+      "lanzhou_zhongshan": [
+        "xian_gaoxin",
+        "xian_wall",
+        "chengdu_tianfu",
+        "chongqing_yz",
+        "luoyang_shizi"
+      ],
+      "guiyang_jiaxiu": [
+        "chongqing_yz",
+        "guilin_liangjiang",
+        "kunming_cuihu",
+        "chengdu_tianfu",
+        "changsha_wuyi"
+      ],
+      "kunming_cuihu": [
+        "lijiang_dayan",
+        "guiyang_jiaxiu",
+        "chongqing_yz",
+        "chengdu_tianfu",
+        "guilin_liangjiang"
+      ],
+      "guilin_liangjiang": [
+        "guangzhou_yuexiu",
+        "guiyang_jiaxiu",
+        "changsha_wuyi",
+        "shenzhen_futian",
+        "chongqing_yz"
+      ],
+      "lhasa_barkhor": [
+        "lijiang_dayan",
+        "chengdu_tianfu",
+        "kunming_cuihu",
+        "lanzhou_zhongshan",
+        "chongqing_yz"
+      ],
+      "lijiang_dayan": [
+        "kunming_cuihu",
+        "chengdu_tianfu",
+        "guiyang_jiaxiu",
+        "chongqing_yz",
+        "lhasa_barkhor"
+      ]
+    },
+    "features": {
+      "ndvi": {
+        "I": -0.09816312154491239,
+        "p": 0.396,
+        "q_bh": 0.5314285714285715
+      },
+      "water_pct": {
+        "I": 0.03323731869135026,
+        "p": 0.433,
+        "q_bh": 0.5314285714285715
+      },
+      "water_lsi": {
+        "I": 0.22985839638956698,
+        "p": 0.001,
+        "q_bh": 0.008
+      },
+      "built_pct": {
+        "I": 0.22154798552643057,
+        "p": 0.009,
+        "q_bh": 0.023999999999999997
+      },
+      "slope_deg": {
+        "I": 0.2167386254041493,
+        "p": 0.006,
+        "q_bh": 0.023999999999999997
+      },
+      "grid_order": {
+        "I": 0.10599002683563777,
+        "p": 0.095,
+        "q_bh": 0.19
+      },
+      "road_density": {
+        "I": -0.06834618481226884,
+        "p": 0.604,
+        "q_bh": 0.604
+      },
+      "dead_end_pct": {
+        "I": 0.0324911322206326,
+        "p": 0.465,
+        "q_bh": 0.5314285714285715
+      }
+    }
+  },
+  "mantel": {
+    "method": "Pearson，上三角无对角元，按窗口同步置换行和列，双侧加一校正",
+    "r": 0.24272127024681123,
+    "p": 0.0199,
+    "p_greater": 0.0191,
+    "exceedances": 198,
+    "permutations": 9999,
+    "seed": 42,
+    "pairs": 780,
+    "null_quantiles": [
+      -0.1774340672237811,
+      -0.010851972997093012,
+      0.22984001689776365
+    ],
+    "fit": {
+      "intercept": 3.424114342866779,
+      "slope_per_km": 0.0003420229393990517,
+      "r2": 0.05891361503022557
+    },
+    "euclidean_r": 0.21199341625325863,
+    "one_per_city": {
+      "n": 36,
+      "combinations": [
+        {
+          "chosen": [
+            "suzhou_gusu",
+            "xian_wall",
+            "beijing_hutong",
+            "shanghai_yuyuan"
+          ],
+          "r": 0.25267315081062103
+        },
+        {
+          "chosen": [
+            "suzhou_gusu",
+            "xian_wall",
+            "beijing_hutong",
+            "shanghai_ljz"
+          ],
+          "r": 0.25658135158757456
+        },
+        {
+          "chosen": [
+            "suzhou_gusu",
+            "xian_wall",
+            "beijing_guomao",
+            "shanghai_yuyuan"
+          ],
+          "r": 0.26068450370425295
+        },
+        {
+          "chosen": [
+            "suzhou_gusu",
+            "xian_wall",
+            "beijing_guomao",
+            "shanghai_ljz"
+          ],
+          "r": 0.26638528101855763
+        },
+        {
+          "chosen": [
+            "suzhou_gusu",
+            "xian_gaoxin",
+            "beijing_hutong",
+            "shanghai_yuyuan"
+          ],
+          "r": 0.24952413256789802
+        },
+        {
+          "chosen": [
+            "suzhou_gusu",
+            "xian_gaoxin",
+            "beijing_hutong",
+            "shanghai_ljz"
+          ],
+          "r": 0.25492867440030126
+        },
+        {
+          "chosen": [
+            "suzhou_gusu",
+            "xian_gaoxin",
+            "beijing_guomao",
+            "shanghai_yuyuan"
+          ],
+          "r": 0.25784678765076385
+        },
+        {
+          "chosen": [
+            "suzhou_gusu",
+            "xian_gaoxin",
+            "beijing_guomao",
+            "shanghai_ljz"
+          ],
+          "r": 0.26424634488667503
+        },
+        {
+          "chosen": [
+            "suzhou_sip",
+            "xian_wall",
+            "beijing_hutong",
+            "shanghai_yuyuan"
+          ],
+          "r": 0.24917925132136445
+        },
+        {
+          "chosen": [
+            "suzhou_sip",
+            "xian_wall",
+            "beijing_hutong",
+            "shanghai_ljz"
+          ],
+          "r": 0.2537148071847515
+        },
+        {
+          "chosen": [
+            "suzhou_sip",
+            "xian_wall",
+            "beijing_guomao",
+            "shanghai_yuyuan"
+          ],
+          "r": 0.2578698170788132
+        },
+        {
+          "chosen": [
+            "suzhou_sip",
+            "xian_wall",
+            "beijing_guomao",
+            "shanghai_ljz"
+          ],
+          "r": 0.2646221865693086
+        },
+        {
+          "chosen": [
+            "suzhou_sip",
+            "xian_gaoxin",
+            "beijing_hutong",
+            "shanghai_yuyuan"
+          ],
+          "r": 0.24779274828683376
+        },
+        {
+          "chosen": [
+            "suzhou_sip",
+            "xian_gaoxin",
+            "beijing_hutong",
+            "shanghai_ljz"
+          ],
+          "r": 0.25350712491864463
+        },
+        {
+          "chosen": [
+            "suzhou_sip",
+            "xian_gaoxin",
+            "beijing_guomao",
+            "shanghai_yuyuan"
+          ],
+          "r": 0.25888674921286997
+        },
+        {
+          "chosen": [
+            "suzhou_sip",
+            "xian_gaoxin",
+            "beijing_guomao",
+            "shanghai_ljz"
+          ],
+          "r": 0.2659720619503132
+        }
+      ],
+      "r_min": 0.24779274828683376,
+      "r_max": 0.26638528101855763,
+      "note": "同城每组仅留一窗，重算标准化与协方差。仅描述相关系数范围，不将组合视为独立重复实验。"
+    }
+  },
+  "far_twins": [
+    {
+      "a": "guilin_liangjiang",
+      "b": "lijiang_dayan",
+      "same_city": false,
+      "geo_km": 1021.208902845267,
+      "mahalanobis": 1.5395816039222434,
+      "euclidean": 1.3141310884356285,
+      "similarity_pct": 99.48652118100128
+    },
+    {
+      "a": "zhengzhou_erqi",
+      "b": "guangzhou_yuexiu",
+      "same_city": false,
+      "geo_km": 1289.0944257421322,
+      "mahalanobis": 1.5897945976449488,
+      "euclidean": 1.7000480143856438,
+      "similarity_pct": 99.22978177150192
+    },
+    {
+      "a": "nanjing_fuzimiao",
+      "b": "lijiang_dayan",
+      "same_city": false,
+      "geo_km": 1884.8383683592526,
+      "mahalanobis": 1.660513453741351,
+      "euclidean": 1.7979290971064712,
+      "similarity_pct": 98.84467265725289
+    },
+    {
+      "a": "zhengzhou_erqi",
+      "b": "chengdu_tianfu",
+      "same_city": false,
+      "geo_km": 1007.2105654817309,
+      "mahalanobis": 1.7045312173987806,
+      "euclidean": 1.3771670043225,
+      "similarity_pct": 98.71630295250321
+    },
+    {
+      "a": "shanghai_ljz",
+      "b": "harbin_sophia",
+      "same_city": false,
+      "geo_km": 1672.5946502704444,
+      "mahalanobis": 1.846295490094643,
+      "euclidean": 1.8918172483601496,
+      "similarity_pct": 98.20282413350449
+    }
+  ],
+  "near_strangers": [
+    {
+      "a": "suzhou_sip",
+      "b": "wuxi_nanchang",
+      "same_city": false,
+      "geo_km": 44.30401873671873,
+      "mahalanobis": 5.524277452466682,
+      "euclidean": 3.6990096050336043,
+      "similarity_pct": 5.648267008985879
+    },
+    {
+      "a": "suzhou_gusu",
+      "b": "suzhou_sip",
+      "same_city": true,
+      "geo_km": 4.992059302675621,
+      "mahalanobis": 5.346492435928338,
+      "euclidean": 3.357270453611876,
+      "similarity_pct": 9.242618741976893
+    },
+    {
+      "a": "suzhou_sip",
+      "b": "shanghai_ljz",
+      "same_city": false,
+      "geo_km": 78.5656131524419,
+      "mahalanobis": 4.8713898181583275,
+      "euclidean": 3.1497956253366484,
+      "similarity_pct": 18.485237483953785
+    },
+    {
+      "a": "suzhou_sip",
+      "b": "shanghai_yuyuan",
+      "same_city": false,
+      "geo_km": 77.74275451630113,
+      "mahalanobis": 4.6766896777222895,
+      "euclidean": 3.687890700857192,
+      "similarity_pct": 23.36328626444159
+    },
+    {
+      "a": "nanjing_fuzimiao",
+      "b": "yangzhou_dongguan",
+      "same_city": false,
+      "geo_km": 75.28228658513066,
+      "mahalanobis": 3.870684616974856,
+      "euclidean": 2.3208571940757703,
+      "similarity_pct": 48.39537869062901
+    }
+  ],
+  "same_city": [
+    {
+      "a": "suzhou_gusu",
+      "b": "suzhou_sip",
+      "same_city": true,
+      "geo_km": 4.992059302675621,
+      "mahalanobis": 5.346492435928338,
+      "euclidean": 3.357270453611876,
+      "similarity_pct": 9.242618741976893
+    },
+    {
+      "a": "xian_wall",
+      "b": "xian_gaoxin",
+      "same_city": true,
+      "geo_km": 9.67202725660589,
+      "mahalanobis": 3.8236317258412598,
+      "euclidean": 3.280880172225791,
+      "similarity_pct": 49.93581514762516
+    },
+    {
+      "a": "beijing_hutong",
+      "b": "beijing_guomao",
+      "same_city": true,
+      "geo_km": 4.908054983585468,
+      "mahalanobis": 3.359916709167688,
+      "euclidean": 3.691389600191918,
+      "similarity_pct": 66.2387676508344
+    },
+    {
+      "a": "shanghai_yuyuan",
+      "b": "shanghai_ljz",
+      "same_city": true,
+      "geo_km": 1.5434142124249604,
+      "mahalanobis": 1.4396687503476484,
+      "euclidean": 1.0865002470727345,
+      "similarity_pct": 99.61489088575097
+    }
+  ],
+  "criteria": {
+    "far": "不同城市且间距大于 1,000 km，取马氏距离最小的 5 对",
+    "near": "地理距离不超过 100 km，按马氏距离降序取 5 对，同城 4 对另列",
+    "similarity": "马氏距离在全部无序点对中的反向百分位，数值越大越相似，不是概率。"
+  },
+  "caveats": [
+    "窗口代表指定核心片区，不代表整座城市。",
+    "上海两窗重叠，四组同城样本并非独立抽样。",
+    "遥感日期、物候、OSM 完整度和地表模型中的建筑影响跨城比较。",
+    "Mantel 检验反映相关性，不能证明因果。"
+  ],
+  "sensitivity": {
+    "complete": true,
+    "missing": [],
+    "widths_m": [
+      3000,
+      3600,
+      5000
+    ],
+    "sample_ids": [
+      "suzhou_gusu",
+      "xian_wall",
+      "chongqing_yz",
+      "shanghai_ljz",
+      "qingdao_old",
+      "tekesi_bagua"
+    ],
+    "rows": [
+      {
+        "id": "suzhou_gusu",
+        "name": "苏州 · 姑苏古城",
+        "epsg": 32651,
+        "width_m": 3000,
+        "grid_order": 0.46860368529723373,
+        "water_lsi": 11.170477664433571,
+        "valid_pct": 100.0,
+        "water_perimeter_m": 19520,
+        "water_area_m2": 243000,
+        "s2_id": "S2B_MSIL2A_20250502T023529_R089_T51RTQ_20250502T043815",
+        "road_source": "local_gpkg",
+        "road_timestamp": null,
+        "clipped_segments": 671,
+        "notes": ""
+      },
+      {
+        "id": "suzhou_gusu",
+        "name": "苏州 · 姑苏古城",
+        "epsg": 32651,
+        "width_m": 3600,
+        "grid_order": 0.464237821623272,
+        "water_lsi": 14.409198140848286,
+        "valid_pct": 100.0,
+        "water_perimeter_m": 28140,
+        "water_area_m2": 303500,
+        "s2_id": "S2B_MSIL2A_20250502T023529_R089_T51RTQ_20250502T043815",
+        "road_source": "local_gpkg",
+        "road_timestamp": null,
+        "clipped_segments": 930,
+        "notes": ""
+      },
+      {
+        "id": "suzhou_gusu",
+        "name": "苏州 · 姑苏古城",
+        "epsg": 32651,
+        "width_m": 5000,
+        "grid_order": 0.3640973765479436,
+        "water_lsi": 22.11699628325792,
+        "valid_pct": 100.0,
+        "water_perimeter_m": 74400,
+        "water_area_m2": 900500,
+        "s2_id": "S2B_MSIL2A_20250502T023529_R089_T51RTQ_20250502T043815",
+        "road_source": "local_gpkg",
+        "road_timestamp": null,
+        "clipped_segments": 1741,
+        "notes": ""
+      },
+      {
+        "id": "xian_wall",
+        "name": "西安 · 明城墙内",
+        "epsg": 32649,
+        "width_m": 3000,
+        "grid_order": 0.7245723423177399,
+        "water_lsi": 21.71002591040164,
+        "valid_pct": 100.0,
+        "water_perimeter_m": 25080,
+        "water_area_m2": 106200,
+        "s2_id": "S2A_MSIL2A_20250901T033151_R018_T49SCU_20250901T061016",
+        "road_source": "demo_osmnx_cache",
+        "road_timestamp": "2026-12-19T07:47:36Z",
+        "clipped_segments": 974,
+        "notes": ""
+      },
+      {
+        "id": "xian_wall",
+        "name": "西安 · 明城墙内",
+        "epsg": 32649,
+        "width_m": 3600,
+        "grid_order": 0.6891692211347651,
+        "water_lsi": 25.708777687896475,
+        "valid_pct": 100.0,
+        "water_perimeter_m": 36340,
+        "water_area_m2": 159000,
+        "s2_id": "S2A_MSIL2A_20250901T033151_R018_T49SCU_20250901T061016",
+        "road_source": "demo_osmnx_cache",
+        "road_timestamp": "2026-12-19T07:47:36Z",
+        "clipped_segments": 1367,
+        "notes": ""
+      },
+      {
+        "id": "xian_wall",
+        "name": "西安 · 明城墙内",
+        "epsg": 32649,
+        "width_m": 5000,
+        "grid_order": 0.6625684093841433,
+        "water_lsi": 35.57353824547881,
+        "valid_pct": 100.0,
+        "water_perimeter_m": 68120,
+        "water_area_m2": 291800,
+        "s2_id": "S2A_MSIL2A_20250901T033151_R018_T49SCU_20250901T061016",
+        "road_source": "overpass",
+        "road_timestamp": "2026-12-19T14:20:51Z",
+        "clipped_segments": 2290,
+        "notes": ""
+      },
+      {
+        "id": "chongqing_yz",
+        "name": "重庆 · 渝中半岛",
+        "epsg": 32648,
+        "width_m": 3000,
+        "grid_order": 0.04442224453364996,
+        "water_lsi": 8.65597091246359,
+        "valid_pct": 99.96888888888888,
+        "water_perimeter_m": 52380,
+        "water_area_m2": 2914000,
+        "s2_id": "S2A_MSIL2A_20240904T032541_R018_T48RXT_20240904T095352",
+        "road_source": "demo_osmnx_cache",
+        "road_timestamp": "2026-12-19T07:50:38Z",
+        "clipped_segments": 630,
+        "notes": ""
+      },
+      {
+        "id": "chongqing_yz",
+        "name": "重庆 · 渝中半岛",
+        "epsg": 32648,
+        "width_m": 3600,
+        "grid_order": 0.03956444512565749,
+        "water_lsi": 9.687220803894167,
+        "valid_pct": 99.96296296296296,
+        "water_perimeter_m": 68660,
+        "water_area_m2": 3997600,
+        "s2_id": "S2A_MSIL2A_20240904T032541_R018_T48RXT_20240904T095352",
+        "road_source": "demo_osmnx_cache",
+        "road_timestamp": "2026-12-19T07:50:38Z",
+        "clipped_segments": 938,
+        "notes": ""
+      },
+      {
+        "id": "chongqing_yz",
+        "name": "重庆 · 渝中半岛",
+        "epsg": 32648,
+        "width_m": 5000,
+        "grid_order": 0.02639322553445289,
+        "water_lsi": 11.960029105793108,
+        "valid_pct": 99.9808,
+        "water_perimeter_m": 104600,
+        "water_area_m2": 6086800,
+        "s2_id": "S2A_MSIL2A_20240904T032541_R018_T48RXT_20240904T095352",
+        "road_source": "overpass",
+        "road_timestamp": "2026-12-19T14:20:51Z",
+        "clipped_segments": 1715,
+        "notes": ""
+      },
+      {
+        "id": "shanghai_ljz",
+        "name": "上海 · 陆家嘴外滩",
+        "epsg": 32651,
+        "width_m": 3000,
+        "grid_order": 0.12607916868888536,
+        "water_lsi": 12.881574006020351,
+        "valid_pct": 99.98222222222222,
+        "water_perimeter_m": 71420,
+        "water_area_m2": 2446200,
+        "s2_id": "S2A_MSIL2A_20250916T024141_R089_T51RUQ_20250916T063513",
+        "road_source": "demo_osmnx_cache",
+        "road_timestamp": "2026-12-19T07:53:51Z",
+        "clipped_segments": 842,
+        "notes": ""
+      },
+      {
+        "id": "shanghai_ljz",
+        "name": "上海 · 陆家嘴外滩",
+        "epsg": 32651,
+        "width_m": 3600,
+        "grid_order": 0.16077665261442442,
+        "water_lsi": 16.379872896418906,
+        "valid_pct": 99.98765432098764,
+        "water_perimeter_m": 97860,
+        "water_area_m2": 2840400,
+        "s2_id": "S2A_MSIL2A_20250916T024141_R089_T51RUQ_20250916T063513",
+        "road_source": "demo_osmnx_cache",
+        "road_timestamp": "2026-12-19T07:53:51Z",
+        "clipped_segments": 1308,
+        "notes": ""
+      },
+      {
+        "id": "shanghai_ljz",
+        "name": "上海 · 陆家嘴外滩",
+        "epsg": 32651,
+        "width_m": 5000,
+        "grid_order": 0.13824208471486588,
+        "water_lsi": 24.04341910476898,
+        "valid_pct": 99.9936,
+        "water_perimeter_m": 164400,
+        "water_area_m2": 3720500,
+        "s2_id": "S2A_MSIL2A_20250916T024141_R089_T51RUQ_20250916T063513",
+        "road_source": "overpass",
+        "road_timestamp": "2026-12-19T14:20:51Z",
+        "clipped_segments": 2513,
+        "notes": ""
+      },
+      {
+        "id": "qingdao_old",
+        "name": "青岛 · 栈桥老城",
+        "epsg": 32651,
+        "width_m": 3000,
+        "grid_order": 0.02526400132683837,
+        "water_lsi": 9.70648144352287,
+        "valid_pct": 100.0,
+        "water_perimeter_m": 46980,
+        "water_area_m2": 1864200,
+        "s2_id": "S2C_MSIL2A_20251027T024831_R132_T51STV_20251027T060911",
+        "road_source": "demo_osmnx_cache",
+        "road_timestamp": "2026-12-19T07:56:48Z",
+        "clipped_segments": 941,
+        "notes": ""
+      },
+      {
+        "id": "qingdao_old",
+        "name": "青岛 · 栈桥老城",
+        "epsg": 32651,
+        "width_m": 3600,
+        "grid_order": 0.030009629891568745,
+        "water_lsi": 11.333834776594038,
+        "valid_pct": 100.0,
+        "water_perimeter_m": 72580,
+        "water_area_m2": 3263400,
+        "s2_id": "S2C_MSIL2A_20251027T024831_R132_T51STV_20251027T060911",
+        "road_source": "demo_osmnx_cache",
+        "road_timestamp": "2026-12-19T07:56:48Z",
+        "clipped_segments": 1192,
+        "notes": ""
+      },
+      {
+        "id": "qingdao_old",
+        "name": "青岛 · 栈桥老城",
+        "epsg": 32651,
+        "width_m": 5000,
+        "grid_order": 0.021895118217347687,
+        "water_lsi": 14.58591345329317,
+        "valid_pct": 99.984,
+        "water_perimeter_m": 152360,
+        "water_area_m2": 8682900,
+        "s2_id": "S2C_MSIL2A_20251027T024831_R132_T51STV_20251027T060911",
+        "road_source": "overpass",
+        "road_timestamp": "2026-12-19T14:20:51Z",
+        "clipped_segments": 2053,
+        "notes": ""
+      },
+      {
+        "id": "tekesi_bagua",
+        "name": "特克斯 · 八卦城",
+        "epsg": 32644,
+        "width_m": 3000,
+        "grid_order": 0.13265295370803598,
+        "water_lsi": 9.647604422156332,
+        "valid_pct": 100.0,
+        "water_perimeter_m": 15560,
+        "water_area_m2": 207000,
+        "s2_id": "S2C_MSIL2A_20250905T052701_R105_T44TNN_20250905T185414",
+        "road_source": "demo_osmnx_cache",
+        "road_timestamp": "2026-12-19T07:59:46Z",
+        "clipped_segments": 227,
+        "notes": ""
+      },
+      {
+        "id": "tekesi_bagua",
+        "name": "特克斯 · 八卦城",
+        "epsg": 32644,
+        "width_m": 3600,
+        "grid_order": 0.1015990178010514,
+        "water_lsi": 11.53131627207174,
+        "valid_pct": 100.0,
+        "water_perimeter_m": 25400,
+        "water_area_m2": 386100,
+        "s2_id": "S2C_MSIL2A_20250905T052701_R105_T44TNN_20250905T185414",
+        "road_source": "demo_osmnx_cache",
+        "road_timestamp": "2026-12-19T07:59:46Z",
+        "clipped_segments": 255,
+        "notes": ""
+      },
+      {
+        "id": "tekesi_bagua",
+        "name": "特克斯 · 八卦城",
+        "epsg": 32644,
+        "width_m": 5000,
+        "grid_order": 0.09070641562580917,
+        "water_lsi": 13.826044263215843,
+        "valid_pct": 99.9968,
+        "water_perimeter_m": 44840,
+        "water_area_m2": 837000,
+        "s2_id": "S2C_MSIL2A_20250905T052701_R105_T44TNN_20250905T185414",
+        "road_source": "overpass",
+        "road_timestamp": "2026-12-19T14:20:51Z",
+        "clipped_segments": 319,
+        "notes": ""
+      }
+    ],
+    "spearman": [
+      {
+        "metric": "grid_order",
+        "width_a_m": 3000,
+        "width_b_m": 3600,
+        "n": 6,
+        "paired_ids": [
+          "suzhou_gusu",
+          "xian_wall",
+          "chongqing_yz",
+          "shanghai_ljz",
+          "qingdao_old",
+          "tekesi_bagua"
+        ],
+        "rho": 0.942857142857143,
+        "p_exact": 0.016666666666666666,
+        "permutations": 720
+      },
+      {
+        "metric": "grid_order",
+        "width_a_m": 3000,
+        "width_b_m": 5000,
+        "n": 6,
+        "paired_ids": [
+          "suzhou_gusu",
+          "xian_wall",
+          "chongqing_yz",
+          "shanghai_ljz",
+          "qingdao_old",
+          "tekesi_bagua"
+        ],
+        "rho": 0.942857142857143,
+        "p_exact": 0.016666666666666666,
+        "permutations": 720
+      },
+      {
+        "metric": "grid_order",
+        "width_a_m": 3600,
+        "width_b_m": 5000,
+        "n": 6,
+        "paired_ids": [
+          "suzhou_gusu",
+          "xian_wall",
+          "chongqing_yz",
+          "shanghai_ljz",
+          "qingdao_old",
+          "tekesi_bagua"
+        ],
+        "rho": 1.0,
+        "p_exact": 0.002777777777777778,
+        "permutations": 720
+      },
+      {
+        "metric": "water_lsi",
+        "width_a_m": 3000,
+        "width_b_m": 3600,
+        "n": 6,
+        "paired_ids": [
+          "suzhou_gusu",
+          "xian_wall",
+          "chongqing_yz",
+          "shanghai_ljz",
+          "qingdao_old",
+          "tekesi_bagua"
+        ],
+        "rho": 0.942857142857143,
+        "p_exact": 0.016666666666666666,
+        "permutations": 720
+      },
+      {
+        "metric": "water_lsi",
+        "width_a_m": 3000,
+        "width_b_m": 5000,
+        "n": 6,
+        "paired_ids": [
+          "suzhou_gusu",
+          "xian_wall",
+          "chongqing_yz",
+          "shanghai_ljz",
+          "qingdao_old",
+          "tekesi_bagua"
+        ],
+        "rho": 1.0,
+        "p_exact": 0.002777777777777778,
+        "permutations": 720
+      },
+      {
+        "metric": "water_lsi",
+        "width_a_m": 3600,
+        "width_b_m": 5000,
+        "n": 6,
+        "paired_ids": [
+          "suzhou_gusu",
+          "xian_wall",
+          "chongqing_yz",
+          "shanghai_ljz",
+          "qingdao_old",
+          "tekesi_bagua"
+        ],
+        "rho": 0.942857142857143,
+        "p_exact": 0.016666666666666666,
+        "permutations": 720
+      }
+    ],
+    "baseline_verified": 6,
+    "method": "同景、同中心、同 UTM 的嵌套方窗。全六窗配对，双侧精确置换，平秩用平均秩。",
+    "caveat": "路网查询时间可能随范围而异，详见 road_timestamp。六个定向样本只作尺度敏感性诊断。"
+  },
+  "phase3_complete": true
+}

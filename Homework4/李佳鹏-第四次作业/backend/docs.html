@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CityDNA · 接口文档</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7f6;color:#123039;max-width:950px;margin:36px auto;padding:0 24px;font:16px/1.65 "Microsoft YaHei",sans-serif}header{display:flex;justify-content:space-between;align-items:center}a{color:#016b61}h1{margin:0;font-size:26px}button,input,select{border:1px solid #a3bcc1;border-radius:6px;padding:8px 14px;background:white;font-size:15px;color:inherit;max-width:100%}button{cursor:pointer;background:#006a60;color:white;border-color:#006a60}summary{padding:16px;cursor:pointer}details{background:white;border:1px solid #d2dfdf;border-radius:10px;margin:12px 0}code{font:14px monospace;overflow-wrap:anywhere}b{margin-right:10px;color:#00665e}summary span{margin-left:15px;color:#516873;font-size:14px}section{padding:0 18px 16px}section>*{margin:5px 8px 5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;background:#eef4f3;padding:10px;border-radius:6px}img{max-width:300px;width:90%}p{color:#426064;font-size:14px}
+</style>
+<header><h1>CityDNA · 接口文档</h1><a href="/openapi.json">OpenAPI JSON</a></header>
+<p>以下接口由本机服务提供。先执行 /api/round/new，回合编号将自动填入线索、判题和揭晓接口。公开样本目录与盲盒回合独立。</p>
+<main></main>
+<script>
+const el=(tag,value)=>{const n=document.createElement(tag); if(value!==undefined)n.textContent=value;return n}
+async function render(){
+const doc=await (await fetch('/openapi.json')).json()
+for(const [path,ops] of Object.entries(doc.paths))for(const [method,op] of Object.entries(ops)){
+  const box=el('details'),head=el('summary'),s=el('section'),run=el('button','执行'),out=el('div'),fields={}
+  head.append(el('b',method.toUpperCase()),el('code',path),el('span',op.summary))
+  box.append(head,s);document.querySelector('main').append(box)
+  for(const p of op.parameters||[]){
+    const input=el(p.name==='band'?'select':'input')
+    if(p.name==='band')for(const b of ['water','veg','dem','streets','truecolor'])input.add(new Option(b,b))
+    input.name=p.name;input.placeholder=p.required?'必填':'可选';input.setAttribute('aria-label',p.name)
+    fields[p.name]=input;s.append(el('label',p.name),input)
+  }
+  if(op.requestBody){const q=el('input');q.placeholder='城市名或片区';q.setAttribute('aria-label','query');fields.query=q;s.append(el('label','query'),q)}
+  s.append(run,out)
+  run.onclick=async()=>{
+    let url=path
+    for(const p of op.parameters||[]){
+      const value=encodeURIComponent(fields[p.name].value)
+      if(p.in==='path')url=url.replace('{'+p.name+'}',value)
+      else if(value)url+='?'+p.name+'='+value
+    }
+    run.disabled=true
+    try{
+      const res=await fetch(url,{method:method.toUpperCase(),...(fields.query?{headers:{'Content-Type':'application/json'},body:JSON.stringify({query:fields.query.value})}:{})})
+      out.replaceChildren(el('b','HTTP '+res.status))
+      if(res.headers.get('content-type').includes('image/png')){
+        const im=el('img');im.src=URL.createObjectURL(await res.blob());im.onload=()=>URL.revokeObjectURL(im.src);out.append(el('br'),im)
+      }else{
+        const obj=await res.json()
+        if(obj.round_id)document.querySelectorAll('[name=round_id]').forEach(e=>e.value=obj.round_id)
+        out.append(el('pre',JSON.stringify(obj,null,2)))
+      }
+    }catch{out.textContent='请求失败，请确认本机服务仍在运行。'}finally{run.disabled=false}
+  }
+}}
+render()
+</script></html>

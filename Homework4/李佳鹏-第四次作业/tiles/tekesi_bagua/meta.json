@@ -1,0 +1,147 @@
+{
+  "id": "tekesi_bagua",
+  "group": "放射/环形/奇观拓扑系",
+  "city": "特克斯",
+  "district": "八卦城",
+  "name": "特克斯 · 八卦城",
+  "lon": 81.8403,
+  "lat": 43.2149,
+  "epsg": 32644,
+  "aliases": [
+    "八卦城",
+    "特克斯八卦城",
+    "特克斯县八卦城",
+    "伊犁八卦城",
+    "特克斯",
+    "特克斯县"
+  ],
+  "poi": "特克斯八卦城",
+  "fact": "放射道路和多层环路组合出八卦城的形态，多种道路朝向也可以来自规则规划。",
+  "anchor": "原型固定窗口中心",
+  "source": "citydna_demo/build_citydna_demo.py#SAMPLES/tekesi_bagua",
+  "date_window": "2025-05-01/2025-10-31",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    566452.4455742585,
+    4783222.245544249,
+    570052.4455742585,
+    4786822.245544249
+  ],
+  "s2": {
+    "id": "S2C_MSIL2A_20250905T052701_R105_T44TNN_20250905T185414",
+    "date": "2025-09-05",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.002697,
+    "epsg": 32644,
+    "target_epsg": 32644,
+    "width_m": 5000,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 99.9968
+  },
+  "s2_date": "2025-09-05",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N43_00_E081_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32644,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "demo_osmnx_cache",
+    "host": "overpass.openstreetmap.fr",
+    "cache_key": "ed6b31aff52dd275",
+    "timestamp": "2026-12-19T07:59:46Z",
+    "epsg": 32644,
+    "width_m": 3600,
+    "nodes": 140,
+    "dead_ends": 7,
+    "clipped_segments": 255,
+    "length_m": 63773.788808060846,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 100.0,
+    "water_area_m2": 386100,
+    "water_perimeter_m": 25400
+  },
+  "reused_png": [
+    "water",
+    "veg",
+    "truecolor"
+  ],
+  "gcj": [
+    81.84316542848698,
+    43.216156352474634
+  ],
+  "raw_dna": {
+    "ndvi": 0.34950554370880127,
+    "water_pct": 2.979166666666667,
+    "water_lsi": 11.53131627207174,
+    "built_pct": 55.385802469135804,
+    "slope_deg": 1.5607662200927734,
+    "grid_order": 0.1015990178010514,
+    "road_density": 4.920817037659016,
+    "dead_end_pct": 5.0,
+    "entropy": 3.3602830795104195,
+    "elev_std": 15.59708023071289
+  },
+  "rose": [
+    1.5989301611914652,
+    4.29590270060032,
+    0.7787197398989176,
+    2.391888695261116,
+    0.06834075399754656,
+    1.1249356468065828,
+    7.849713728872812,
+    3.5693994906793822,
+    3.7913386376030993,
+    2.493259032378395,
+    3.6787962076737317,
+    0.9632910717292924,
+    3.1832294457962775,
+    2.2245987169047834,
+    1.2028446227684617,
+    5.5275836735253705,
+    1.6529661249274956,
+    3.6042615493849435,
+    1.5989301611914652,
+    4.29590270060032,
+    0.7787197398989176,
+    2.391888695261116,
+    0.06834075399754656,
+    1.1249356468065828,
+    7.849713728872812,
+    3.5693994906793822,
+    3.7913386376030993,
+    2.493259032378395,
+    3.6787962076737317,
+    0.9632910717292924,
+    3.1832294457962775,
+    2.2245987169047834,
+    1.2028446227684617,
+    5.5275836735253705,
+    1.6529661249274956,
+    3.6042615493849435
+  ],
+  "tiles": {
+    "water": "tiles/tekesi_bagua/water.png",
+    "veg": "tiles/tekesi_bagua/veg.png",
+    "dem": "tiles/tekesi_bagua/dem.png",
+    "streets": "tiles/tekesi_bagua/streets.png",
+    "truecolor": "tiles/tekesi_bagua/truecolor.png"
+  },
+  "hashes": {
+    "water": "45f267f73d1167fec33da737d2c2ad6f98ce55e292375bd1a3f76e3e124da38d",
+    "veg": "a088f1ac78d3a72d4e2bdcf07bc5c7a99b1905843134c0b3f53d16c021ac9163",
+    "dem": "c878de5993a01281f6d0056fd740501780d9496021994fa70ad4c9fe497758fe",
+    "streets": "c672fd5202b8caec85580717c047baa4a6e2462f235aa30a1903745a17250050",
+    "truecolor": "c42b24fea0d004a4581d73ae2428baa334dd4799f74020d8c4373e3933068c00"
+  }
+}

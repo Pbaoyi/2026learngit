@@ -1,0 +1,5 @@
+-r requirements-analysis.txt
+osmnx>=2.1,<2.2
+shapely>=2.0,<3
+pyogrio>=0.9,<1
+geopandas>=1,<2

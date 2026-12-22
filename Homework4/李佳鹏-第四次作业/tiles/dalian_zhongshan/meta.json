@@ -1,0 +1,142 @@
+{
+  "id": "dalian_zhongshan",
+  "group": "放射/环形/奇观拓扑系",
+  "city": "大连",
+  "district": "中山广场",
+  "name": "大连 · 中山广场",
+  "lon": 121.63883,
+  "lat": 38.92077,
+  "epsg": 32651,
+  "aliases": [
+    "中山广场",
+    "大连中山广场",
+    "滨城",
+    "大连",
+    "大连市"
+  ],
+  "poi": "大连中山广场",
+  "fact": "多条街道汇向圆形中山广场，路网图能直接显示它们的放射关系。",
+  "anchor": "大连中山广场",
+  "source": "https://mapcarta.com/W219328608",
+  "date_window": "2025-04-01/2025-10-31",
+  "phase1_version": "citydna-1.1",
+  "window_m": 3600,
+  "bounds_utm": [
+    380200.20174928615,
+    4307065.079763208,
+    383800.20174928615,
+    4310665.079763208
+  ],
+  "s2": {
+    "id": "S2C_MSIL2A_20251027T024831_R132_T51SUD_20251027T060911",
+    "date": "2025-10-27",
+    "pb": 5.11,
+    "offset": -1000,
+    "cloud_scene_pct": 0.010456,
+    "epsg": 32651,
+    "target_epsg": 32651,
+    "width_m": 3600,
+    "collection": "sentinel-2-l2a",
+    "scale": 0.0001,
+    "origin": "Planetary Computer",
+    "valid_pct": 99.97530864197532
+  },
+  "s2_date": "2025-10-27",
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "ids": [
+      "Copernicus_DSM_COG_10_N38_00_E121_00_DEM"
+    ],
+    "grid_m": 30,
+    "epsg": 32651,
+    "method": "Horn 3x3 with 30 m halo",
+    "origin": "Planetary Computer"
+  },
+  "road_source": {
+    "origin": "overpass",
+    "host": "overpass.openstreetmap.fr",
+    "cache_key": "011c66ddc9320960",
+    "timestamp": "2026-12-19T10:11:51Z",
+    "epsg": 32651,
+    "width_m": 3600,
+    "nodes": 940,
+    "dead_ends": 81,
+    "clipped_segments": 1537,
+    "length_m": 173182.489350867,
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "spectral_qa": {
+    "valid_pct": 99.97530864197532,
+    "water_area_m2": 1368900,
+    "water_perimeter_m": 130480
+  },
+  "reused_png": [],
+  "gcj": [
+    121.64380266201333,
+    38.92157862355369
+  ],
+  "raw_dna": {
+    "ndvi": 0.2197628617286682,
+    "water_pct": 10.565108668807113,
+    "water_lsi": 31.459596949278307,
+    "built_pct": 58.59239935786614,
+    "slope_deg": 5.15171480178833,
+    "grid_order": 0.047443293168826006,
+    "road_density": 13.362846400529861,
+    "dead_end_pct": 8.617021276595745,
+    "entropy": 3.4792753686757973,
+    "elev_std": 30.237533569335938
+  },
+  "rose": [
+    3.042603336552712,
+    1.5359904230175434,
+    1.895074403311651,
+    2.198860968505687,
+    1.0131396457798023,
+    3.1951005043149285,
+    2.5879132034970094,
+    5.888138606256392,
+    3.6340643299328943,
+    5.9470590245082215,
+    2.3406266721042708,
+    3.2157730998725667,
+    1.5667833169999774,
+    2.2493864655586306,
+    1.8835205604443128,
+    1.8622978907068481,
+    3.8941040522861763,
+    2.0495634963503817,
+    3.042603336552712,
+    1.5359904230175434,
+    1.895074403311651,
+    2.198860968505687,
+    1.0131396457798023,
+    3.1951005043149285,
+    2.5879132034970094,
+    5.888138606256392,
+    3.6340643299328943,
+    5.9470590245082215,
+    2.3406266721042708,
+    3.2157730998725667,
+    1.5667833169999774,
+    2.2493864655586306,
+    1.8835205604443128,
+    1.8622978907068481,
+    3.8941040522861763,
+    2.0495634963503817
+  ],
+  "tiles": {
+    "water": "tiles/dalian_zhongshan/water.png",
+    "veg": "tiles/dalian_zhongshan/veg.png",
+    "dem": "tiles/dalian_zhongshan/dem.png",
+    "streets": "tiles/dalian_zhongshan/streets.png",
+    "truecolor": "tiles/dalian_zhongshan/truecolor.png"
+  },
+  "hashes": {
+    "water": "35f86362ce35e8233996aab0abc094fb98d7aa7339814e2b27f1bd07172039d7",
+    "veg": "3610d52305bf20c0cfe8ee956f8cec80b0682c508918850461fabd2da85234cc",
+    "dem": "5857b6c0ea5706a40dae5e05177208c8878cdedbf83257847cb46df50d44bac2",
+    "streets": "c8071999d34e3199a6befba34be69865d843c5a90a96fba7e1961cf13b27d325",
+    "truecolor": "71d72dfcce86e22905ae1be7b6f9addfb8cd00e5f4a58b61dcbd83dbf3c24f6e"
+  }
+}
