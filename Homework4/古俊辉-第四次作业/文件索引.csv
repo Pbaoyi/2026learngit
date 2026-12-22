@@ -1,0 +1,92 @@
+﻿提交相对路径,文件用途,原项目相对位置或整理来源,整理方式,字节,像素宽,像素高,压缩包内路径
+data/空间数据与统计表.zip,空间图层、明细和统计表，共42个文件,原提交目录 data,ZIP 无损压缩,5040355,,,
+01_研究报告/README.md,书面版报告正文，可在线阅读,docs/waterfront_final_course_report.md,省略空白封面栏，添加版本提示并调整图文内链；更新轻量版链接,43968,,,
+02_成果图/01_课堂主图/01_城市水系.webp,西湖、钱塘江、京杭大运河、余杭塘河、上塘河,outputs/presentations/waterfront_restructured/figures/water.png,原件副本；原像素尺寸 WebP 无损,188706,2100,1590,
+02_成果图/01_课堂主图/02_活动中心与临水带.webp,紫色为活动候选区，浅绿为距岸不足 1 km 的网格,outputs/presentations/waterfront_restructured/figures/centers.png,原件副本；原像素尺寸 WebP 无损,222890,2100,1590,
+02_成果图/01_课堂主图/03_一湖四河岸距分层.webp,由近到远依次为深绿、绿、浅绿、浅黄，斜线表示无可用陆地位置,outputs/presentations/waterfront_story/figures/08_shore_bands.png,原件副本；原像素尺寸 WebP 无损,111380,2100,1590,
+02_成果图/01_课堂主图/04_活动距离梯度.webp,第 9 页完整图表 · 一湖四河三项中位数及人口有效覆盖筛选,outputs/presentations/waterfront_four_layers_22/preview/p9.png,原件副本；原像素尺寸 WebP 无损,93024,1600,900,
+02_成果图/01_课堂主图/05_分水体商业梯度.webp,第 10 页完整图表 · 各水体独立分组的商业核密度均值,outputs/presentations/waterfront_four_layers_22/preview/p10.png,原件副本；原像素尺寸 WebP 无损,64808,1600,900,
+02_成果图/01_课堂主图/06_双荡弄直线范围.webp,第 12 页完整图表 · 公交站点编号和站点位置,outputs/presentations/waterfront_four_layers_22/preview/p12.png,原件副本；原像素尺寸 WebP 无损,260538,1600,900,
+02_成果图/01_课堂主图/07_双荡弄网络对照.webp,第 13 页完整图表 · 同一站点的直线距离与步行距离,outputs/presentations/waterfront_four_layers_22/preview/p13.png,原件副本；原像素尺寸 WebP 无损,319294,1600,900,
+02_成果图/01_课堂主图/08_高需求联合接驳.webp,"第 15 页完整图表 · 1,034 个可判网格中的公交与地铁接驳",outputs/presentations/waterfront_four_layers_22/preview/p15.png,原件副本；原像素尺寸 WebP 无损,178294,1600,900,
+02_成果图/01_课堂主图/09_临水与远水对照.webp,第 16 页完整图表 · 各距离组内双零站占可判网格的比例,outputs/presentations/waterfront_four_layers_22/preview/p16.png,原件副本；原像素尺寸 WebP 无损,87856,1600,900,
+02_成果图/01_课堂主图/10_跨河绕行筛查.webp,第 17 页完整图表 · 388 个起始网格、128 个存在候选、82 个存在绕行线索,outputs/presentations/waterfront_four_layers_22/preview/p17.png,原件副本；原像素尺寸 WebP 无损,101260,1600,900,
+02_成果图/01_课堂主图/11_余杭塘河步行通道情景.webp,塘萍路与西斗门路两岸路线，现状与模拟情景四联图,outputs/presentations/waterfront_four_layers_22/work/tangping.png,原件副本；原像素尺寸 WebP 无损,703966,4120,4386,
+02_成果图/02_报告九图/01_研究区水系与桥梁.webp,图1 杭州中心城区工作边界、地表水系与桥梁步行证据,data/interim/hydro_pedestrian_network/water_bridges.png,原件副本；原像素尺寸 WebP 近无损,728488,4800,2910,
+02_成果图/02_报告九图/02_四河岸距梯度.webp,图2 最近岸距与人口密度、商业核密度、夜光辐亮度的网格分布,outputs/figures/waterfront_final/01_waterway_activity_gradient_revised.png,原件副本；原像素尺寸 WebP 无损,184528,4800,2580,
+02_成果图/02_报告九图/03_滨水空间结构.webp,图3 四条主要水系周边的城市活动分布及候选中心,data/interim/stage7C_spatial_inequality/02_waterfront_spatial_structure.png,原件副本；原像素尺寸 WebP 近无损,758872,4800,2310,
+02_成果图/02_报告九图/04_候选桥位.webp,图4 四河重点核查桥位及其周边活动条件,data/interim/stage7B_network_scenarios/bridge_candidate_map.png,原件副本；原像素尺寸 WebP 无损,338490,4800,2700,
+02_成果图/02_报告九图/05_三套网络连通性.webp,图5 三套步行网络的空间连通结构与最大弱连通分量,data/interim/stage7B_network_scenarios/network_scenario_comparison.png,原件副本；原像素尺寸 WebP 近无损,1808992,4800,2280,
+02_成果图/02_报告九图/06_固定站对路径.webp,图6 保留与移除指定跨水通道的三组固定站对路径,data/interim/stage7B_network_scenarios/pilot_route_comparison.png,原件副本；原像素尺寸 WebP 无损,502536,4800,2460,
+02_成果图/02_报告九图/07_中北桥自由选站.webp,图7 中北桥两岸居民需求网格代表点的自由选站试验,outputs/figures/waterfront_final/04_local_bridge_accessibility_effect_revised.png,原件副本；原像素尺寸 WebP 无损,508368,4800,2580,
+02_成果图/02_报告九图/08_高需求联合接驳.webp,图8 高人口密度或高商业集聚网格的公交、地铁联合接驳,data/interim/stage7C_spatial_inequality/03_transit_spatial_mismatch.png,原件副本；原像素尺寸 WebP 无损,428694,4800,2580,
+02_成果图/02_报告九图/09_综合空间诊断.webp,图9 高需求双零站网格、临水候选片区与已有跨水路径证据,data/interim/stage7C_spatial_inequality/05_integrated_spatial_diagnosis.png,原件副本；原像素尺寸 WebP 无损,439068,4800,2580,
+02_成果图/03_空间分析/01_研究边界.webp,工作边界与底图,data/interim/boundary_digitization/boundary_preview.png,原件副本；原像素尺寸 WebP 近无损,1805394,2622,1320,
+02_成果图/03_空间分析/02_分析网格.webp,500 m 规则网格及裁剪边缘,data/interim/grid_500m/grid_500m_preview.png,原件副本；原像素尺寸 WebP 无损,109692,3190,1694,
+02_成果图/03_空间分析/03_综合指标.webp,多源指标空间分布与缺失情况,data/interim/indicators/grid_500m_integrated_preview.png,原件副本；原像素尺寸 WebP 无损,259446,3875,2250,
+02_成果图/03_空间分析/04_步行接驳.webp,原始步行路网 S1 的站点接驳机会,data/interim/network/walk_access_preview.png,原件副本；原像素尺寸 WebP 近无损,1014544,3432,2106,
+02_成果图/03_空间分析/05_商业核密度.webp,商业设施与高斯核密度,data/interim/polycentric/figures/commercial_kde_preview.png,原件副本；原像素尺寸 WebP 无损,139512,3000,2460,
+02_成果图/03_空间分析/06_商业与夜光.webp,商业与夜光高值重叠区域,data/interim/polycentric/figures/commercial_nightlights_overlap.png,原件副本；原像素尺寸 WebP 无损,96876,3180,2460,
+02_成果图/03_空间分析/07_候选中心.webp,三处城市活动候选区,data/interim/polycentric/figures/polycentric_structure_preview.png,原件副本；原像素尺寸 WebP 无损,175828,3960,2400,
+02_成果图/03_空间分析/08_全局自相关.webp,五项全局自相关对照,data/interim/stage5_integrated/figures/01_stage5A_global_moran.png,原件副本；原像素尺寸 WebP 无损,78214,3480,2070,
+02_成果图/03_空间分析/09_局部集聚.webp,人口、商业和夜光局部集聚,data/interim/spatial_autocorrelation/figures/lisa_population_commercial_nightlights.png,原件副本；原像素尺寸 WebP 无损,155904,4800,2040,
+02_成果图/03_空间分析/10_六方向关联.webp,双变量局部空间关联,data/interim/stage5_integrated/figures/03_stage5B_local_moran_six_panels.png,原件副本；原像素尺寸 WebP 无损,320412,5310,3390,
+02_成果图/03_空间分析/11_同格错配.webp,六方向同格组合统计,data/interim/stage5_integrated/figures/04_same_grid_mismatch_comparison.png,原件副本；原像素尺寸 WebP 无损,89330,3780,2130,
+02_成果图/03_空间分析/12_中心和集聚.webp,候选中心与局部集聚对照,data/interim/stage5_integrated/figures/05_centers_and_local_clusters.png,原件副本；原像素尺寸 WebP 无损,257512,4050,3450,
+02_成果图/04_中北桥复核/01_固定站对新旧路径.webp,同一站对在原 S3 与更新路网中的绕行路线,data/interim/zhongbei_paired_recheck/01_fixed_pair.png,原件副本；原像素尺寸 WebP 无损,530192,3840,3840,
+02_成果图/04_中北桥复核/02_同起点去不同站.webp,甲、乙两点到指定站与最近站,data/interim/zhongbei_paired_recheck/02_same_origins.png,原件副本；原像素尺寸 WebP 无损,548416,4500,3675,
+02_成果图/04_中北桥复核/03_最近站路线.webp,两岸代表点自由选站路径及缺失标记,data/interim/zhongbei_paired_recheck/03_nearest_routes.png,原件副本；原像素尺寸 WebP 无损,710796,4500,3960,
+02_成果图/README.md,图名、像素尺寸与分组索引,提交版索引,整理；更新轻量版链接,5871,,,
+README.md,作业首页,提交版索引,整理；更新轻量版链接,3096,,,
+data/README.md,数据口径、字段含义及来源,提交版索引,整理；更新轻量版链接,4526,,,
+data/空间数据与统计表.zip,工作边界和边界不确定性,data/interim/boundary_digitization/boundary_digitized_draft.gpkg,原件副本；大小为解压后字节数,102400,,,interim/boundary_digitization/boundary_digitized_draft.gpkg
+data/空间数据与统计表.zip,工作边界和边界不确定性,data/interim/boundary_digitization/boundary_uncertainty.gpkg,原件副本；大小为解压后字节数,172032,,,interim/boundary_digitization/boundary_uncertainty.gpkg
+data/空间数据与统计表.zip,500 m 完整网格及裁剪网格,data/interim/grid_500m/grid_500m.gpkg,原件副本；大小为解压后字节数,2129920,,,interim/grid_500m/grid_500m.gpkg
+data/空间数据与统计表.zip,500 m 完整网格及裁剪网格,data/interim/grid_500m/grid_500m_summary.csv,原件副本；大小为解压后字节数,1995,,,interim/grid_500m/grid_500m_summary.csv
+data/空间数据与统计表.zip,水体与水系线、步行路网检查,data/interim/hydro_pedestrian_network/hydro.gpkg,原件副本；大小为解压后字节数,3932160,,,interim/hydro_pedestrian_network/hydro.gpkg
+data/空间数据与统计表.zip,水体与水系线、步行路网检查,data/interim/hydro_pedestrian_network/network_comparison.csv,原件副本；大小为解压后字节数,438,,,interim/hydro_pedestrian_network/network_comparison.csv
+data/空间数据与统计表.zip,水体与水系线、步行路网检查,data/interim/hydro_pedestrian_network/port_repairs.csv,原件副本；大小为解压后字节数,26898,,,interim/hydro_pedestrian_network/port_repairs.csv
+data/空间数据与统计表.zip,人口、商业、夜光与接驳指标,data/interim/indicators/grid_500m_indicator_summary.csv,原件副本；大小为解压后字节数,2007,,,interim/indicators/grid_500m_indicator_summary.csv
+data/空间数据与统计表.zip,人口、商业、夜光与接驳指标,data/interim/indicators/grid_500m_integrated_indicators.gpkg,原件副本；大小为解压后字节数,3452928,,,interim/indicators/grid_500m_integrated_indicators.gpkg
+data/空间数据与统计表.zip,人口、商业、夜光与接驳指标,data/interim/indicators/grid_500m_nightlights_summary.csv,原件副本；大小为解压后字节数,2220,,,interim/indicators/grid_500m_nightlights_summary.csv
+data/空间数据与统计表.zip,候选中心识别与统计,data/interim/polycentric/polycentric_sensitivity_summary.csv,原件副本；大小为解压后字节数,5532,,,interim/polycentric/polycentric_sensitivity_summary.csv
+data/空间数据与统计表.zip,候选中心识别与统计,data/interim/polycentric/urban_activity_center_candidates.gpkg,原件副本；大小为解压后字节数,188416,,,interim/polycentric/urban_activity_center_candidates.gpkg
+data/空间数据与统计表.zip,候选中心识别与统计,data/interim/polycentric/urban_center_statistics.csv,原件副本；大小为解压后字节数,4445,,,interim/polycentric/urban_center_statistics.csv
+data/空间数据与统计表.zip,阶段五空间统计与错配汇总,data/interim/stage5_integrated/stage5A_global_moran_comparison.csv,原件副本；大小为解压后字节数,1514,,,interim/stage5_integrated/stage5A_global_moran_comparison.csv
+data/空间数据与统计表.zip,阶段五空间统计与错配汇总,data/interim/stage5_integrated/stage5A_local_cluster_comparison.csv,原件副本；大小为解压后字节数,10253,,,interim/stage5_integrated/stage5A_local_cluster_comparison.csv
+data/空间数据与统计表.zip,阶段五空间统计与错配汇总,data/interim/stage5_integrated/stage5B_local_significance_comparison.csv,原件副本；大小为解压后字节数,1118,,,interim/stage5_integrated/stage5B_local_significance_comparison.csv
+data/空间数据与统计表.zip,阶段五空间统计与错配汇总,data/interim/stage5_integrated/stage5B_same_grid_mismatch_comparison.csv,原件副本；大小为解压后字节数,3789,,,interim/stage5_integrated/stage5B_same_grid_mismatch_comparison.csv
+data/空间数据与统计表.zip,阶段五空间统计与错配汇总,data/interim/stage5_integrated/stage5B_sensitivity_comparison.csv,原件副本；大小为解压后字节数,34253,,,interim/stage5_integrated/stage5B_sensitivity_comparison.csv
+data/空间数据与统计表.zip,阶段五空间统计与错配汇总,data/interim/stage5_integrated/stage5B_six_direction_comparison.csv,原件副本；大小为解压后字节数,4200,,,interim/stage5_integrated/stage5B_six_direction_comparison.csv
+data/空间数据与统计表.zip,阶段五空间统计与错配汇总,data/interim/stage5_integrated/stage5B_six_direction_global_correction.csv,原件副本；大小为解压后字节数,1573,,,interim/stage5_integrated/stage5B_six_direction_global_correction.csv
+data/空间数据与统计表.zip,阶段五空间统计与错配汇总,data/interim/stage5_integrated/stage5_center_cluster_comparison.csv,原件副本；大小为解压后字节数,5309,,,interim/stage5_integrated/stage5_center_cluster_comparison.csv
+data/空间数据与统计表.zip,书面版桥梁核实、情景与固定站对,data/interim/stage7B_network_scenarios/bridge_candidate_shortlist.csv,原件副本；大小为解压后字节数,4332,,,interim/stage7B_network_scenarios/bridge_candidate_shortlist.csv
+data/空间数据与统计表.zip,书面版桥梁核实、情景与固定站对,data/interim/stage7B_network_scenarios/bridge_verification_log.csv,原件副本；大小为解压后字节数,8313,,,interim/stage7B_network_scenarios/bridge_verification_log.csv
+data/空间数据与统计表.zip,书面版桥梁核实、情景与固定站对,data/interim/stage7B_network_scenarios/network_scenario_comparison.csv,原件副本；大小为解压后字节数,511,,,interim/stage7B_network_scenarios/network_scenario_comparison.csv
+data/空间数据与统计表.zip,书面版桥梁核实、情景与固定站对,data/interim/stage7B_network_scenarios/pilot_route_analysis.csv,原件副本；大小为解压后字节数,13827,,,interim/stage7B_network_scenarios/pilot_route_analysis.csv
+data/空间数据与统计表.zip,四河综合诊断与局部实验,data/interim/stage7C_spatial_inequality/integrated_grid_diagnosis.gpkg,原件副本；大小为解压后字节数,3555328,,,interim/stage7C_spatial_inequality/integrated_grid_diagnosis.gpkg
+data/空间数据与统计表.zip,四河综合诊断与局部实验,data/interim/stage7C_spatial_inequality/local_bridge_accessibility.csv,原件副本；大小为解压后字节数,10469,,,interim/stage7C_spatial_inequality/local_bridge_accessibility.csv
+data/空间数据与统计表.zip,四河综合诊断与局部实验,data/interim/stage7C_spatial_inequality/priority_areas_summary.csv,原件副本；大小为解压后字节数,1963,,,interim/stage7C_spatial_inequality/priority_areas_summary.csv
+data/空间数据与统计表.zip,四河综合诊断与局部实验,data/interim/stage7C_spatial_inequality/river_activity_comparison.csv,原件副本；大小为解压后字节数,7137,,,interim/stage7C_spatial_inequality/river_activity_comparison.csv
+data/空间数据与统计表.zip,四河综合诊断与局部实验,data/interim/stage7C_spatial_inequality/transit_joint_mismatch_summary.csv,原件副本；大小为解压后字节数,71503,,,interim/stage7C_spatial_inequality/transit_joint_mismatch_summary.csv
+data/空间数据与统计表.zip,四河综合诊断与局部实验,data/interim/stage7C_spatial_inequality/waterway_gradient_statistics.csv,原件副本；大小为解压后字节数,2117,,,interim/stage7C_spatial_inequality/waterway_gradient_statistics.csv
+data/空间数据与统计表.zip,中北桥局部更新与复核,data/interim/zhongbei_paired_recheck/checks.json,原件副本；大小为解压后字节数,2628,,,interim/zhongbei_paired_recheck/checks.json
+data/空间数据与统计表.zip,中北桥局部更新与复核,data/interim/zhongbei_paired_recheck/free_choice_old_new.csv,原件副本；大小为解压后字节数,14741,,,interim/zhongbei_paired_recheck/free_choice_old_new.csv
+data/空间数据与统计表.zip,中北桥局部更新与复核,data/interim/zhongbei_paired_recheck/paths.csv,原件副本；大小为解压后字节数,45179,,,interim/zhongbei_paired_recheck/paths.csv
+data/空间数据与统计表.zip,中北桥局部更新与复核,data/interim/zhongbei_paired_recheck/routes.geojson,原件副本；大小为解压后字节数,179278,,,interim/zhongbei_paired_recheck/routes.geojson
+data/空间数据与统计表.zip,中北桥局部更新与复核,data/interim/zhongbei_paired_recheck/same_origin.csv,原件副本；大小为解压后字节数,4482,,,interim/zhongbei_paired_recheck/same_origin.csv
+data/空间数据与统计表.zip,中北桥局部更新与复核,data/interim/zhongbei_paired_recheck/station_pair_old_new.csv,原件副本；大小为解压后字节数,487,,,interim/zhongbei_paired_recheck/station_pair_old_new.csv
+data/空间数据与统计表.zip,中北桥局部更新与复核,data/interim/zhongbei_paired_recheck/updated_ways.csv,原件副本；大小为解压后字节数,5524,,,interim/zhongbei_paired_recheck/updated_ways.csv
+data/字段说明/grid_500m_indicator_dictionary.md,原研究字段字典,docs/grid_500m_indicator_dictionary.md,原件副本,6251,,,
+data/字段说明/integrated_indicator_dictionary.md,原研究字段字典,docs/integrated_indicator_dictionary.md,原件副本,5211,,,
+data/字段说明/pedestrian_network_data_dictionary.md,原研究字段字典,docs/pedestrian_network_data_dictionary.md,原件副本,6494,,,
+data/字段说明/polycentric_indicator_dictionary.md,原研究字段字典,docs/polycentric_indicator_dictionary.md,原件副本,5896,,,
+data/字段说明/spatial_autocorrelation_dictionary.md,原研究字段字典,docs/spatial_autocorrelation_dictionary.md,原件副本,5765,,,
+data/来源登记.csv,主线数据产品与归属,docs/data_sources.csv,摘取相关记录和来源字段,2069,,,
+data/课堂版/bands.csv,一湖四河网格、汇总与候选清单,outputs/presentations/waterfront_restructured/evidence/bands.csv,原件副本,5325,,,
+data/空间数据与统计表.zip,一湖四河网格、汇总与候选清单,outputs/presentations/waterfront_restructured/evidence/grid.csv,原件副本；大小为解压后字节数,3813786,,,课堂版/grid.csv
+data/课堂版/near_candidates.csv,一湖四河网格、汇总与候选清单,outputs/presentations/waterfront_restructured/evidence/near_candidates.csv,原件副本,25484,,,
+data/课堂版/余杭塘河情景_按汇报摘录.csv,余杭塘河指定站路径对照,outputs/presentations/waterfront_four_layers_22/scripts/guide.json,按课件原图、讲解记录与站点说明转录，非模型原始明细,372,,,
+data/空间数据与统计表.zip,双荡弄 800 m 公交站点及路径,outputs/presentations/waterfront_bus800/bus_stops_800m.csv,原件副本；大小为解压后字节数,2557,,,课堂版/双荡弄/bus_stops_800m.csv
+data/空间数据与统计表.zip,双荡弄 800 m 公交站点及路径,outputs/presentations/waterfront_bus800/evidence/routes_32651.json,原件副本；大小为解压后字节数,18868,,,课堂版/双荡弄/routes_32651.json
+data/空间数据与统计表.zip,双荡弄 800 m 公交站点及路径,outputs/presentations/waterfront_bus800/evidence/verification.json,原件副本；大小为解压后字节数,649,,,课堂版/双荡弄/verification.json
