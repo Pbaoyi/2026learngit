@@ -1,0 +1,50 @@
+{
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "write_to": "weather_daily",
+  "auto_create": true,
+  "schema": {
+    "columns": [
+      {
+        "name": "source_id",
+        "type": "TEXT"
+      },
+      {
+        "name": "observed_at",
+        "type": "TEXT"
+      },
+      {
+        "name": "temp_c",
+        "type": "REAL"
+      },
+      {
+        "name": "ds",
+        "type": "TEXT"
+      },
+      {
+        "name": "snapshot_at",
+        "type": "TEXT"
+      }
+    ],
+    "primary_key": [
+      "ds",
+      "source_id",
+      "snapshot_at"
+    ]
+  },
+  "mapping": {
+    "source_id": "id",
+    "observed_at": "date",
+    "temp_c": "temp"
+  },
+  "required": [
+    "id",
+    "date"
+  ],
+  "types": {
+    "temp_c": "float"
+  },
+  "dedupe_on": [
+    "source_id"
+  ]
+}

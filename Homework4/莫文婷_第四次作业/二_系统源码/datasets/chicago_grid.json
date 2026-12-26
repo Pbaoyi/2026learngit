@@ -1,0 +1,104 @@
+{
+  "id": "chicago_grid",
+  "name": "格网与遥感特征",
+  "description": "884 个 H3 r8 格网关联边界、辖区和三项影像特征。",
+  "source": "本地 H3 格网与 Esri World Imagery 影像采样",
+  "source_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+  "license": "格网为本地处理结果，影像特征沿用来源条款。",
+  "granularity": "H3 r8 六边形",
+  "cadence": "格网或影像变更后重算",
+  "documented_lag_days": null,
+  "keys": [
+    "ds",
+    "cell"
+  ],
+  "fields": [
+    {
+      "name": "ds",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "数据集标识"
+    },
+    {
+      "name": "cell",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "H3 第 8 级格号"
+    },
+    {
+      "name": "lat",
+      "type": "REAL",
+      "unit": "度",
+      "nullable": false,
+      "note": "纬度"
+    },
+    {
+      "name": "lon",
+      "type": "REAL",
+      "unit": "度",
+      "nullable": false,
+      "note": "经度"
+    },
+    {
+      "name": "boundary",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "GeoJSON 格网边界"
+    },
+    {
+      "name": "area_m2",
+      "type": "REAL",
+      "unit": "平方米",
+      "nullable": false,
+      "note": "格网面积"
+    },
+    {
+      "name": "beat",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": true,
+      "note": "巡区编号"
+    },
+    {
+      "name": "district",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": true,
+      "note": "警区编号"
+    },
+    {
+      "name": "brightness",
+      "type": "REAL",
+      "unit": null,
+      "nullable": true,
+      "note": "影像亮度"
+    },
+    {
+      "name": "greenness",
+      "type": "REAL",
+      "unit": null,
+      "nullable": true,
+      "note": "影像绿度"
+    },
+    {
+      "name": "builtup",
+      "type": "REAL",
+      "unit": null,
+      "nullable": true,
+      "note": "建成占比"
+    }
+  ],
+  "serves": [
+    "地图",
+    "预测量",
+    "布防优化"
+  ],
+  "tables": [
+    "grid_cells"
+  ],
+  "files": [],
+  "quality_gates": {}
+}

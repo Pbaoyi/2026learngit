@@ -1,0 +1,8 @@
+本目录未包含原始 CSV。
+
+python run.py demo 从零重建数据库需要两个文件：
+  incidents_flat.csv
+  grid_cells.csv
+
+来源：City of Chicago 开放数据，dataset ijzp-q8t2。
+若只需运行系统（python run.py serve），不重建数据，则无需这两个文件。

@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研判工作台 · 芝加哥</title><link rel="stylesheet" href="/web/app.css"><script defer src="/web/auth.js"></script><script defer src="/web/labels.js"></script><script defer src="/web/app.js"></script></head>
+<body data-transport="EventSource"><header><strong>芝加哥 · 警情研判</strong><nav><a aria-current="page" href="/">工作台</a><a href="/board.html">看板</a><a href="/map.html">风险地图</a><a href="/compare.html">对比</a><a href="/analysis.html">研判分析</a><a href="/audit.html">审计</a><a href="/models.html">模型</a><a href="/data.html">数据</a><a href="/ask.html">问答</a></nav><span class="who"><b id="who"></b><button id="logout" class="ghost">退出</button></span></header>
+<main><h1>班次研判工作台</h1><div class="livebar"><span id="meta">正在读取数据截至日期与快照…</span><span id="link-state" role="status">实时连接中</span></div><p>公开源通常滞后约 8 天。近期计数未校正，可能偏低。</p>
+<div class="kpis" id="kpis"></div>
+<div class="columns"><section><h2>本班次布防建议</h2><table><thead><tr><th>格子</th><th>警区</th><th>预测报案数</th><th>等级</th></tr></thead><tbody id="risk"></tbody></table><p id="risk-status" role="status">正在载入班次预测…</p></section>
+<section><h2>进行中与待处置</h2><div id="alerts"></div><p id="alert-status" role="status">正在载入预警…</p></section></div><div popover="manual" id="toast" hidden role="status"></div></main>
+<dialog id="notice"><h2>数据时效说明</h2><p>本系统基于公开报案数据，存在约 8 天发布延迟，定位为<strong>研判与规划工具</strong>，非实时预警。</p><form method="dialog"><button>进入工作台</button></form></dialog></body></html>

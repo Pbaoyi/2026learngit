@@ -1,0 +1,314 @@
+{
+  "id": "chicago_model",
+  "name": "派生模型与研判结果",
+  "description": "基准预测共 21,216 条（884 格 × 24 班次），另含核密度、扫描簇和预警工单。",
+  "source": "本地推理、核密度、时空扫描与预警作业",
+  "source_url": "",
+  "license": "本项目派生结果，使用时遵循上游数据条款。",
+  "granularity": "格网班次、格网、扫描簇、工单",
+  "cadence": "随各作业运行或工单流转更新",
+  "documented_lag_days": null,
+  "keys": [
+    "shift_risk.ds",
+    "shift_risk.cutoff",
+    "shift_risk.cell",
+    "shift_risk.shift_start",
+    "cell_kde.ds",
+    "cell_kde.cutoff",
+    "cell_kde.cell",
+    "scan_clusters.ds",
+    "scan_clusters.run_at",
+    "scan_clusters.cluster_id",
+    "alerts.ds",
+    "alerts.id"
+  ],
+  "fields": [
+    {
+      "name": "shift_risk.ds",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "数据集标识"
+    },
+    {
+      "name": "shift_risk.cutoff",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "数据截止时刻"
+    },
+    {
+      "name": "shift_risk.cell",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "H3 第 8 级格号"
+    },
+    {
+      "name": "shift_risk.shift_start",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "班次开始"
+    },
+    {
+      "name": "shift_risk.shift_end",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "班次结束"
+    },
+    {
+      "name": "shift_risk.score",
+      "type": "REAL",
+      "unit": "起",
+      "nullable": false,
+      "note": "班次预计报案量"
+    },
+    {
+      "name": "shift_risk.lower",
+      "type": "INTEGER",
+      "unit": "起",
+      "nullable": false,
+      "note": "预测区间下限"
+    },
+    {
+      "name": "shift_risk.upper",
+      "type": "INTEGER",
+      "unit": "起",
+      "nullable": false,
+      "note": "预测区间上限"
+    },
+    {
+      "name": "shift_risk.reason",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "依据与分解（JSON）"
+    },
+    {
+      "name": "shift_risk.model_version",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "推理模型版本"
+    },
+    {
+      "name": "shift_risk.created_at",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "生成时间"
+    },
+    {
+      "name": "cell_kde.ds",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "数据集标识"
+    },
+    {
+      "name": "cell_kde.cutoff",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "数据截止时刻"
+    },
+    {
+      "name": "cell_kde.cell",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "H3 第 8 级格号"
+    },
+    {
+      "name": "cell_kde.density",
+      "type": "REAL",
+      "unit": null,
+      "nullable": false,
+      "note": "按峰值归一化的核密度"
+    },
+    {
+      "name": "scan_clusters.ds",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "数据集标识"
+    },
+    {
+      "name": "scan_clusters.run_at",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "扫描批次时间"
+    },
+    {
+      "name": "scan_clusters.cluster_id",
+      "type": "INTEGER",
+      "unit": null,
+      "nullable": false,
+      "note": "批次内聚类编号"
+    },
+    {
+      "name": "scan_clusters.cells",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "成员格号数组（JSON）"
+    },
+    {
+      "name": "scan_clusters.t_start",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "扫描窗口开始"
+    },
+    {
+      "name": "scan_clusters.t_end",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "扫描窗口结束"
+    },
+    {
+      "name": "scan_clusters.observed",
+      "type": "INTEGER",
+      "unit": "起",
+      "nullable": false,
+      "note": "观测报案数"
+    },
+    {
+      "name": "scan_clusters.expected",
+      "type": "REAL",
+      "unit": "起",
+      "nullable": false,
+      "note": "期望报案数"
+    },
+    {
+      "name": "scan_clusters.rr",
+      "type": "REAL",
+      "unit": null,
+      "nullable": false,
+      "note": "相对风险"
+    },
+    {
+      "name": "scan_clusters.p_value",
+      "type": "REAL",
+      "unit": null,
+      "nullable": false,
+      "note": "蒙特卡洛检验 p 值"
+    },
+    {
+      "name": "scan_clusters.center_lat",
+      "type": "REAL",
+      "unit": "度",
+      "nullable": true,
+      "note": "中心纬度"
+    },
+    {
+      "name": "scan_clusters.center_lon",
+      "type": "REAL",
+      "unit": "度",
+      "nullable": true,
+      "note": "中心经度"
+    },
+    {
+      "name": "scan_clusters.radius_m",
+      "type": "REAL",
+      "unit": "米",
+      "nullable": false,
+      "note": "扫描半径"
+    },
+    {
+      "name": "alerts.ds",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "数据集标识"
+    },
+    {
+      "name": "alerts.id",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "工单编号"
+    },
+    {
+      "name": "alerts.cell",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "H3 第 8 级格号"
+    },
+    {
+      "name": "alerts.rule_id",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "触发规则编号"
+    },
+    {
+      "name": "alerts.state",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "工单状态"
+    },
+    {
+      "name": "alerts.level",
+      "type": "INTEGER",
+      "unit": null,
+      "nullable": false,
+      "note": "预警等级"
+    },
+    {
+      "name": "alerts.owner",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": true,
+      "note": "工单负责人"
+    },
+    {
+      "name": "alerts.due_at",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "办理期限"
+    },
+    {
+      "name": "alerts.reason",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "依据与分解（JSON）"
+    },
+    {
+      "name": "alerts.risk_ref",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "预测记录引用（JSON）"
+    },
+    {
+      "name": "alerts.revision",
+      "type": "INTEGER",
+      "unit": null,
+      "nullable": false,
+      "note": "工单修订号"
+    }
+  ],
+  "serves": [
+    "地图",
+    "布防优化",
+    "研判分析",
+    "看板"
+  ],
+  "tables": [
+    "shift_risk",
+    "cell_kde",
+    "scan_clusters",
+    "alerts"
+  ],
+  "files": [],
+  "quality_gates": {}
+}

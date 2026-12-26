@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型治理 · 警情研判</title><link rel="stylesheet" href="/web/app.css">
+<script defer src="/web/auth.js"></script><script defer src="/web/labels.js"></script><script defer src="/web/models.js"></script></head>
+<body>
+<header><strong>芝加哥 · 警情研判</strong>
+<nav><a href="/">工作台</a><a href="/board.html">看板</a><a href="/map.html">风险地图</a><a href="/compare.html">对比</a><a href="/analysis.html">研判分析</a><a href="/audit.html">审计</a><a href="/models.html" aria-current="page">模型</a><a href="/data.html">数据</a><a href="/ask.html">问答</a></nav>
+<span class="who"><b id="who"></b><button id="logout" class="ghost">退出</button></span></header>
+<main>
+  <h1>模型治理</h1>
+  <p id="active-line" class="hint"></p>
+  <p class="hint">上线切换只改变治理记录与「下次 <code>python run.py infer</code> 使用的版本」；
+  当前地图与工作台的分数仍来自已完成的推理批次（见 <code>shift_risk.model_version</code>）。</p>
+  <div class="split">
+    <section class="card panel">
+      <table id="models"><thead><tr>
+        <th>版本</th><th>家族</th><th>α</th><th>PAI@10%</th><th>80% 覆盖</th><th>状态</th><th>操作</th>
+      </tr></thead><tbody></tbody></table>
+    </section>
+    <section class="card panel">
+      <h2>PIT 分布</h2>
+      <p class="hint">十箱均匀则校准良好；灰线为理想值 10%。</p>
+      <div id="pit"></div>
+      <p id="pit-status" class="hint"></p>
+    </section>
+  </div>
+</main>
+</body></html>

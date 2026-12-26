@@ -1,0 +1,194 @@
+{
+  "id": "chicago_imports",
+  "name": "数据接入日志",
+  "description": "每批保留前 500 条拒收明细。包含接入批次、拒收明细与增量游标三张表。",
+  "source": "本地 CSV 接入器",
+  "source_url": null,
+  "license": "本地使用",
+  "granularity": "批次与拒收行",
+  "cadence": "每次正式接入",
+  "documented_lag_days": null,
+  "keys": [
+    "import_batches.batch_id",
+    "import_rejects.batch_id",
+    "import_rejects.line_no",
+    "import_rejects.reason",
+    "pull_cursors.ds",
+    "pull_cursors.dataset_id"
+  ],
+  "fields": [
+    {
+      "name": "import_batches.batch_id",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "批次标识"
+    },
+    {
+      "name": "import_batches.ds",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "命名空间"
+    },
+    {
+      "name": "import_batches.dataset_id",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "契约标识"
+    },
+    {
+      "name": "import_batches.source_file",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": true,
+      "note": "文件名"
+    },
+    {
+      "name": "import_batches.file_sha256",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": true,
+      "note": "文件SHA256"
+    },
+    {
+      "name": "import_batches.snapshot_at",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "快照时间"
+    },
+    {
+      "name": "import_batches.rows_read",
+      "type": "INTEGER",
+      "unit": null,
+      "nullable": false,
+      "note": "读入行数"
+    },
+    {
+      "name": "import_batches.rows_imported",
+      "type": "INTEGER",
+      "unit": null,
+      "nullable": false,
+      "note": "写入行数"
+    },
+    {
+      "name": "import_batches.rows_duplicate",
+      "type": "INTEGER",
+      "unit": null,
+      "nullable": false,
+      "note": "重复行数"
+    },
+    {
+      "name": "import_batches.rows_rejected",
+      "type": "INTEGER",
+      "unit": null,
+      "nullable": false,
+      "note": "拒收行数"
+    },
+    {
+      "name": "import_batches.started_at",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "开始时间"
+    },
+    {
+      "name": "import_batches.finished_at",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": true,
+      "note": "结束时间"
+    },
+    {
+      "name": "import_batches.status",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "批次状态"
+    },
+    {
+      "name": "import_batches.detail",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": true,
+      "note": "批次详情JSON"
+    },
+    {
+      "name": "import_rejects.batch_id",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "关联批次"
+    },
+    {
+      "name": "import_rejects.line_no",
+      "type": "INTEGER",
+      "unit": null,
+      "nullable": false,
+      "note": "CSV行号"
+    },
+    {
+      "name": "import_rejects.reason",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "拒收原因"
+    },
+    {
+      "name": "import_rejects.raw",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": true,
+      "note": "原始字段JSON"
+    },
+    {
+      "name": "pull_cursors.ds",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "数据集命名空间"
+    },
+    {
+      "name": "pull_cursors.dataset_id",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "数据集标识"
+    },
+    {
+      "name": "pull_cursors.cursor_field",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "游标字段"
+    },
+    {
+      "name": "pull_cursors.cursor_value",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "游标当前值"
+    },
+    {
+      "name": "pull_cursors.updated_at",
+      "type": "TEXT",
+      "unit": null,
+      "nullable": false,
+      "note": "游标更新时间"
+    }
+  ],
+  "serves": [
+    "最近接入",
+    "拒收排查",
+    "增量同步"
+  ],
+  "tables": [
+    "import_batches",
+    "import_rejects",
+    "pull_cursors"
+  ],
+  "files": [],
+  "quality_gates": {}
+}
