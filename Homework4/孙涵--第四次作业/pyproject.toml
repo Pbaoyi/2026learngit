@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shoebox"
+version = "0.2.0"
+description = "A personal 3D shoe collection built from multi-view photographs"
+requires-python = ">=3.10"
+
+[project.scripts]
+shoebox = "shoebox.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shoebox*"]
+
+[tool.setuptools.package-data]
+shoebox = ["static/*", "static/vendor/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
