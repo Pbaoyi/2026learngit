@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f5f2">
+<link rel="icon" href="data:,">
+<title>Shoebox · Four shoes, four orbits</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f2;color:#192b27;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1120px,94%);margin:0 auto}
+header,.controls,footer,.top{display:flex;align-items:center;gap:15px}
+header{padding:24px 0;font-size:14px;color:#52615e}
+strong{font-size:21px;letter-spacing:-.06em;font-weight:800;color:#18362e}
+header span{margin-left:auto}
+a{color:inherit;text-decoration-color:#9aada5;text-underline-offset:4px}
+button{cursor:pointer;color:inherit;border:1px solid #d7dfda;background:white;font:inherit;border-radius:11px;padding:10px 15px}
+button:hover{background:#edf6f1}button:focus-visible,input:focus-visible{outline:3px solid #e28749;outline-offset:3px}
+section{display:grid;grid-template-columns: minmax(0,1fr) 290px;background:white;border-radius:22px;overflow:hidden;border:1px solid #dfe6e0}
+aside{padding:32px 24px;border-left:1px solid #e1e9e3;background:#fcfdfb}
+kbd,output,.tag,small{font-variant-numeric:tabular-nums}
+.tag,small{color:#477167;font-size:12px;letter-spacing:.07em;font-weight:650}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.04em;margin:12px 0 16px}
+p{font-size:14px;color:#5a6863;margin:10px 0 26px}
+nav{display:grid;gap:8px}
+nav button{display:flex;align-items:center;text-align:left;gap:13px;padding:15px 11px;font-weight:570}
+nav button:before{content:"";width:24px;height:24px;flex:none;border-radius:50%;background:var(--shoe);box-shadow:inset 0 0 0 1px #0001}
+nav button[aria-pressed=true]{background:#e8f3ef;border-color:#337564;color:#145948}
+nav button[aria-pressed=true]:after{content:"✓";margin-left:auto}
+.stage{min-width:0;position:relative;padding:18px}
+.top{padding:0 8px;justify-content:space-between}
+output{font-size:14px;color:#1d594e;font-weight:650}
+#photo{position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none;height:clamp(310px,61vh,660px)}
+#photo:active{cursor:grabbing}
+video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;transform:scale(1.12)}
+#photo.zoom video{transform:scale(1.95);transform-origin:var(--x,50%) var(--y,50%)}
+.controls{border-top:1px solid #e6ebe6;padding-top:16px}
+#play{background:#09695b;color:white;min-width:104px;border:0}
+#zoom{min-width:84px}
+input{flex:1;min-width:20px;accent-color:#09695b;cursor:ew-resize}
+footer{justify-content:space-between;color:#59706a;font-size:13px;padding:18px 4px}
+#err{position:absolute;top:44%;text-align:center;width:100%;font-size:14px}
+aside small{display:block;margin-top:38px}
+@media(max-width:850px){section{display:flex;flex-direction:column}aside{order:-1;border:0;padding:16px 16px 0;background:white}nav{grid-template-columns:1fr 1fr;gap:6px}nav button{font-size:14px;padding:9px;gap:8px}nav button:before{width:15px;height:15px}aside small,aside p{display:none}h1{font-size:23px;margin:0 0 14px}.stage{padding:14px}.controls{gap:8px}#photo{height:clamp(254px,44vh,480px)}#play,#zoom{min-width:70px;font-size:14px;padding:11px}footer{align-items:flex-start;flex-direction:column;gap:6px}header{padding:14px 0;gap:10px}header span{font-size:12px}}
+</style>
+<main>
+<header>
+<svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><path fill="#07675b" d="M18 1 34 9.8v16.3L18 35 2 26.1V9.8Z"/><path d="M3 10.5 18 19l15-8.5M18 19v15M10 6.2l15.7 8.5v6.2" fill="none" stroke="white" stroke-width="2"/></svg>
+<strong>SHOEBOX</strong><span>3D Gaussian Splatting</span><button id="lang" lang="zh">中文</button>
+</header>
+<section>
+<div class="stage">
+<div class="top"><span class="tag" id="tag"></span><output id="angle" for="yaw">0°</output></div>
+<div id="photo"><video muted playsinline preload="auto" loop aria-label="Rendered shoe orbit"></video><div id="err" hidden></div></div>
+<div class="controls"><button id="play"></button><input type="range" id="yaw" min="0" max="119" value="0" aria-label="Orbit angle"><button id="zoom" aria-pressed="false"></button></div>
+</div>
+<aside>
+<h1 id="title"></h1><p id="intro"></p><nav aria-label="Shoes"></nav>
+<small id="label"></small><p id="info"></p>
+</aside>
+</section>
+<footer><div id="hint"></div><a href="https://github.com/blue44u/shoebox">GitHub ↗</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), video=$("video"), track=$("#yaw"), photo=$("#photo");
+const shoes=[
+ ["navy","#203c57","Navy lace-up","藏蓝系带鞋"],
+ ["dot","radial-gradient(circle,#232421 26%,#eee8dd 30%) 0 0 / 9px 9px","Polka dot","波点帆布鞋"],
+ ["runner","#ce929b","Rose runner","粉白运动鞋"],
+ ["bow","#edd2cf","Satin bow","蝴蝶结鞋"]
+];
+let zh=navigator.language.startsWith("zh"), index=0, frame=0, drag=null, zoom=false, waiting=false;
+const tr=(en,cn)=>zh?cn:en;
+function labels(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ $("#lang").textContent=tr("中文","EN");
+ $("#title").textContent=tr("My shoe shelf","我的鞋柜");
+ $("#intro").textContent=tr("Drag the shoe to turn it. Zoom in and move the pointer to inspect the stitching.","左右拖动旋转鞋子。放大后移动指针，查看鞋面细节。");
+ $("#label").textContent=tr("HOW IT WORKS","关于演示");
+ $("#info").textContent=tr("These offline V21.1 renders follow 120 camera positions per shoe. The blue and polka-dot shoes use selected photo patches for small details.","V21.1 离线渲染，每双鞋沿 120 个机位环视。深蓝鞋和波点鞋的部分细节使用了从实拍照片中选取的局部贴图。");
+ $("#hint").textContent=tr("Drag to rotate · Space to play · Arrow keys for one frame","拖动旋转 · 空格播放 · 左右键逐帧查看");
+ $("#zoom").textContent=zoom?tr("Fit","复位"):tr("Zoom","放大");
+ $("#zoom").setAttribute("aria-pressed",zoom);
+ $("#tag").textContent="0"+(index+1)+" / 04　"+shoes[index][zh?3:2];
+ $("#err").textContent=tr("Open this file with the four MP4s beside it in a browser with H.264 support.","请用支持 H.264 的浏览器打开，并把四个 MP4 放在本页同一目录。");
+ document.querySelectorAll("nav button").forEach((b,i)=>{b.textContent=shoes[i][zh?3:2];b.setAttribute("aria-pressed",i===index)});
+ updatePlay();
+}
+function updatePlay(){$("#play").textContent=video.paused?tr("▶ Play","▶ 播放"):tr("Ⅱ Pause","Ⅱ 暂停")}
+function position(i){frame=(i+120)%120;track.value=frame;$("#angle").value=(frame*3)+"°"}
+function seek(i){video.pause();position(((i%120)+120)%120);if(video.readyState>=1)video.currentTime=(frame+.25)/20;else waiting=true}
+function choose(i){index=i;video.pause();$("#err").hidden=true;waiting=true;position(0);video.src=shoes[i][0]+".mp4";video.load();labels()}
+function play(){if(video.paused)video.play().catch(updatePlay);else video.pause()}
+shoes.forEach((item,i)=>{let b=document.createElement("button");b.style.setProperty("--shoe",item[1]);b.onclick=()=>choose(i);$("nav").appendChild(b)});
+video.onloadedmetadata=()=>{if(waiting){waiting=false;seek(frame)}};
+video.onerror=()=>{$("#err").hidden=false};
+video.onplay=video.onpause=updatePlay;
+function step(){if(!video.paused)position(Math.min(119,Math.floor(video.currentTime*20)));requestAnimationFrame(step)}
+$("#lang").onclick=()=>{zh=!zh;labels()};
+$("#play").onclick=play;
+$("#zoom").onclick=()=>{zoom=!zoom;photo.classList.toggle("zoom",zoom);photo.removeAttribute("style");labels()};
+track.oninput=()=>seek(Number(track.value));
+photo.onpointerdown=e=>{video.pause();photo.setPointerCapture(e.pointerId);drag=[e.clientX,frame]};
+photo.onpointermove=e=>{
+ const rect=photo.getBoundingClientRect();
+ if(drag)seek(drag[1]+Math.round(120*(e.clientX-drag[0])/rect.width));
+ else if(zoom){photo.style.setProperty("--x",100*(e.clientX-rect.left)/rect.width+"%");photo.style.setProperty("--y",100*(e.clientY-rect.top)/rect.height+"%")}
+};
+photo.onlostpointercapture=photo.onpointercancel=()=>{drag=null};
+window.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==="Space" && e.target.tagName!=="BUTTON"){e.preventDefault();play()}
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(frame+(e.key==="ArrowRight"?1:-1))}
+});
+choose(0);step();
+</script></html>

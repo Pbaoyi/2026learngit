@@ -1,0 +1,5 @@
+# RTX 5090 / CUDA 12.8 deployment. The 4090 / CUDA 12.1 profile is retained separately.
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+xformers==0.0.31
+numpy==1.26.1

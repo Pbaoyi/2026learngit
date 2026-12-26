@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shoebox · 你的三维鞋柜</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="importmap">{"imports":{"three":"/static/vendor/three.module.js","gaussian-splats-3d":"/static/vendor/gaussian-splats-3d.module.js"}}</script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="Shoebox 首页"><span class="brand-mark">s<span>·</span></span><strong>Shoebox</strong><span class="brand-tag">DIGITAL SHOE CABINET</span></a><div class="top-meta"><span class="service" id="health"><i></i>正在连接服务</span><span class="version">实验原型 / 0.2</span></div></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">YOUR SHOES, IN A NEW DIMENSION</p><h1>把喜欢的鞋，<span>留在三维里。</span></h1><p class="intro-copy">围绕同一只鞋拍摄，建立你的数字鞋柜。<br>看见已有的视角，也找到下一张该在哪里拍。</p></div><div class="intro-side"><span class="small-orbit">360<span>°</span></span><p>从多张照片<br>到一个完整视角</p></div></section>
+    <div class="workspace">
+      <section class="card capture-card">
+        <div class="section-head"><span class="step-number">01</span><div><h2>收集不同视角</h2><p>主体完整，视角之间有重叠</p></div><span class="count" id="fileCount">0 / 8</span></div>
+        <div class="shooting-guide"><span>鞋头</span><b>→</b><span>外侧</span><b>→</b><span>后跟</span><b>→</b><span>内侧</span></div>
+        <label class="shoe-name-label" for="shoeName">给这只鞋起个名字 <input id="shoeName" type="text" maxlength="60" placeholder="例如：我的白色运动鞋"></label>
+        <div class="dropzone" id="dropzone"><svg width="44" height="36" viewBox="0 0 44 36" fill="none" aria-hidden="true"><path d="M5 8h9l3-5h10l3 5h9v24H5V8Z" stroke="currentColor" stroke-width="1.5"/><circle cx="22" cy="20" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M34 13h2" stroke="currentColor" stroke-width="2"/></svg><h3>把照片拖到这里</h3><p>同一只鞋 · 2–8 张 JPG / PNG / WebP，每张不超过 20 MB</p><button class="button secondary" id="chooseFiles">选择照片 <span>＋</span></button><input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple hidden></div>
+        <div class="photo-grid" id="photoGrid"></div>
+        <label class="toggle-row"><span><strong>自动去背景</strong><small>让模型聚焦这一只鞋</small></span><input type="checkbox" id="removeBackground" checked><span class="toggle" aria-hidden="true"></span></label>
+        <p class="capture-note">固定手机焦段，尽量保持拍摄距离；鞋子保持静止，左右脚分开拍摄；避开强烈反光。</p>
+        <button class="button primary" id="reconstruct" disabled>开始重建 <span>↗</span></button>
+        <div class="progress-panel" id="progressPanel" hidden><div><strong id="stageText">等待重建</strong><span id="progressText">0%</span></div><div class="progress-track"><i id="progressBar"></i></div><small id="progressDetail">首次运行需要准备模型，请稍候。</small></div>
+        <div class="error-box" id="errorBox" role="alert" hidden></div>
+        <div class="example-row"><span>先熟悉一下流程？</span><button id="loadDemo">试试鞋类示例 <span>→</span></button></div>
+        <p class="privacy-note">照片保留在当前项目的数据目录，可删除本次资料。</p>
+      </section>
+      <section class="card result-card">
+        <div class="section-head"><span class="step-number">02</span><div><h2>换个角度看看</h2><p id="resultSubtitle">照片会在这里成为可交互的模型</p></div><span class="model-label" id="modelLabel">SHOEBOX / 3D VIEW</span></div>
+        <div class="viewport-shell"><div id="viewer"><div class="empty-view" id="emptyView"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="empty-center"><span class="empty-cross">＋</span><strong>三维视窗等待照片</strong><p>完成重建后，拖动旋转，滚动缩放。</p></div><div class="view-corner top-left"></div><div class="view-corner bottom-right"></div></div></div><div class="viewer-loading" id="viewerLoading" hidden><span class="spinner"></span><p>正在打开三维模型</p></div><video id="orbitVideo" controls muted loop playsinline hidden></video><span class="viewport-coordinate">X · Y · Z <i></i>自由观察</span><div class="viewport-controls"><button id="resetView" disabled title="重置观察角度">↺ <span>重置视角</span></button><button id="toggleVideo" disabled>▶ <span>环绕视频</span></button></div></div>
+        <div class="metrics" id="metrics"><div><small>重建用时</small><strong id="metricTime">—<em>s</em></strong></div><div><small>有效高斯点</small><strong id="metricPoints">—</strong></div><div><small>峰值显存</small><strong id="metricMemory">—<em>GB</em></strong></div><div><small>模型大小</small><strong id="metricSize">—<em>MB</em></strong></div></div>
+        <div class="result-actions"><p id="resultNote">真实照片的重建效果取决于视角覆盖、背景和反光。</p><div><a class="button secondary small" id="downloadPly" hidden download="shoebox-model.ply">下载模型 ↓</a><a class="text-link" id="viewInputs" hidden target="_blank" rel="noopener">查看处理后的照片</a><a class="text-link" id="downloadReport" hidden download="shoebox-report.json">实验记录</a></div></div>
+        <p class="sample-credit" id="sampleCredit" hidden>扫描样本：<a href="https://fuel.gazebosim.org/1.0/GoogleResearch/models" target="_blank" rel="noopener">Google Scanned Objects / GoogleResearch</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>；已进行去背景与重建。</p>
+      </section>
+    </div>
+    <section class="card coverage-card"><div class="coverage-intro"><div class="section-head"><span class="step-number">03</span><div><h2>下一张，从哪里拍？</h2><p>把视角缺口变成拍摄提示</p></div></div><p id="coverageDescription">模型完成后，我们会根据估计的相机位置，标出角度覆盖与最大的视角缺口。</p><div class="legend"><span><i class="legend-input"></i>已有视角</span><span><i class="legend-next"></i>建议补拍方向</span></div></div><div class="coverage-chart" id="coverageChart"><svg viewBox="0 0 250 220" role="img" aria-label="视角覆盖图"><circle cx="125" cy="110" r="77" fill="none" stroke="#dddcd3" stroke-dasharray="3 6"/><circle cx="125" cy="110" r="45" fill="none" stroke="#e9e8df"/><path d="M125 22v176M37 110h176" stroke="#e9e8df"/><circle cx="125" cy="110" r="9" fill="#deddd3"/></svg></div><div class="recommendation"><small>建议补拍位置</small><strong id="nextAngle">待估计<span>°</span></strong><p id="nextDetail">以首张成功定位的照片为参考方向</p><div class="coverage-score"><span>方向覆盖</span><b id="coverageScore">—</b></div><small class="coverage-method">每个视角按 45° 角度扇区计算，仅用于补拍参考。</small></div></section>
+    <section id="warnings" class="warnings" hidden></section>
+    <section id="landmarkPanel" class="card landmark-panel" hidden></section>
+    <section class="card collection-card"><div class="section-head"><span class="step-number">04</span><div><h2>我的鞋柜</h2><p>保存每只鞋的照片与重建，随时回来查看</p></div></div><p id="collectionEmpty">鞋柜还是空的。完成第一次重建后，会出现在这里。</p><div id="collectionGrid" class="collection-grid"></div></section>
+    <footer><p><strong>Shoebox</strong> / 多视角重建与空间分析</p><button id="deleteJob" hidden>删除本次资料</button><span>模型尺度未标定，不用于尺寸测量。</span></footer>
+  </main>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
