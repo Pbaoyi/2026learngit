@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研判分析 · 警情研判</title><link rel="stylesheet" href="/web/app.css"><link rel="stylesheet" href="/web/vendor/maplibre-gl.css">
+<script defer src="/web/vendor/maplibre-gl.js"></script><script defer src="/web/auth.js"></script><script defer src="/web/labels.js"></script><script defer src="/web/analysis.js"></script></head>
+<body class="analysis">
+<header><strong>芝加哥 · 警情研判</strong>
+<nav><a href="/">工作台</a><a href="/board.html">看板</a><a href="/map.html">风险地图</a><a href="/compare.html">对比</a><a href="/analysis.html" aria-current="page">研判分析</a><a href="/audit.html">审计</a><a href="/models.html">模型</a><a href="/data.html">数据</a><a href="/ask.html">问答</a></nav>
+<span class="who"><b id="who"></b><button id="logout" class="ghost">退出</button></span></header>
+<main>
+  <h1>研判分析</h1>
+  <section aria-labelledby="deploy-title">
+    <h2 id="deploy-title">布防优化</h2>
+    <div class="analysis-controls">
+      <label for="deploy-units">单位数 <input id="deploy-units" type="range" min="1" max="50" value="12"> <output for="deploy-units" id="deploy-units-out">12</output></label>
+      <label for="deploy-radius">覆盖半径 <select id="deploy-radius">
+        <option value="400">400 米</option><option value="800" selected>800 米</option>
+        <option value="1200">1200 米</option><option value="2000">2000 米</option>
+      </select></label>
+      <label for="deploy-shift">班次 <select id="deploy-shift"><option value="">最新班次</option></select></label>
+      <span id="deploy-shift-status" class="error" role="status"></span>
+    </div>
+    <div class="deploy-cards" id="deploy-cards"></div>
+    <p id="deploy-status" class="hint" role="status">正在读取布防方案…</p>
+    <div class="analysis-table-wrap">
+      <table id="deploy-table">
+        <caption>贪心方案点位</caption>
+        <thead><tr><th scope="col">序号</th><th scope="col">格子</th><th scope="col">警区</th><th scope="col">本班预测</th><th scope="col">覆盖格数</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="analysis-map-key hint"><span>贪心点位与覆盖圈</span><span>所选扫描簇</span></p>
+    <div id="analysis-map" aria-label="布防与时空扫描地图"></div>
+    <p id="analysis-map-status" class="hint" role="status"></p>
+  </section>
+
+  <section aria-labelledby="scan-title">
+    <h2 id="scan-title">时空扫描</h2>
+    <div class="analysis-controls">
+      <button type="button" id="scan-run" hidden disabled>重算（管理员）</button>
+      <span id="scan-meta" class="hint" role="status">正在读取扫描结果…</span>
+    </div>
+    <p id="scan-error" class="error" role="alert" hidden></p>
+    <div class="analysis-table-wrap">
+      <table id="scan-table">
+        <caption>扫描簇（点击序号或所在行在地图定位）</caption>
+        <thead><tr><th scope="col">序号</th><th scope="col">时间窗</th><th scope="col">格数</th><th scope="col">观测</th><th scope="col">期望</th><th scope="col">RR</th><th scope="col">p 值</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body></html>

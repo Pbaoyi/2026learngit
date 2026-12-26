@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三维班次风险地图</title>
+<link rel="stylesheet" href="/web/app.css"><link rel="stylesheet" href="/web/vendor/maplibre-gl.css">
+<script defer src="/web/vendor/maplibre-gl.js"></script><script defer src="/web/auth.js"></script><script defer src="/web/labels.js"></script><script defer src="/web/app.js"></script><script defer src="/web/gis-tools.js"></script><script defer src="/web/map.js"></script></head>
+<body class="gis" data-transport="EventSource"><header><strong>芝加哥 · 空间研判</strong><span id="meta">正在读取数据截止日期与滞后天数</span><nav><a href="/">工作台</a><a href="/board.html">看板</a><a aria-current="page" href="/map.html">风险地图</a><a href="/compare.html">对比</a><a href="/analysis.html">研判分析</a><a href="/audit.html">审计</a><a href="/models.html">模型</a><a href="/data.html">数据</a><a href="/ask.html">问答</a></nav><span class="who"><b id="who"></b><button id="logout" class="ghost">退出</button></span></header><main>
+<div id="map-frame"><div id="map" data-camera="pitch:50,bearing:-18"></div><div id="labels" aria-hidden="true"></div>
+<div class="warnings" role="status"><div id="rs-warning" hidden>未发现遥感数据，请先运行 python tools/rs_derive.py</div><div id="sat-warning" hidden></div><div id="map-error" hidden><span></span> <button id="retry">重试</button></div></div>
+<details class="layer-panel" open><summary>图层控制</summary><div id="layer-list"></div></details>
+<div class="camera"><button id="top" title="切换到正投视角">俯视</button><button id="perspective" title="恢复三维倾斜视角">视角</button><button id="reset" title="回到初始中心与缩放（R）">重置</button></div>
+<div class="gis-tools"><div><button id="distance" title="点击地图逐段测距">测距</button><button id="area" title="点击至少 3 点围成多边形测面积">测面</button></div>
+<div class="selection-tools"><button data-selection="rect" aria-pressed="false" disabled>矩形框选</button>
+<button data-selection="circle" aria-pressed="false" disabled>圆形缓冲</button>
+<button data-selection="polygon" aria-pressed="false" disabled>多边形</button>
+<button type="button" id="clear" title="清除选区与测量（Esc）" disabled>清除选区</button></div>
+<label id="selection-radius" hidden>半径 <input id="radius" type="number" min="200" max="2000" value="500" required> m</label>
+<p id="selection-hint" hidden></p>
+<details><summary>导出</summary><button id="png">当前视图 PNG</button><button id="csv">当前班次 CSV</button><button id="geojson">当前视野 GeoJSON</button></details></div>
+<output id="measurement" hidden></output>
+<aside class="legend"><strong>柱高 ∝ 预测报案数</strong><div id="ranges"></div><div>紫色虚线 = Gi* 热点聚簇轮廓，非格子边界</div></aside>
+<div class="map-foot"><span id="view-state"></span><span id="coords">41.8781°N, 87.6298°W</span><span id="identify-status" role="status"></span><span>Imagery © Esri, Maxar, Earthstar Geographics</span></div>
+<div class="timeline"><button id="prev">◀ 上一班</button><label>预测班次 <output id="when"></output><input aria-label="未来 24 个班次" id="slot" type="range" min="0" max="23" value="0"><span id="ticks"></span></label><button id="next">下一班 ▶</button><div class="shift-stats" id="shift-stats">正在读取班次…</div><output id="stats-bar" aria-live="polite" hidden></output>
+<div id="attr-panel" hidden>
+    <div class="attr-toolbar">
+        <button type="button" id="attr-reselect">重新框选</button>
+        <button type="button" id="attr-export" disabled>导出 CSV</button>
+        <button type="button" id="attr-close" aria-label="关闭属性表">✕</button>
+    </div>
+    <div id="attr-scroll" role="region" aria-label="选区属性表" tabindex="0">
+        <table id="attr-table">
+            <thead><tr>
+                <th scope="col"><button type="button" data-sort="cell">格子</button></th>
+                <th scope="col"><button type="button" data-sort="district">警区</button></th>
+                <th scope="col"><button type="button" data-sort="beat">警片</button></th>
+                <th scope="col" aria-sort="descending"><button type="button" data-sort="score">本班预测</button></th>
+                <th scope="col"><button type="button" data-sort="level">等级</button></th>
+                <th scope="col"><button type="button" data-sort="density">近28天密度</button></th>
+                <th scope="col"><button type="button" data-sort="rank">排名</button></th>
+            </tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <div class="attr-footer" id="attr-footer" hidden>
+        <span id="attr-more" role="status"></span>
+        <button type="button" id="attr-first" hidden>返回前 300 行</button>
+    </div>
+</div>
+</div>
+</div>
+<div class="livebar"><span id="map-status"></span><span id="link-state" role="status">实时连接中</span></div><div popover="manual" id="toast" hidden role="status"></div></main>
+<script type="application/json" id="map-controls">{"ScaleControl":{"maxWidth":140,"unit":"metric"},"NavigationControl":{"visualizePitch":true}}</script>
+<!-- The risk-3d layer uses render_m derived from the API's height_m in map.js. -->
+<script type="application/json" id="layers">
+[
+ {
+  "id": "imagery",
+  "type": "raster",
+  "source": "sat",
+  "paint": {
+   "raster-opacity": 0.85,
+   "raster-fade-duration": 0
+  }
+ },
+ {
+  "id": "grid-2d",
+  "type": "fill",
+  "source": "city",
+  "filter": [
+   "==",
+   [
+    "get",
+    "kind"
+   ],
+   "grid"
+  ],
+  "paint": {
+   "fill-color": "#e6eeea",
+   "fill-outline-color": "#c3d2cc",
+   "fill-opacity": 0.13
+  }
+ },
+ {
+  "id": "grid-outline",
+  "type": "line",
+  "source": "city",
+  "filter": [
+   "==",
+   [
+    "get",
+    "kind"
+   ],
+   "grid"
+  ],
+  "paint": {
+   "line-color": "#59776d",
+   "line-opacity": 1.0,
+   "line-width": 1.2
+  }
+ },
+ {
+  "id": "footprint",
+  "type": "line",
+  "source": "city",
+  "filter": ["all", ["==", ["get", "kind"], "grid"], [">", ["get", "render_m"], 0]],
+  "paint": {
+   "line-color": ["step", ["get", "level"], "#7d9b90", 1, "#b3261e", 2, "#b26a00", 3, "#8a6d00"],
+   "line-width": 1.8,
+   "line-opacity": 0.85
+  },
+  "layout": {"visibility": "none"}
+ },
+ {
+  "id": "risk-3d",
+  "type": "fill-extrusion",
+  "source": "city",
+  "filter": [
+   "==",
+   [
+    "get",
+    "kind"
+   ],
+   "grid"
+  ],
+  "paint": {
+   "fill-extrusion-height": [
+    "get",
+    "render_m"
+   ],
+   "fill-extrusion-base": 0,
+   "fill-extrusion-opacity": 0.72,
+   "fill-extrusion-color": [
+    "step",
+    [
+     "get",
+     "level"
+    ],
+    "#9fb8ae",
+    1,
+    "#b3261e",
+    2,
+    "#b26a00",
+    3,
+    "#8a6d00"
+   ]
+  }
+ },
+ {
+  "id": "hotspot",
+  "type": "line",
+  "source": "city",
+  "filter": [
+   "==",
+   [
+    "get",
+    "kind"
+   ],
+   "hotspot"
+  ],
+  "paint": {
+   "line-color": "#5b2c8d",
+   "line-width": 1.6,
+   "line-dasharray": [
+    2,
+    2
+   ]
+  }
+ },
+ {
+  "id": "alerts",
+  "type": "circle",
+  "source": "city",
+  "filter": [
+   "==",
+   [
+    "get",
+    "kind"
+   ],
+   "alert"
+  ],
+  "paint": {
+   "circle-radius": [
+    "interpolate",
+    [
+     "linear"
+    ],
+    [
+     "zoom"
+    ],
+    10,
+    4,
+    14,
+    9
+   ],
+   "circle-color": "#d93025",
+   "circle-opacity": 0.9,
+   "circle-stroke-width": 1.5,
+   "circle-stroke-color": "#fff"
+  }
+ },
+ {
+  "id": "measure-polygon",
+  "type": "fill",
+  "source": "measure",
+  "filter": [
+   "==",
+   [
+    "geometry-type"
+   ],
+   "Polygon"
+  ],
+  "paint": {
+   "fill-color": "#26aba2",
+   "fill-opacity": 0.27
+  }
+ },
+ {
+  "id": "measure-line",
+  "type": "line",
+  "source": "measure",
+  "filter": [
+   "==",
+   [
+    "geometry-type"
+   ],
+   "LineString"
+  ],
+  "paint": {
+   "line-color": "#ffdb77",
+   "line-width": 3
+  }
+ },
+ {
+  "id": "measure-points",
+  "type": "circle",
+  "source": "measure",
+  "filter": [
+   "==",
+   [
+    "geometry-type"
+   ],
+   "Point"
+  ],
+  "paint": {
+   "circle-color": "#fff",
+   "circle-radius": 4,
+   "circle-stroke-width": 2,
+   "circle-stroke-color": "#174740"
+  }
+ },
+ {
+  "type": "fill",
+  "source": "city",
+  "filter": [
+   "==",
+   [
+    "get",
+    "kind"
+   ],
+   "grid"
+  ],
+  "layout": {
+   "visibility": "none"
+  },
+  "paint": {
+   "fill-opacity": 0,
+   "fill-color": [
+    "step",
+    [
+     "get",
+     "density"
+    ],
+    "#f7fbff",
+    0.2,
+    "#f7fbff",
+    0.4,
+    "#c6dbef",
+    0.6,
+    "#6baed6",
+    0.8,
+    "#2171b5",
+    1.0,
+    "#08306b"
+   ]
+  },
+  "id": "kde"
+ },
+ {
+  "type": "fill",
+  "source": "city",
+  "filter": [
+   "==",
+   [
+    "get",
+    "kind"
+   ],
+   "grid"
+  ],
+  "layout": {
+   "visibility": "none"
+  },
+  "paint": {
+   "fill-opacity": 0,
+   "fill-color": [
+    "step",
+    [
+     "get",
+     "brightness"
+    ],
+    "#f7f7f7",
+    0.25,
+    "#f7f7f7",
+    0.35,
+    "#d9d9d9",
+    0.45,
+    "#bdbdbd",
+    0.55,
+    "#969696",
+    0.65,
+    "#636363"
+   ]
+  },
+  "id": "rs-brightness"
+ },
+ {
+  "type": "fill",
+  "source": "city",
+  "filter": [
+   "==",
+   [
+    "get",
+    "kind"
+   ],
+   "grid"
+  ],
+  "layout": {
+   "visibility": "none"
+  },
+  "paint": {
+   "fill-opacity": 0,
+   "fill-color": [
+    "step",
+    [
+     "get",
+     "greenness"
+    ],
+    "#f7fcf5",
+    -0.02,
+    "#f7fcf5",
+    0.02,
+    "#c7e9c0",
+    0.08,
+    "#74c476",
+    0.2,
+    "#238b45",
+    0.5,
+    "#00441b"
+   ]
+  },
+  "id": "rs-greenness"
+ },
+ {
+  "type": "fill",
+  "source": "city",
+  "filter": [
+   "==",
+   [
+    "get",
+    "kind"
+   ],
+   "grid"
+  ],
+  "layout": {
+   "visibility": "none"
+  },
+  "paint": {
+   "fill-opacity": 0,
+   "fill-color": [
+    "step",
+    [
+     "get",
+     "builtup"
+    ],
+    "#fff5eb",
+    0.2,
+    "#fff5eb",
+    0.4,
+    "#fdd0a2",
+    0.6,
+    "#fd8d3c",
+    0.8,
+    "#d94801",
+    0.95,
+    "#7f2704"
+   ]
+  },
+  "id": "rs-builtup"
+ },
+ {
+  "id": "selection-fill",
+  "type": "fill",
+  "source": "selection",
+  "filter": ["==", ["geometry-type"], "Polygon"],
+  "paint": {"fill-color": "#38dbe3",
+            "fill-opacity": ["case", ["==", ["get", "active"], true], 0.55, 0.22]}
+ },
+ {
+  "id": "selection-line",
+  "type": "line",
+  "source": "selection",
+  "paint": {"line-color": "#087c86", "line-width": 3}
+ }
+]
+</script></body></html>

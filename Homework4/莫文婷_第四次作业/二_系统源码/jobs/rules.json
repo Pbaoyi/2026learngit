@@ -1,0 +1,26 @@
+[
+  {
+    "id": "near_repeat_burglary",
+    "when": [
+      {
+        "metric": "near_repeat_count",
+        "window_days": 3,
+        "radius_m": 100,
+        "crime_type": "BURGLARY",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "metric": "near_repeat_percentile",
+        "op": ">=",
+        "value": 0.90
+      }
+    ],
+    "then": {
+      "level": 3,
+      "dispatch_to": "beat_owner",
+      "sla_minutes": 120,
+      "suppress_same_cell_hours": 24
+    }
+  }
+]

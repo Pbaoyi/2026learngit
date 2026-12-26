@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务看板 · 警情研判</title><link rel="stylesheet" href="/web/app.css">
+<script defer src="/web/auth.js"></script><script defer src="/web/labels.js"></script><script defer src="/web/board.js"></script></head>
+<body>
+<header><strong>芝加哥 · 警情研判</strong>
+<nav><a href="/">工作台</a><a href="/board.html" aria-current="page">看板</a><a href="/map.html">风险地图</a><a href="/compare.html">对比</a><a href="/analysis.html">研判分析</a><a href="/audit.html">审计</a><a href="/models.html">模型</a><a href="/data.html">数据</a><a href="/ask.html">问答</a></nav>
+<span class="who"><b id="who"></b><span class="bell"><button id="bell" class="ghost">通知 <b id="bell-count">0</b></button><div id="bell-panel" class="bell-panel" hidden></div></span><button id="logout" class="ghost">退出</button></span></header>
+<main>
+  <h1>任务看板</h1>
+  <div class="kpis" id="kpis"></div>
+  <p id="board-status" role="status"></p>
+  <div class="board" id="board">
+    <section class="col" data-col="TRIGGERED"><h2>待分派</h2><div class="cards"></div></section>
+    <section class="col" data-col="ACTIVE"><h2>进行中</h2><div class="cards"></div></section>
+    <section class="col" data-col="ARRIVED"><h2>待核验</h2><div class="cards"></div></section>
+    <section class="col" data-col="DONE"><h2>已关闭</h2><div class="cards"></div></section>
+  </div>
+</main>
+</body></html>

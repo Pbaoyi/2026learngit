@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · 警情研判</title><link rel="stylesheet" href="/web/app.css">
+<script defer src="/web/auth.js"></script><script defer src="/web/login.js"></script></head>
+<body class="auth-body">
+<main class="auth-card">
+  <h1>警情研判 · 登录</h1>
+  <p class="hint">芝加哥公开报案数据 · 研判与规划工具</p>
+  <form id="form" autocomplete="off">
+    <label>用户名<input id="name" name="name" required autofocus></label>
+    <label>密码<input id="password" type="password" name="password" required></label>
+    <button type="submit" id="submit">登录</button>
+    <p id="status" role="status"></p>
+  </form>
+  <p class="hint">初始账号：admin / admin123 · disp1 / disp123 · analyst / ana123</p>
+</main>
+</body></html>

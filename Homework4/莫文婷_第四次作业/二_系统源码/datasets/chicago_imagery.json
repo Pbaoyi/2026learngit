@@ -1,0 +1,24 @@
+{
+  "id": "chicago_imagery",
+  "name": "卫星影像瓦片",
+  "description": "离线底图基准缓存包含 2,661 张 JPEG 瓦片，共 44.9 MB。",
+  "source": "Esri World Imagery",
+  "source_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+  "license": "使用、署名与离线缓存请核对 Esri 及影像提供方条款。",
+  "granularity": "XYZ 瓦片（z/x/y.jpg）",
+  "cadence": "按需下载",
+  "documented_lag_days": null,
+  "keys": [],
+  "fields": [],
+  "serves": [
+    "地图",
+    "遥感特征提取"
+  ],
+  "tables": [],
+  "files": [
+    "tiles/sat"
+  ],
+  "quality_gates": {
+    "tile_count_min": 2000
+  }
+}

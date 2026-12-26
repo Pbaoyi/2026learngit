@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本地问答 · 警情研判</title><link rel="stylesheet" href="/web/app.css">
+<script defer src="/web/auth.js"></script><script defer src="/web/labels.js"></script><script defer src="/web/ask.js"></script></head>
+<body>
+<header><strong>芝加哥 · 警情研判</strong>
+<nav><a href="/">工作台</a><a href="/board.html">看板</a><a href="/map.html">风险地图</a><a href="/compare.html">对比</a><a href="/analysis.html">研判分析</a><a href="/audit.html">审计</a><a href="/models.html">模型</a><a href="/data.html">数据</a><a href="/ask.html" aria-current="page">问答</a></nav>
+<span class="who"><b id="who"></b><button id="logout" class="ghost">退出</button></span></header>
+<main class="ask-page">
+  <h1>本地问答</h1>
+  <section class="chat" aria-label="问答对话">
+    <div id="chat-log" role="log" aria-live="polite"></div>
+    <form id="ask-form" class="ask-form">
+      <input id="ask-input" aria-label="输入问题" placeholder="输入问题，例如：警区 18 本班预测多少起？" autocomplete="off" maxlength="300" required>
+      <button type="submit">发送</button>
+    </form>
+  </section>
+  <p class="hint">回答由本地规则与数据库实时计算得出，没有接入外部大模型。</p>
+</main>
+</body></html>

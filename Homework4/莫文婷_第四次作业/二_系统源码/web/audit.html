@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>审计日志 · 警情研判</title><link rel="stylesheet" href="/web/app.css">
+<script defer src="/web/auth.js"></script><script defer src="/web/labels.js"></script><script defer src="/web/audit.js"></script></head>
+<body>
+<header><strong>芝加哥 · 警情研判</strong>
+<nav><a href="/">工作台</a><a href="/board.html">看板</a><a href="/map.html">风险地图</a><a href="/compare.html">对比</a><a href="/analysis.html">研判分析</a><a href="/audit.html" aria-current="page">审计</a><a href="/models.html">模型</a><a href="/data.html">数据</a><a href="/ask.html">问答</a></nav>
+<span class="who"><b id="who"></b><button id="logout" class="ghost">退出</button></span></header>
+<main>
+  <h1>审计日志</h1>
+  <form class="filters" id="filters">
+    <label>起<input type="date" id="from"></label>
+    <label>止<input type="date" id="to"></label>
+    <label>操作人<input id="actor" placeholder="如 disp1"></label>
+    <label>动作<select id="action"><option value="">全部</option>
+      <option value="TRIGGER"></option><option value="ASSIGN"></option><option value="ACKNOWLEDGE"></option>
+      <option value="ARRIVE"></option><option value="VERIFY"></option><option value="CLOSE"></option>
+      <option value="DISMISS"></option><option value="EXPIRED"></option><option value="MERGED"></option><option value="REASSIGNED"></option></select></label>
+    <label class="merged-filter"><input type="checkbox" id="show-merged"> 显示合并记录</label>
+    <button type="submit">筛选</button>
+  </form>
+  <p id="count" class="hint"></p>
+  <section class="card panel">
+    <table id="log"><thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>状态</th><th>格子</th><th>详情</th></tr></thead>
+    <tbody></tbody></table>
+  </section>
+</main>
+</body></html>
