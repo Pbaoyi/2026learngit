@@ -1,0 +1,14 @@
+[
+  "metro_graph.json",
+  "network.geojson",
+  "poi.json",
+  "dining.json",
+  "basemap.json",
+  "meta.json",
+  "walking.bin.gz",
+  "visit_hours.json",
+  "accessibility.json",
+  "bus-network.json.gz",
+  "cycling.bin.gz",
+  "bike-policy.json"
+]

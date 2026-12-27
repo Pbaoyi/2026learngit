@@ -1,0 +1,17 @@
+{
+  "amapDirections": {
+    "apiKey": ""
+  },
+  "providers": [
+    {
+      "name": "suishenxing",
+      "endpoint": "",
+      "apiKey": ""
+    },
+    {
+      "name": "amap",
+      "endpoint": "",
+      "apiKey": ""
+    }
+  ]
+}
