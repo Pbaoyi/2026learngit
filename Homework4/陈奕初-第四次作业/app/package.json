@@ -1,0 +1,10 @@
+{
+  "name": "shanghai-metro-planner",
+  "private": true,
+  "type": "module",
+  "description": "上海地铁个性化出行路线规划 —— 前端应用",
+  "scripts": {
+    "dev": "node server.js",
+    "serve": "node server.js"
+  }
+}

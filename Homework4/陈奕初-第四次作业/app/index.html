@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f9">
+  <title>上海公共交通出行规划</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/src/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-train"></span></span>
+        <strong>上海公共交通出行规划</strong>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="button secondary" id="model-settings"><span aria-hidden="true">⚙</span> 模型接入</button>
+      </div>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="panel settings" aria-labelledby="settings-title">
+      <h1 id="settings-title">规划行程</h1>
+      <div class="planner-tabs" role="tablist" aria-label="规划方式">
+        <button id="manual-tab" type="button" role="tab" aria-selected="true" aria-controls="manual-panel">手动规划</button>
+        <button id="ai-tab" type="button" role="tab" aria-selected="false" aria-controls="ai-panel" tabindex="-1">AI 智能规划</button>
+        <button id="goal-tab" type="button" role="tab" aria-selected="false" aria-controls="goal-panel" tabindex="-1">帮我规划</button>
+        <button id="meetup-tab" type="button" role="tab" aria-selected="false" aria-controls="meetup-panel" tabindex="-1">多人会合</button>
+      </div>
+      <div id="manual-panel" role="tabpanel" aria-labelledby="manual-tab">
+      <form id="route-form">
+        <section class="place-section" aria-label="行程地点">
+          <div class="places">
+            <div class="endpoint" id="origin"></div>
+            <div id="waypoints"></div>
+            <div class="endpoint" id="destination"></div>
+          </div>
+          <div class="place-actions">
+            <button class="text-button" type="button" id="add-waypoint"><span aria-hidden="true">＋</span> 添加途经地</button>
+            <button class="text-button" type="button" id="map-select" aria-pressed="false">地图选点</button>
+            <button class="button swap" type="button" id="swap" aria-label="交换起终点" title="交换起终点">⇅</button>
+          </div>
+          <label class="visit-field" id="destination-visit" hidden>目的地停留 <input id="destination-stay" type="number" min="0" max="180" placeholder="0"><small>分钟</small></label>
+          <label class="time-field">出发时间
+            <input type="datetime-local" id="depart" required>
+          </label>
+        </section>
+        <section class="form-section" aria-labelledby="mode-title">
+          <h2 id="mode-title">出行模式</h2>
+          <div id="modes" class="mode-grid"></div>
+          <div class="tour-controls" id="tour-controls" hidden>
+            <label>额外时间上限 <input id="tour-budget" type="number" min="0" max="180" value="70"><small>分钟</small></label>
+            <label>指定景点游玩 <input id="tour-stay" type="number" min="1" max="180" placeholder="按景点建议"><small>分钟</small></label>
+          </div>
+        </section>
+        <details class="form-section preferences">
+          <summary>自定义偏好</summary>
+          <div id="sliders"></div>
+          <details class="limits">
+            <summary>时间与候车限制</summary>
+            <label class="time-field deadline-field">最晚到达时间 <input id="arrive-by" type="datetime-local"></label>
+            <label class="time-field deadline-field">最晚结束时间 <input id="finish-by" type="datetime-local"></label>
+            <div class="tour-controls">
+              <label>单次候车 <input id="max-wait" type="number" min="0" max="180" placeholder="45"><small>分钟</small></label>
+            </div>
+          </details>
+        </details>
+        <button type="submit" class="button primary" id="submit-route">规划路线</button>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+      </div>
+      <section id="ai-panel" role="tabpanel" aria-labelledby="ai-tab" hidden>
+        <form id="assistant-form">
+          <fieldset class="model-mode">
+            <legend>指令解析方式</legend>
+            <label><input type="radio" id="ai-online" name="ai-mode" value="online"> 在线模型</label>
+            <label><input type="radio" id="ai-offline" name="ai-mode" value="offline" checked> 离线规划</label>
+          </fieldset>
+          <div class="ai-heading"><label for="intent">出行指令</label><span id="model-state" class="model-badge" hidden></span></div>
+          <textarea id="intent" maxlength="800" required placeholder="明天上午 9 点半从徐家汇出发，经过人民广场停留 15 分钟，再去陆家嘴。带爸妈，尽量少走路。"></textarea>
+          <div class="examples" aria-label="示例指令">
+            <button type="button" class="button" data-example="从徐家汇去陆家嘴，明天上午9点半出发，带爸妈，尽量少走路。">带家人出行</button>
+            <button type="button" class="button" data-example="明天09:30从徐家汇经由人民广场去陆家嘴，旅游模式，沿途景点最多多花25分钟。">顺路游览</button>
+            <button type="button" class="button" data-example="明天09:30从豫园去上海火车站，旅游模式。时间冗余度高，沿途景点随你安排。">跨站游览</button>
+            <button type="button" class="button" data-example="明天08:15从五角场到人民广场上班，尽量少换乘，候车不超过8分钟。">通勤出行</button>
+          </div>
+          <label class="previous-query" id="previous-query" hidden><input type="checkbox" id="continue-trip"> 沿用上一次 AI 行程的条件</label>
+          <p class="hint" id="model-disclosure" hidden>在线解析会发送指令、地点候选和勾选沿用的条件。模型可查找地点并获取本地路线试算摘要。</p>
+          <button type="submit" class="button primary" id="submit-ai">生成路线</button>
+          <p id="assistant-result" class="form-message" role="status"></p>
+          <button type="button" class="text-button" id="retry-offline" hidden>用同一指令离线生成</button>
+        </form>
+        <div id="ai-choices" class="ai-choices"></div>
+        <section id="ai-summary" class="ai-summary" aria-label="已识别的行程" hidden></section>
+      </section>
+      <section id="goal-panel" role="tabpanel" aria-labelledby="goal-tab" hidden>
+        <form id="goal-form" class="activity-form">
+          <label for="goal-intent">这趟想做什么？</label>
+          <textarea id="goal-intent" maxlength="800" required placeholder="想逛逛历史建筑，顺路吃上海菜，有时间再逛商场。"></textarea>
+          <div class="examples" aria-label="行程示例">
+            <button type="button" class="button" data-example="明天10:00出发，青浦区就近喝咖啡，全程最多90分钟。">就近 90 分钟</button>
+            <button type="button" class="button" data-example="明天14:00从人民广场出发，先参观吴眉孙旧居，终点是虹桥火车站，16:30前到，全程最多两个半小时。">跨区 2.5 小时</button>
+            <button type="button" class="button" data-example="明天10:00从豫园出发，就近逛三处历史建筑，午饭吃上海菜，再逛商场，全程最多六小时。">就近半日 · 午餐＋逛街</button>
+            <button type="button" class="button" id="goal-example" data-example="明天9:00从佘山出发，先游松江区再去青浦区，游览五处景点，安排午饭和晚饭，全程最多十四小时。">全天 · 松江 → 青浦</button>
+          </div>
+          <label class="previous-query"><input type="checkbox" id="goal-hotel"> 推荐酒店</label>
+          <label class="previous-query"><input type="checkbox" id="goal-online"> 用在线模型理解目标并试算路线</label>
+          <details class="limits" id="goal-constraints">
+            <summary>设置时间或指定起终点</summary>
+            <div id="goal-origin" class="endpoint"></div><div id="goal-destination" class="endpoint"></div>
+            <label class="time-field">出发时间 <input type="datetime-local" id="goal-depart"></label>
+            <label class="time-field">最晚结束时间 <input type="datetime-local" id="goal-by"></label>
+            <div class="tour-controls">
+              <label>全程最多 <input type="number" id="goal-budget" min="1" max="1080" placeholder="自动"><small>分钟</small></label>
+              <label>比直达最多多用 <input type="number" id="goal-extra" min="0" max="360"><small>分钟 · 需指定终点</small></label>
+              <label>步行偏好<select id="goal-walk"><option value="">自动</option><option value="10">可多走</option><option value="45">均衡</option><option value="90">尽量少走</option></select></label>
+            </div>
+          </details>
+          <button type="submit" class="button primary" id="submit-goal">生成行程</button>
+          <p id="goal-status" class="form-message" role="status"></p>
+        </form>
+      </section>
+      <section id="meetup-panel" role="tabpanel" aria-labelledby="meetup-tab" hidden>
+        <form id="meetup-form" class="activity-form">
+          <div id="meetup-people"></div>
+          <button class="text-button" id="add-person" type="button">＋ 添加朋友</button>
+          <div id="meetup-place"></div>
+          <label class="time-field">共同出发时间 <input type="datetime-local" id="meetup-depart" required></label>
+          <div class="activity-options">
+            <label>会合场所 <select id="meetup-type"><option value="any">都可以</option><option value="sight">景点</option><option value="mall">商场</option><option value="cafe">咖啡厅</option><option value="food">餐厅</option></select></label>
+            <label>优先条件 <select id="meetup-objective"><option value="none">无</option><option value="fair" selected>最远的人也尽快到</option><option value="total">所有人总用时最少</option></select></label>
+          </div>
+          <details class="limits">
+            <summary>设置时间上限</summary>
+            <label class="time-field">最晚会合时间 <input type="datetime-local" id="meetup-by"></label>
+            <label class="time-field">每人路上最多 <input type="number" id="meetup-budget" min="1" max="360" placeholder="180"><small>分钟</small></label>
+          </details>
+          <button type="submit" class="button primary" id="submit-meetup">寻找会合地点</button>
+          <p id="meetup-status" class="form-message" role="status"></p>
+        </form>
+      </section>
+    </aside>
+    <div class="workspace">
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <div class="map-header">
+          <div><h2 id="map-title">路线地图</h2><p id="map-subtitle"></p></div>
+          <button class="button secondary" type="button" id="fit-route">定位路线</button>
+        </div>
+        <div class="map-stage" id="map-stage">
+          <canvas id="map" tabindex="0" aria-label="路线地图，可拖动或用方向键平移，用加减键缩放"></canvas>
+          <div class="map-legend"><span data-kind="rail"><i></i> 地铁</span><span data-kind="bus" hidden><i></i> 公交</span><span data-kind="bike" hidden><i></i> 骑行</span><span data-kind="walk"><i></i> 步行</span><span data-kind="transfer"><i></i> 换乘</span></div>
+          <div class="zoom-controls"><button id="zoom-in" type="button" aria-label="放大">+</button><button id="zoom-out" type="button" aria-label="缩小">−</button></div>
+          <span id="map-scale" class="map-scale"></span>
+        </div>
+      </section>
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-heading"><h2 id="results-title">路线方案</h2><span id="results-meta" class="result-limit"></span></div>
+        <div id="route-tabs" class="planner-tabs route-tabs" role="tablist" aria-label="路线方案分类">
+          <button id="route-metro" type="button" role="tab" aria-selected="true" aria-controls="route-options">地铁优先</button>
+          <button id="route-comprehensive" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="route-options">综合考虑</button>
+        </div>
+        <div id="route-options" role="tabpanel" aria-labelledby="route-metro">
+        <p id="results-status" class="results-status" role="status">正在读取线网和精选地点…</p>
+        <div id="routes" class="route-grid" aria-label="选择路线"></div>
+        <section id="activity-detail" class="panel timeline activity-detail" aria-label="所选方案" hidden></section>
+        <section id="timeline" class="panel timeline" aria-label="路线明细" hidden></section>
+        </div>
+      </section>
+      <section id="discover" class="panel discovery" aria-labelledby="discover-title" hidden>
+        <div class="results-heading"><h2 id="discover-title">顺路探索</h2><span id="discover-budget"></span></div>
+        <p id="discover-status" class="hint" role="status"></p>
+        <div id="discover-items" class="discover-grid"></div>
+      </section>
+      <details class="data-note">
+        <summary>数据与估算说明</summary>
+        <p>地铁与公交首末班参考本地资料。地铁候车按到达站台时的班距或定点时刻估算。站内步行参考各线停车点与站口位置，实际用时受车厢位置、楼层和安检排队影响。公交区间用时为估算，候车来源见路线明细。骑行范围来自提供的哈啰覆盖图，已排除录入的禁骑路段和限停区；车源、可还车位置和费用以运营方为准。底图与地面接驳数据来自 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a>。车站设施、景点开放时间和临时运营变化以现场为准。</p>
+      </details>
+    </div>
+  </main>
+  <dialog id="model-dialog" aria-labelledby="model-title">
+    <form method="dialog" class="dialog-header"><h2 id="model-title">大模型连接</h2><button class="button close" aria-label="关闭">×</button></form>
+    <div id="model-form">
+      <p class="hint" id="model-note">在 <code>app/model.config.json</code> 中填写 OpenAI 兼容接口的 <code>endpoint</code>、<code>model</code> 和 <code>apiKey</code>。单独移动 EXE 时，把配置文件放在同一目录。</p>
+      <p class="form-message" id="model-result" role="status"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" id="reload-model">刷新配置</button>
+        <button class="button secondary" type="button" id="test-model">测试连接</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
