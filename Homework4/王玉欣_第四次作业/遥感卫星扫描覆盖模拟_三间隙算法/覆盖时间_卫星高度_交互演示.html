@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>覆盖时间与卫星高度 · 交互演示</title>
+<style>
+:root{
+  --seed-fg:#332B38;--seed-muted:#746C7C;--seed-primary:#6A005F;
+  --viz-series-1:#6A005F;--viz-series-2:#B4765F;--viz-series-3:#648A79;
+  --viz-series-4:#8D7FA8;--viz-series-5:#C2A15C;--viz-series-6:#7E9BB5;--viz-series-7:#B48A9E;
+  --fill-1:#FFFFFF;--fill-2:#F5F1F7;--fill-3:#EAE3EE;
+  --border-standard:#CDC5D8;--border-subtle:#E7E2EC;--card-bg:#FFFFFF;
+  --font-sans:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-code:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+html{scrollbar-width:thin;scrollbar-color:#CDC5D8 #F5F1F7;}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:#F5F1F7;}
+::-webkit-scrollbar-thumb{background:#CDC5D8;border-radius:5px;border:2px solid #F5F1F7;}
+::-webkit-scrollbar-thumb:hover{background:#6A005F;}
+::selection{background:#EAE3EE;color:#332B38;}
+body{margin:0;background:#F8F6FA;color:#332B38;font-family:var(--font-sans);}
+.oth-page{max-width:980px;margin:0 auto;padding:26px 22px 44px;}
+.oth-head{font-size:20px;font-weight:700;color:#332B38;margin:0 0 6px;display:flex;align-items:center;gap:10px;}
+.oth-head::before{content:"";width:6px;height:20px;border-radius:3px;background:#6A005F;flex:none;}
+.oth-tagline{font-size:13px;color:#746C7C;margin:0 0 18px;}
+.oth-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#746C7C;margin:10px 0 2px;}
+.oth-sw{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:-1px;}
+.oth-sw-hatch{background:repeating-linear-gradient(45deg,#EAE3EE 0 2px,#CDC5D8 2px 3px);}
+.oth-foot{margin-top:22px;padding-top:14px;border-top:1px dashed #CDC5D8;font-size:12px;color:#746C7C;line-height:1.7;}
+#oth button:focus-visible,#oth select:focus-visible,#oth input:focus-visible{outline:2px solid #6A005F;outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="oth-page">
+<h1 class="oth-head">完全覆盖时间 × 卫星高度</h1>
+<p class="oth-tagline">幅宽固定 · 倾角 90° · 仅升交点开机 · 三间隙定理解析求解</p>
+<div id="oth">
+<style>
+#oth{font-family:var(--font-sans);font-size:13px;color:var(--seed-fg);}
+#oth .oth-title{font-size:16px;font-weight:700;margin:0 0 2px;}
+#oth .oth-sub{font-size:12px;color:var(--seed-muted);margin:0 0 10px;}
+#oth .oth-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px;}
+#oth .oth-field{display:flex;align-items:center;gap:6px;}
+#oth .oth-field label{font-size:12px;color:var(--seed-muted);white-space:nowrap;}
+#oth .oth-field output{font-size:12px;min-width:52px;font-variant-numeric:tabular-nums;}
+#oth input[type=range]{width:130px;accent-color:var(--seed-primary);}
+#oth input[type=checkbox]{width:15px;height:15px;accent-color:var(--seed-primary);}
+#oth select,#oth button{font:inherit;font-size:12px;color:var(--seed-fg);background:var(--fill-1);border:1px solid var(--border-standard);border-radius:6px;padding:4px 9px;min-height:30px;}
+#oth button{cursor:pointer;}
+#oth button:hover{background:var(--fill-2);}
+#oth .oth-chartwrap{position:relative;}
+#oth svg{display:block;width:100%;height:auto;}
+#oth .oth-tip{position:absolute;pointer-events:none;background:var(--card-bg);border:1px solid var(--border-standard);border-radius:6px;padding:5px 8px;font-size:12px;white-space:nowrap;display:none;z-index:2;font-variant-numeric:tabular-nums;}
+#oth .oth-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 6px;}
+@media (max-width:680px){#oth .oth-stats{grid-template-columns:repeat(2,1fr);}}
+#oth .oth-stat{background:var(--card-bg);border:1px solid var(--border-standard);border-radius:10px;padding:10px 12px;}
+#oth .oth-stat-label{font-size:11px;color:var(--seed-muted);}
+#oth .oth-stat-value{font-size:16px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;}
+#oth .oth-note{font-size:12px;color:var(--seed-muted);margin-top:4px;}
+</style>
+
+
+<div class="oth-controls">
+  <div class="oth-field">
+    <label for="oth-w">幅宽</label>
+    <input type="range" id="oth-w" min="10" max="300" step="5" value="80">
+    <output id="oth-w-out">80 km</output>
+  </div>
+  <div class="oth-field">
+    <label for="oth-probe">探针高度</label>
+    <input type="range" id="oth-probe" min="200" max="2000" step="10" value="800">
+    <output id="oth-probe-out">800 km</output>
+  </div>
+  <div class="oth-field">
+    <label for="oth-unit">纵轴</label>
+    <select id="oth-unit"><option value="days" selected>天</option><option value="revs">圈数</option></select>
+  </div>
+  <div class="oth-field">
+    <label for="oth-scale">刻度</label>
+    <select id="oth-scale"><option value="lin" selected>线性</option><option value="log">对数</option></select>
+  </div>
+  <div class="oth-field">
+    <label for="oth-res">采样</label>
+    <select id="oth-res"><option value="120">粗</option><option value="360" selected>标准</option><option value="900">精细</option></select>
+  </div>
+  <div class="oth-field">
+    <label for="oth-cap">圈数上限</label>
+    <select id="oth-cap"><option value="1000">1000</option><option value="3000" selected>3000</option><option value="10000">10000</option></select>
+  </div>
+  <div class="oth-field"><input type="checkbox" id="oth-jumps" checked><label for="oth-jumps">跳变标注</label></div>
+  <div class="oth-field"><input type="checkbox" id="oth-unc" checked><label for="oth-unc">未覆盖区</label></div>
+  <button id="oth-reset" type="button">重置</button>
+  <button id="oth-png" type="button">导出 PNG</button>
+  <button id="oth-svg" type="button">导出 SVG</button>
+</div>
+
+<div class="oth-chartwrap">
+  <svg id="oth-chart" viewBox="0 0 760 430" role="img" aria-label="幅宽固定时全覆盖时间随卫星高度变化的函数曲线"></svg>
+  <div class="oth-tip" id="oth-tip" role="tooltip"></div>
+</div>
+
+<div class="oth-legend">
+  <span><span class="oth-sw" style="background:#6A005F"></span>覆盖时间曲线</span>
+  <span><span class="oth-sw" style="background:#B4765F"></span>跳变（N* 坍缩）</span>
+  <span><span class="oth-sw" style="background:#648A79"></span>探针高度</span>
+  <span><span class="oth-sw oth-sw-hatch"></span>超出圈数上限</span>
+</div>
+<div class="oth-stats">
+  <div class="oth-stat"><div class="oth-stat-label">探针高度</div><div class="oth-stat-value" id="oth-s-h">–</div></div>
+  <div class="oth-stat"><div class="oth-stat-label">覆盖圈数 N*</div><div class="oth-stat-value" id="oth-s-n">–</div></div>
+  <div class="oth-stat"><div class="oth-stat-label">全覆盖时间</div><div class="oth-stat-value" id="oth-s-d">–</div></div>
+  <div class="oth-stat"><div class="oth-stat-label">轨道周期</div><div class="oth-stat-value" id="oth-s-t">–</div></div>
+  <div class="oth-stat"><div class="oth-stat-label">每圈西移</div><div class="oth-stat-value" id="oth-s-shift">–</div></div>
+</div>
+<div class="oth-note">锯齿缓升来自轨道周期随高度增大；骤降台阶是三间隙坍缩（N* 跳到更小的渐近分母组合）。</div>
+
+<script>
+(function(){
+  var RE=6378.137,MU=398600.4418,SID=86164.0905,CIRC=2*Math.PI*RE,OM=2*Math.PI/SID;
+  var HMIN=200,HMAX=2000,CAP=3000;
+  var elW=document.getElementById('oth-w'),elProbe=document.getElementById('oth-probe'),
+      elUnit=document.getElementById('oth-unit'),elScale=document.getElementById('oth-scale'),
+      elRes=document.getElementById('oth-res'),elCap=document.getElementById('oth-cap'),
+      elJumps=document.getElementById('oth-jumps'),
+      elUnc=document.getElementById('oth-unc'),
+      elWOut=document.getElementById('oth-w-out'),elProbeOut=document.getElementById('oth-probe-out'),
+      elChart=document.getElementById('oth-chart'),elTip=document.getElementById('oth-tip'),
+      elSH=document.getElementById('oth-s-h'),elSN=document.getElementById('oth-s-n'),
+      elSD=document.getElementById('oth-s-d'),elST=document.getElementById('oth-s-t'),
+      elSShift=document.getElementById('oth-s-shift');
+
+  function period(h){var a=RE+h;return 2*Math.PI*Math.sqrt(a*a*a/MU);}
+  function solveN(h,w){
+    var T=period(h),alpha=(T/SID)%1;
+    var v=Math.sqrt(MU/(RE+h));
+    var th=Math.atan2(v,-OM*RE);
+    var target=w/Math.sin(th);
+    var x=alpha,aa=Math.floor(x),p0=1,q0=0,p1=aa,q1=1;
+    var qs=[1,q1],es=[alpha*CIRC,Math.abs(q1*alpha-p1)*CIRC],A=[aa];
+    for(var it=0;it<60;it++){
+      var fr=x-aa;if(fr<1e-15)break;
+      x=1/fr;aa=Math.floor(x);A.push(aa);
+      var p2=aa*p1+p0,q2=aa*q1+q0;
+      qs.push(q2);es.push(Math.abs(q2*alpha-p2)*CIRC);
+      if(q2>40000)break;
+      p0=p1;q0=q1;p1=p2;q1=q2;
+    }
+    for(var ni=2;ni<qs.length-1;ni++){
+      var qn=qs[ni],qn1=qs[ni-1],en=es[ni],en1=es[ni-1];
+      if(en1+en<=target)return qn;
+      var amax=ni<A.length?A[ni]:10;
+      for(var c=1;c<=amax;c++){
+        if(en1-(c-1)*en<=target)return c*qn+qn1;
+      }
+    }
+    return -1;
+  }
+  function cov(h,w){
+    var rv=solveN(h,w);
+    if(rv<0||rv>CAP)return null;
+    return {rv:rv,days:rv*period(h)/86400};
+  }
+  function svgEl(tag,attrs){
+    var el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(var k in attrs)el.setAttribute(k,attrs[k]);
+    return el;
+  }
+
+  var W=760,H=430,L=64,R=18,T=40,B=46,PT=T,PB=H-B;
+  function X(h){return L+(h-HMIN)/(HMAX-HMIN)*(W-L-R);}
+  var samples=[],cacheKey='';
+  function computeSamples(w,n){
+    var key=w+'|'+n+'|'+CAP;
+    if(key===cacheKey)return;
+    cacheKey=key;samples=[];
+    for(var k=0;k<n;k++){
+      var h=HMIN+k*(HMAX-HMIN)/(n-1);
+      var cv=cov(h,w);
+      samples.push({h:h,rv:cv?cv.rv:-1,days:cv?cv.days:-1});
+    }
+  }
+  function valOf(s,unit){return unit==='days'?s.days:s.rv;}
+
+  var yMin=0,yMax=1,logScale=false;
+  function Y(v){
+    if(logScale){
+      var a=Math.log10(Math.max(yMin,1e-9)),b=Math.log10(yMax);
+      return PB-(Math.log10(Math.max(v,yMin))-a)/(b-a)*(PB-PT);
+    }
+    return PB-(v-yMin)/(yMax-yMin)*(PB-PT);
+  }
+  function niceTicks(lo,hi,n){
+    var span=hi-lo,step=Math.pow(10,Math.floor(Math.log10(span/n)));
+    var err=span/n/step;
+    if(err>=7.5)step*=10;else if(err>=3.5)step*=5;else if(err>=1.5)step*=2;
+    var out=[],v=Math.ceil(lo/step)*step;
+    for(;v<=hi+1e-9;v+=step)out.push(+v.toFixed(10));
+    return out;
+  }
+  function logTicks(lo,hi){
+    var base=[1,2,5],out=[];
+    for(var e=-2;e<=4;e++){
+      base.forEach(function(b){
+        var v=b*Math.pow(10,e);
+        if(v>=lo*0.999&&v<=hi*1.001)out.push(v);
+      });
+    }
+    return out;
+  }
+
+  function render(){
+    var w=+elW.value,hp=+elProbe.value,unit=elUnit.value,n=+elRes.value;
+    CAP=+elCap.value;
+    logScale=elScale.value==='log';
+    computeSamples(w,n);
+    while(elChart.firstChild)elChart.removeChild(elChart.firstChild);
+
+    var vals=samples.filter(function(s){return valOf(s,unit)>0;}).map(function(s){return valOf(s,unit);});
+    if(vals.length){
+      var vmin=Math.min.apply(null,vals),vmax=Math.max.apply(null,vals);
+      if(logScale){yMin=Math.max(unit==='days'?1:1,vmin*0.6);yMax=vmax*1.25;}
+      else{yMin=0;yMax=vmax*1.12;}
+    }else{yMin=logScale?1:0;yMax=unit==='days'?Math.ceil(CAP*127.2/1440):CAP;}
+
+    var defs=svgEl('defs',{});
+    var pat=svgEl('pattern',{id:'oth-hatch',width:8,height:8,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});
+    pat.appendChild(svgEl('rect',{width:8,height:8,fill:'var(--fill-3)',opacity:0.5}));
+    pat.appendChild(svgEl('line',{x1:0,y1:0,x2:0,y2:8,stroke:'var(--border-standard)','stroke-width':1.5}));
+    defs.appendChild(pat);elChart.appendChild(defs);
+
+    if(elUnc.checked){
+      var run=null;
+      for(var k=0;k<=samples.length;k++){
+        var unc=k<samples.length&&valOf(samples[k],unit)<=0;
+        if(unc&&!run)run={a:samples[k].h};
+        if(!unc&&run){
+          run.b=samples[k-1].h;
+          var x1=X(run.a),x2=X(run.b);
+          elChart.appendChild(svgEl('rect',{x:x1,y:PT,width:Math.max(x2-x1,2),height:PB-PT,fill:'url(#oth-hatch)'}));
+          if(x2-x1>46){
+            var t=svgEl('text',{x:(x1+x2)/2,y:PT+16,'text-anchor':'middle','font-size':11,fill:'var(--seed-muted)'});
+            t.textContent='超出上限';elChart.appendChild(t);
+          }
+          run=null;
+        }
+      }
+    }
+
+    var yt=logScale?logTicks(yMin,yMax):niceTicks(yMin,yMax,5);
+    yt.forEach(function(v){
+      var y=Y(v);
+      elChart.appendChild(svgEl('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'var(--border-subtle)','stroke-width':1}));
+      var t=svgEl('text',{x:L-7,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--seed-muted)'});
+      t.textContent=v;elChart.appendChild(t);
+    });
+    [200,500,800,1100,1400,1700,2000].forEach(function(v){
+      var x=X(v);
+      elChart.appendChild(svgEl('line',{x1:x,y1:PB,x2:x,y2:PB+5,stroke:'var(--seed-muted)','stroke-width':1}));
+      var t=svgEl('text',{x:x,y:PB+18,'text-anchor':'middle','font-size':11,fill:'var(--seed-muted)'});
+      t.textContent=v;elChart.appendChild(t);
+    });
+    var xl=svgEl('text',{x:(L+W-R)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--seed-muted)'});
+    xl.textContent='卫星高度 (km)';elChart.appendChild(xl);
+    var yl=svgEl('text',{x:16,y:(PT+PB)/2,'font-size':12,fill:'var(--seed-muted)',transform:'rotate(-90 16 '+((PT+PB)/2)+')','text-anchor':'middle'});
+    yl.textContent=unit==='days'?'全覆盖时间 (天)':'覆盖圈数 N*';elChart.appendChild(yl);
+    var tt=svgEl('text',{x:L,y:22,'font-size':13,'font-weight':600,fill:'var(--seed-fg)'});
+    tt.textContent='幅宽 w = '+w+' km · 上限 '+CAP+' 圈';elChart.appendChild(tt);
+    var tu=svgEl('text',{x:W-R,y:22,'text-anchor':'end','font-size':12,fill:'var(--seed-muted)'});
+    tu.textContent=(unit==='days'?'天':'圈')+' · '+(logScale?'对数':'线性');elChart.appendChild(tu);
+
+    var jumps=[];
+    var d='',prev=null;
+    for(var k2=0;k2<samples.length;k2++){
+      var s=samples[k2],v=valOf(s,unit);
+      if(v>0){
+        d+=(prev?'L':'M')+X(s.h).toFixed(1)+' '+Y(v).toFixed(1);
+        if(prev&&prev.rv>0&&s.rv!==prev.rv){
+          jumps.push({h:s.h,v0:valOf(prev,unit),v1:v,drop:prev.rv-s.rv,rv:s.rv});
+        }
+        prev=s;
+      }else{prev=null;}
+    }
+    if(d)elChart.appendChild(svgEl('path',{d:d,fill:'none',stroke:'var(--viz-series-1)','stroke-width':2}));
+
+    if(elJumps.checked){
+      jumps.forEach(function(j){
+        elChart.appendChild(svgEl('line',{x1:X(j.h),y1:Y(j.v0),x2:X(j.h),y2:Y(j.v1),stroke:'#B4765F','stroke-width':1.2,'stroke-dasharray':'3 3',opacity:0.8}));
+        elChart.appendChild(svgEl('circle',{cx:X(j.h),cy:Y(j.v1),r:2.6,fill:'#B4765F'}));
+      });
+      jumps.slice().sort(function(a,b){return b.drop-a.drop;}).slice(0,5).forEach(function(j){
+        var t=svgEl('text',{x:X(j.h)-5,y:Y(j.v1)-7,'text-anchor':'end','font-size':10,fill:'#B4765F'});
+        t.textContent='N*='+j.rv;elChart.appendChild(t);
+      });
+    }
+
+    var cvp=cov(hp,w);
+    var xp=X(hp);
+    elChart.appendChild(svgEl('line',{x1:xp,y1:PT,x2:xp,y2:PB,stroke:'#648A79','stroke-width':1.4,'stroke-dasharray':'5 4'}));
+    var yp=cvp?Y(valOf({days:cvp.days,rv:cvp.rv},unit)):PT+8;
+    elChart.appendChild(svgEl('circle',{cx:xp,cy:yp,r:4.5,fill:cvp?'#648A79':'var(--seed-muted)',stroke:'#FFFFFF','stroke-width':1.5}));
+    var tp=svgEl('text',{x:xp,y:PT-8,'text-anchor':'middle','font-size':11,fill:'#648A79'});
+    tp.textContent='探针 '+hp+' km';elChart.appendChild(tp);
+
+    elChart.appendChild(svgEl('line',{x1:0,y1:PT,x2:0,y2:PB,stroke:'var(--seed-muted)','stroke-width':1,opacity:0,id:'oth-hover'}));
+    elChart.appendChild(svgEl('circle',{cx:0,cy:0,r:3.5,fill:'var(--viz-series-1)',opacity:0,id:'oth-hoverdot'}));
+
+    var Tp=period(hp),shift=Math.abs(-360/SID*Tp);
+    elSH.textContent=hp+' km';
+    elSN.textContent=cvp?cvp.rv+' 圈':'未覆盖';
+    elSD.textContent=cvp?cvp.days.toFixed(2)+' 天':'> '+CAP+' 圈';
+    elST.textContent=(Tp/60).toFixed(2)+' min';
+    elSShift.textContent=shift.toFixed(2)+'°';
+    elWOut.textContent=w+' km';
+    elProbeOut.textContent=hp+' km';
+  }
+
+  function chartH(ev){
+    var rect=elChart.getBoundingClientRect();
+    if(!rect.width)return null;
+    var x=(ev.clientX-rect.left)/rect.width*W;
+    return Math.max(HMIN,Math.min(HMAX,Math.round(HMIN+(x-L)/(W-L-R)*(HMAX-HMIN))));
+  }
+  elChart.addEventListener('pointermove',function(ev){
+    var h=chartH(ev);
+    if(h===null)return;
+    var cv=cov(h,+elW.value);
+    var hover=document.getElementById('oth-hover'),dot=document.getElementById('oth-hoverdot');
+    var x=X(h);
+    hover.setAttribute('x1',x);hover.setAttribute('x2',x);hover.setAttribute('opacity',0.6);
+    if(cv){
+      var v=elUnit.value==='days'?cv.days:cv.rv;
+      dot.setAttribute('cx',x);dot.setAttribute('cy',Y(v));dot.setAttribute('opacity',1);
+      elTip.textContent='h='+h+' km · N*='+cv.rv+' 圈 · '+cv.days.toFixed(2)+' 天';
+    }else{
+      dot.setAttribute('opacity',0);
+      elTip.textContent='h='+h+' km · 超出 '+CAP+' 圈上限';
+    }
+    elTip.style.display='block';
+    var rect=elChart.getBoundingClientRect();
+    var px=ev.clientX-rect.left,py=ev.clientY-rect.top,tw=elTip.offsetWidth;
+    elTip.style.left=Math.max(0,Math.min(px+12,rect.width-tw-4))+'px';
+    elTip.style.top=Math.max(0,py-32)+'px';
+  });
+  elChart.addEventListener('pointerleave',function(){
+    document.getElementById('oth-hover').setAttribute('opacity',0);
+    document.getElementById('oth-hoverdot').setAttribute('opacity',0);
+    elTip.style.display='none';
+  });
+  elChart.addEventListener('click',function(ev){
+    var h=chartH(ev);
+    if(h===null)return;
+    elProbe.value=h;render();
+  });
+
+  elW.addEventListener('input',render);
+  elProbe.addEventListener('input',render);
+  elUnit.addEventListener('change',render);
+  elScale.addEventListener('change',render);
+  elRes.addEventListener('change',render);
+  elCap.addEventListener('change',render);
+  elJumps.addEventListener('change',render);
+  elUnc.addEventListener('change',render);
+  document.getElementById('oth-reset').addEventListener('click',function(){
+    elW.value=80;elProbe.value=800;elUnit.value='days';elScale.value='lin';
+    elRes.value='360';elCap.value='3000';elJumps.checked=true;elUnc.checked=true;render();
+  });
+
+  function resolvedClone(){
+    var clone=elChart.cloneNode(true);
+    clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    clone.style.position='absolute';clone.style.left='-99999px';clone.style.width='760px';
+    document.body.appendChild(clone);
+    var src=elChart.querySelectorAll('*'),dst=clone.querySelectorAll('*');
+    for(var i=0;i<src.length;i++){
+      var cs=getComputedStyle(src[i]);
+      ['fill','stroke'].forEach(function(a){
+        var v=dst[i].getAttribute(a);
+        if(v&&v.indexOf('var(')>=0)dst[i].setAttribute(a,cs[a==='fill'?'fill':'stroke']);
+      });
+      if(dst[i].tagName==='text'){
+        dst[i].setAttribute('font-family',cs.fontFamily);
+        dst[i].setAttribute('font-size',cs.fontSize);
+      }
+    }
+    clone.style.fontFamily=getComputedStyle(elChart).fontFamily;
+    var bg=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    bg.setAttribute('x',0);bg.setAttribute('y',0);bg.setAttribute('width',W);bg.setAttribute('height',H);
+    bg.setAttribute('fill','#FFFFFF');
+    clone.insertBefore(bg,clone.firstChild);
+    document.body.removeChild(clone);
+    return clone;
+  }
+  function download(blob,name){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);
+  }
+  document.getElementById('oth-svg').addEventListener('click',function(){
+    var s=new XMLSerializer().serializeToString(resolvedClone());
+    download(new Blob([s],{type:'image/svg+xml'}),'覆盖时间-高度_w'+elW.value+'.svg');
+  });
+  document.getElementById('oth-png').addEventListener('click',function(){
+    var s=new XMLSerializer().serializeToString(resolvedClone());
+    var url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement('canvas');c.width=W*2;c.height=H*2;
+      var ctx=c.getContext('2d');
+      ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,c.width,c.height);
+      ctx.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function(b){download(b,'覆盖时间-高度_w'+elW.value+'.png');},'image/png');
+    };
+    img.src=url;
+  });
+
+  render();
+})();
+</script>
+</div>
+<footer class="oth-foot">模型假设：圆轨道、倾角 90°、仅升交点开机、无摄动。覆盖圈数 N* 由连分数渐近分母与三间隙定理精确求得；斜纹区表示该高度下 N* 超过所选圈数上限。悬停曲线可读数，点击曲线可设置探针高度。</footer>
+</div>
+</body>
+</html>
